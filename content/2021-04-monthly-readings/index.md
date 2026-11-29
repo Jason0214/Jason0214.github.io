@@ -1,15 +1,15 @@
 ---
 title: Graphics and System Readings
-lang: en-US
 date: 2021-04-07
-tags: [ graphics, system ]
-
+taxonomies:
+  tags: [ graphics, system ]
+extra:
+  kind: reading
 ---
 
 Blogs and articles that I found interesting.
 <!-- more -->
 
-[[toc]]
 
 ### The Mozilla Observatory that scan your site to find vulnerabilities
 https://observatory.mozilla.org/

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a Photo Gallery with Vuepress — Jiacheng&#39;s Mini Blog</title>
+  <meta name="description" content="Vuepress is a simple framework to generate static webpages.
+I had that idea to use vuepress to make a static photo gallery for my own website.">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng&#39;s Mini Blog" href="https://jason0214.github.io/atom.xml">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("blog-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://jason0214.github.io/main.css">
+  
+  
+
+</head>
+<body>
+  
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="https://jason0214.github.io">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Jiacheng&#39;s Mini Blog</span>
+        
+        <span class="brand-sub">— Less tech, more life</span>
+        
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        
+        <a class="nav-link" href="https://jason0214.github.io#posts">Posts</a>
+        <a class="nav-link" href="https://jason0214.github.io#readings">Readings</a>
+        <a class="nav-link" href="https://jason0214.github.io/tags">Tags</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+<article class="article-shell">
+  <header class="article-header">
+    <div class="article-eyebrow">
+      
+      <time datetime="2020-06-07">2020-06-07</time>
+      
+      <span>·</span>
+      <span>4 min read</span>
+    </div>
+
+    <h1 class="article-title">Make a Photo Gallery with Vuepress</h1>
+
+    
+    <div class="article-tags">
+      
+      <a class="tag-chip" href="https://jason0214.github.io/tags/web/">#web</a>
+      
+      <a class="tag-chip" href="https://jason0214.github.io/tags/todo/">#TODO</a>
+      
+    </div>
+    
+  </header>
+
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+  
+  <aside class="article-toc" aria-label="Table of contents">
+    <div class="toc-heading">On this page</div>
+    <ul class="toc-list">
+      
+      <li>
+        <a href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/#give-image-path-in-markdown-and-no-more">Give image path in markdown and no more</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/#vary-width-grid-view-with-flexbox">Vary width grid view with flexbox</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/#nasty-last-row">Nasty last row</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/#lazy-loading">Lazy loading</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/#photo-viewer">Photo viewer</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/#reference">Reference</a>
+        
+      </li>
+      
+    </ul>
+  </aside>
+  
+
+  <div class="article-body">
+    <p><a rel="external" href="https://github.com/vuejs/vuepress">Vuepress</a> is a simple framework to generate static webpages.
+I had that idea to use vuepress to make a static photo gallery for my own website.</p>
+<span id="continue-reading"></span><h2 id="give-image-path-in-markdown-and-no-more">Give image path in markdown and no more<a class="zola-anchor" href="#give-image-path-in-markdown-and-no-more" aria-label="Anchor link for: give-image-path-in-markdown-and-no-more">🔗</a></h2>
+<p>The only design principle is to create a gallery page by providing only image paths.</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="markdown"><span class="giallo-l"><span>...</span></span>
+<span class="giallo-l"><span style="color: #E5C07B;">-</span><span> ![</span><span style="color: #61AFEF;">foo1</span><span>]</span><span style="color: #E06C75;">(</span><span style="color: #C678DD;text-decoration: underline;">foo1.jpg</span><span style="color: #E06C75;">)</span></span>
+<span class="giallo-l"><span style="color: #E5C07B;">-</span><span> ![</span><span style="color: #61AFEF;">foo2</span><span>]</span><span style="color: #E06C75;">(</span><span style="color: #C678DD;text-decoration: underline;">foo2.jpg</span><span style="color: #E06C75;">)</span></span>
+<span class="giallo-l"><span style="color: #E5C07B;">-</span><span> ![</span><span style="color: #61AFEF;">foo3</span><span>]</span><span style="color: #E06C75;">(</span><span style="color: #C678DD;text-decoration: underline;">foo3.jpg</span><span style="color: #E06C75;">)</span></span>
+<span class="giallo-l"><span>....</span></span></code></pre>
+<p>You'll have to write a <a rel="external" href="https://vuepress.vuejs.org/theme/default-theme-config.html#custom-layout-for-specific-pages">custom vue component</a> where you can put style sheet and scripts to handle layouts and other more functionalities.</p>
+<p>Vuepress will parse the markdown and include it into your custom component to do a server side rendering, which outputs a static webpage.</p>
+<h2 id="vary-width-grid-view-with-flexbox">Vary width grid view with flexbox<a class="zola-anchor" href="#vary-width-grid-view-with-flexbox" aria-label="Anchor link for: vary-width-grid-view-with-flexbox">🔗</a></h2>
+<p>A vary-width grid view of elements can be made very easy with <a rel="external" href="https://developer.mozilla.org/en-US/docs/Web/CSS/flex-wrap">flex-wrap</a>.</p>
+<p>Display size of the element along the <code>flex-direction</code> is calculated based on <code>flex-grow</code> and the actual size of the element (e.g. the image width if <code>flex-direction: row</code>).</p>
+<p><img src="https://i0.wp.com/css-tricks.com/wp-content/uploads/2014/03/flexbox-space-filling.gif" alt="flex-wrap-anim" />
+If elements overflow a row flex container, those that can not fit into the first row will be wrapped to the second row,  so on and so forth.</p>
+<p>In the align direction, just hard code the height to be some value, 40vh (40% of the display height) looks good for photos according to some posts I read.</p>
+<p>For the markdown example above, it renders</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="html"><span class="giallo-l"><span>&lt;</span><span style="color: #E06C75;">ul</span><span>&gt;</span></span>
+<span class="giallo-l"><span>    ...</span></span>
+<span class="giallo-l"><span>    &lt;</span><span style="color: #E06C75;">li</span><span>&gt;&lt;</span><span style="color: #E06C75;">img</span><span style="color: #D19A66;"> src</span><span>=</span><span style="color: #98C379;">&quot;foo1.jpg&quot;</span><span>/&gt;&lt;/</span><span style="color: #E06C75;">li</span><span>&gt;</span></span>
+<span class="giallo-l"><span>    &lt;</span><span style="color: #E06C75;">li</span><span>&gt;&lt;</span><span style="color: #E06C75;">img</span><span style="color: #D19A66;"> src</span><span>=</span><span style="color: #98C379;">&quot;foo2.jpg&quot;</span><span>/&gt;&lt;/</span><span style="color: #E06C75;">li</span><span>&gt;</span></span>
+<span class="giallo-l"><span>    &lt;</span><span style="color: #E06C75;">li</span><span>&gt;&lt;</span><span style="color: #E06C75;">img</span><span style="color: #D19A66;"> src</span><span>=</span><span style="color: #98C379;">&quot;foo3.jpg&quot;</span><span>/&gt;&lt;/</span><span style="color: #E06C75;">li</span><span>&gt;</span></span>
+<span class="giallo-l"><span>    ...</span></span>
+<span class="giallo-l"><span>&lt;/</span><span style="color: #E06C75;">ul</span><span>&gt;</span></span></code></pre>
+<p>So in the gallery component, style is set as:</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="stylus"><span class="giallo-l"><span style="color: #E06C75;">ul</span></span>
+<span class="giallo-l"><span>    display:</span><span style="color: #D19A66;"> flex</span><span>;</span></span>
+<span class="giallo-l"><span>    flex-wrap:</span><span style="color: #D19A66;"> wrap</span><span>;</span></span>
+<span class="giallo-l"><span>    list-style-type:</span><span style="color: #D19A66;"> none</span><span>;</span></span>
+<span class="giallo-l"><span>    padding:</span><span style="color: #D19A66;"> 0</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #E06C75;">li</span></span>
+<span class="giallo-l"><span>    height:</span><span style="color: #D19A66;"> 40</span><span style="color: #E06C75;">vh</span><span>;</span></span>
+<span class="giallo-l"><span>    flex-grow:</span><span style="color: #D19A66;"> 1</span><span>;</span></span>
+<span class="giallo-l"><span>    list-style-type:</span><span style="color: #D19A66;"> none</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #E06C75;">img</span></span>
+<span class="giallo-l"><span>    max-height:</span><span style="color: #D19A66;"> 100</span><span style="color: #E06C75;">%</span><span>;</span></span>
+<span class="giallo-l"><span>    min-width:</span><span style="color: #D19A66;"> 100</span><span style="color: #E06C75;">%</span><span>;</span></span></code></pre>
+<p>Note that the image is resized in this setup, check out <a rel="external" href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit">object-fit</a> if you want to keep its aspect ratio.</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="stylus"><span class="giallo-l"><span style="color: #E06C75;">img</span></span>
+<span class="giallo-l"><span style="color: #56B6C2;">    object-fit</span><span>:</span><span style="color: #D19A66;"> cover</span><span>;</span></span>
+<span class="giallo-l"><span>    max-height:</span><span style="color: #D19A66;"> 100</span><span style="color: #E06C75;">%</span><span>;</span></span>
+<span class="giallo-l"><span>    min-width:</span><span style="color: #D19A66;"> 100</span><span style="color: #E06C75;">%</span><span>;</span></span></code></pre>
+<p>For responsive on phone, have the <code>&lt;li&gt;</code> to be <code>width: 100%</code> which forces one image each row.</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="stylus"><span class="giallo-l"><span style="color: #C678DD;">@media</span><span> (max-width:</span><span style="color: #E06C75;"> $MQMobile</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #E06C75;">    li</span></span>
+<span class="giallo-l"><span>      max-height:</span><span style="color: #D19A66;"> 55</span><span style="color: #E06C75;">vh</span><span>;</span></span>
+<span class="giallo-l"><span>      width:</span><span style="color: #D19A66;"> 100</span><span style="color: #E06C75;">%</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #C678DD;">@media</span><span> (max-width:</span><span style="color: #E06C75;"> $MQMobileNarrow</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #E06C75;">    li</span></span>
+<span class="giallo-l"><span>      max-height:</span><span style="color: #D19A66;"> 75</span><span style="color: #E06C75;">vh</span><span>;</span></span>
+<span class="giallo-l"><span>      width:</span><span style="color: #D19A66;"> 100</span><span style="color: #E06C75;">%</span><span>;</span></span></code></pre><h2 id="nasty-last-row">Nasty last row<a class="zola-anchor" href="#nasty-last-row" aria-label="Anchor link for: nasty-last-row">🔗</a></h2>
+<p>Flexbox has the drawback that it can not perfectly handle <code>flex-grow</code> together with responsiveness, at least as far as I know.</p>
+<p>For an extreme example, if only one photo is left to the last row, it would be stretched to the row width (default <code>flex-grow: 1</code>).</p>
+<p><img src="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/make-a-photo-gallery-with-vuepress_last-row-stretch.jpg" alt="make-a-photo-gallery-with-vuepress_last-row-stretch" />
+The <a rel="external" href="http://localhost:8080/posts/make-a-photo-gallery-with-vuepress.html">last-child selector</a> can be used to change the last photo's <code>flex-grow</code> to <code>0</code>, so that it does not stretch.</p>
+<p>In my opinion, it does not entirely solve the issue. When resolution changes on other devices, this last photo could be in a row together with other photos. In the example below, there are two photos in the last row, the <code>flex-grow</code> difference still causes one photo to stretch.</p>
+<p><img src="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/make-a-photo-gallery-with-vuepress_last-child-selector.jpg" alt="make-a-photo-gallery-with-vuepress_last-child-selector.jpg" />
+The takeaway is that it is hard to make it perfect on every device. Tune the order of the photos to till it looks good on one device and forget about others. Not such a big deal, as it is not an issue on very narrow screens (phones) where every row has only one photo.</p>
+<h2 id="lazy-loading">Lazy loading<a class="zola-anchor" href="#lazy-loading" aria-label="Anchor link for: lazy-loading">🔗</a></h2>
+<p>A thumbnail auto generation is hard to fit into the vuepress infrastructure.
+Using original photos in the gallery preview definitely burdens networking and rendering. (Browsers usually re-render when a new image is loaded.)</p>
+<p>Lazy loading, which loads images only when they are visible, is natively supported in most browsers.
+An <code>&lt;img/&gt;</code> with attribute <code>loading="lazy"</code> should be lazy loaded.
+Using markdown plugin such as <a rel="external" href="https://github.com/ruanyf/markdown-it-image-lazy-loading">[1]</a> easily converts your markdown images to lazy loaded.</p>
+<p>However, there is something about lazy loading with Chrome according to <a rel="external" href="https://stackoverflow.com/questions/57753240/native-lazy-loading-loading-lazy-not-working-even-with-flags-enabled">[2]</a>, which I also reproduced and verified.
+Chrome (version 83.0.4103.97) is kinda aggressive about loading.
+It loads image far ahead of your visible window, which is a bad thing for webpage with all photos.
+Firefox does not have this issue (or feature).</p>
+<p>Note that images initially have no width. Therefore, images are in the same flex row before they get loaded.</p>
+<p><img src="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/make-a-photo-gallery-with-vuepress_initial-one-row.jpg" alt="make-a-photo-gallery-with-vuepress_initial-one-row.jpg" />
+So even with lazy loading, more than necessary images are loaded in the first place (Think about when images are loaded, they wrap around and push the content below into invisible regions).</p>
+<p>To make it better, one possible approach is to make the image container (<code>&lt;li&gt;</code> in the context) reactive.
+Provides it with a hard coded <code>width</code> in server side rendering, then use a js based lazy loading and set a callback to flip the <code>width</code> to <code>auto</code> after the image is loaded.</p>
+<p>TODO: Alter <code>src</code> to <code>data-src</code> and do lazy loading manually with <a rel="external" href="https://github.com/ApoorvSaxena/lozad.js/">lozad</a>.</p>
+<h2 id="photo-viewer">Photo viewer<a class="zola-anchor" href="#photo-viewer" aria-label="Anchor link for: photo-viewer">🔗</a></h2>
+<p>TODO: Add a photo viewer with <a rel="external" href="https://github.com/mirari/v-viewer">v-viewer</a>.
+Should be straightforward, just inject a click event for each <code>&lt;img&gt;</code> in <code>mounted()</code>.</p>
+<h2 id="reference">Reference<a class="zola-anchor" href="#reference" aria-label="Anchor link for: reference">🔗</a></h2>
+<ul>
+<li><a rel="external" href="https://css-tricks.com/filling-space-last-row-flexbox/">https://css-tricks.com/filling-space-last-row-flexbox/</a></li>
+<li><a rel="external" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Mastering_Wrapping_of_Flex_Items">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Mastering_Wrapping_of_Flex_Items</a></li>
+<li><a rel="external" href="https://css-tricks.com/adaptive-photo-layout-with-flexbox/">https://css-tricks.com/adaptive-photo-layout-with-flexbox/</a></li>
+</ul>
+
+  </div>
+
+  
+  <nav class="article-nav" aria-label="Post navigation">
+    <div>
+      
+      <a class="article-nav-card" href="https://jason0214.github.io/setup-beagle-bone/">
+        <span class="article-nav-dir">&larr; Older</span>
+        <span class="article-nav-title">Setup Beagle Bone</span>
+      </a>
+      
+    </div>
+    <div>
+      
+      <a class="article-nav-card is-next" href="https://jason0214.github.io/scan-an-open-ssh-port/">
+        <span class="article-nav-dir">Newer &rarr;</span>
+        <span class="article-nav-title">Scan An Open ssh Port</span>
+      </a>
+      
+    </div>
+  </nav>
+  
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Jiacheng&#39;s Mini Blog · Less tech, more life</span>
+      <div class="footer-links">
+        
+        <a href="https://github.com/Jason0214" rel="noopener noreferrer">GitHub</a>
+        
+        <a href="https://jason0214.github.io/tags">Tags</a>
+        <a href="https://jason0214.github.io/atom.xml">Atom Feed</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://jason0214.github.io/js/site.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

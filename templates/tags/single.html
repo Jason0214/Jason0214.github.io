@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="taxonomy-container">
+  <header class="taxonomy-header">
+    <h1>#{{ term.name }}</h1>
+    <p>{{ term.pages | length }} {% if term.pages | length == 1 %}entry{% else %}entries{% endif %} · <a href="{{ get_url(path='tags/') }}">All tags</a></p>
+  </header>
+
+  <div class="post-list">
+    {% for page in term.pages %}
+    <article class="post-card">
+      <div class="post-card-head">
+        <h2 class="post-card-title">
+          <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+        </h2>
+        {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+      </div>
+
+      {% if page.description %}
+        <p class="post-card-excerpt">{{ page.description }}</p>
+      {% elif page.summary %}
+        <p class="post-card-excerpt">{{ page.summary | striptags | truncate(length=200) | safe }}</p>
+      {% else %}
+        <p class="post-card-excerpt">{{ page.content | striptags | truncate(length=200) | safe }}</p>
+      {% endif %}
+
+      <div class="post-card-meta">
+        {% if page.date %}
+        <span class="meta-item">
+          <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+        </span>
+        {% endif %}
+        <span class="meta-item">{{ page.reading_time }} min read</span>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

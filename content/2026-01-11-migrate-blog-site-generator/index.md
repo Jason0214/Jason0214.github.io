@@ -1,7 +1,8 @@
 ---
 title: Migrate My Blog Generator
 date: 2026-01-11
-tags: [ web ]
+taxonomies:
+  tags: [ web ]
 ---
 
 Restart doing some blogs, and moving my blog site generator from VuePress to Zola.

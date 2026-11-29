@@ -1,9 +1,10 @@
 ---
 title: Graphics and System Readings
-lang: en-US
 date: 2021-02-28
-tags: [ graphics, system ]
-
+taxonomies:
+  tags: [ graphics, system ]
+extra:
+  kind: reading
 ---
 
 Blogs and news read during Feb. 2021 that I found interesting.
@@ -11,7 +12,6 @@ Blogs and news read during Feb. 2021 that I found interesting.
 
 Disclaimer: Opinions on my own and please judge the credibility by yourself.
 
-[[toc]]
 
 ### The complexity that lives in the GUI
 [https://blog.royalsloth.eu/posts/the-complexity-that-lives-in-the-gui/](https://blog.royalsloth.eu/posts/the-complexity-that-lives-in-the-gui/) -  December 01, 2021

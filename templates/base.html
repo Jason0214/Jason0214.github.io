@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description | default(value=config.extra.subtitle) }}{% endblock description %}">
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("blog-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ get_url(path='main.css', trailing_slash=false) }}">
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body>
+  {% block top_bar %}{% endblock top_bar %}
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="{{ get_url(path='/') }}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>{{ config.title }}</span>
+        {% if config.extra.subtitle is defined and config.extra.subtitle %}
+        <span class="brand-sub">— {{ config.extra.subtitle }}</span>
+        {% endif %}
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        {% set path = current_path | default(value="") %}
+        <a class="nav-link{% if path == '/' %} is-active{% endif %}" href="{{ get_url(path='/') }}#posts">Posts</a>
+        <a class="nav-link" href="{{ get_url(path='/') }}#readings">Readings</a>
+        <a class="nav-link{% if path is starting_with(pat='/tags') %} is-active{% endif %}" href="{{ get_url(path='tags/') }}">Tags</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>{{ config.title }} · {{ config.extra.subtitle | default(value="") }}</span>
+      <div class="footer-links">
+        {% if config.extra.github is defined and config.extra.github %}
+        <a href="{{ config.extra.github }}" rel="noopener noreferrer">GitHub</a>
+        {% endif %}
+        <a href="{{ get_url(path='tags/') }}">Tags</a>
+        <a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">Atom Feed</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ get_url(path='js/site.js', trailing_slash=false) }}" defer></script>
+  {% block scripts_extra %}{% endblock scripts_extra %}
+</body>
+</html>

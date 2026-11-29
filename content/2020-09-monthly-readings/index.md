@@ -1,16 +1,16 @@
 ---
 title: Graphics and System Readings
-lang: en-US
 date: 2020-09-22
-tags: [ graphics, system ]
-
+taxonomies:
+  tags: [ graphics, system ]
+extra:
+  kind: reading
 ---
 
 Blogs and news read in Sept. 2020 that I found interesting. Summaries updated in Feb. 2021.
 <!-- more -->
 Disclaimer: Opinions on my own and please judge the credibility by yourself.
 
-[[toc]]
 
 ----
 

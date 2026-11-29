@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="home-container">
+  <header class="home-intro">
+    <div>
+      <h1 class="home-title">{{ config.title }}</h1>
+      {% if config.extra.subtitle is defined and config.extra.subtitle %}
+      <p class="home-tagline">{{ config.extra.subtitle }} — notes on systems, networks, graphics, and visual explainers.</p>
+      {% endif %}
+    </div>
+  </header>
+
+  {% set_global post_count = 0 %}
+  {% set_global reading_count = 0 %}
+  {% for p in section.pages %}
+    {% set kind = p.extra.kind | default(value="post") %}
+    {% if kind == "reading" %}
+      {% set_global reading_count = reading_count + 1 %}
+    {% else %}
+      {% set_global post_count = post_count + 1 %}
+    {% endif %}
+  {% endfor %}
+
+  <section id="posts" class="editorial-section">
+    <div class="section-rail">
+      <h2 class="section-rail-title">Posts</h2>
+      <div class="section-rail-meta">{{ post_count }} entries</div>
+    </div>
+
+    <div class="post-list">
+      {% for page in section.pages %}
+        {% set kind = page.extra.kind | default(value="post") %}
+        {% if kind != "reading" %}
+          <article class="post-card">
+            <div class="post-card-head">
+              <h3 class="post-card-title">
+                <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+              </h3>
+              {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+            </div>
+
+            {% if page.description %}
+              <p class="post-card-excerpt">{{ page.description }}</p>
+            {% elif page.summary %}
+              <p class="post-card-excerpt">{{ page.summary | striptags | truncate(length=220) | safe }}</p>
+            {% else %}
+              <p class="post-card-excerpt">{{ page.content | striptags | truncate(length=220) | safe }}</p>
+            {% endif %}
+
+            <div class="post-card-meta">
+              {% if page.date %}
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+              </span>
+              {% endif %}
+
+              <span class="meta-item">{{ page.reading_time }} min read</span>
+
+              {% if page.taxonomies is defined and page.taxonomies.tags is defined %}
+              <span class="tag-list">
+                {% for tag in page.taxonomies.tags %}
+                <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+                {% endfor %}
+              </span>
+              {% endif %}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if reading_count > 0 %}
+  <section id="readings" class="editorial-section">
+    <div class="section-rail">
+      <h2 class="section-rail-title">Readings</h2>
+      <div class="section-rail-meta">{{ reading_count }} digests</div>
+    </div>
+
+    <div class="post-list">
+      {% for page in section.pages %}
+        {% set kind = page.extra.kind | default(value="post") %}
+        {% if kind == "reading" %}
+          <article class="post-card">
+            <div class="post-card-head">
+              <h3 class="post-card-title">
+                <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
+              </h3>
+              {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+            </div>
+
+            {% if page.description %}
+              <p class="post-card-excerpt">{{ page.description }}</p>
+            {% elif page.summary %}
+              <p class="post-card-excerpt">{{ page.summary | striptags | truncate(length=200) | safe }}</p>
+            {% endif %}
+
+            <div class="post-card-meta">
+              {% if page.date %}
+              <span class="meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+              </span>
+              {% endif %}
+
+              {% if page.taxonomies is defined and page.taxonomies.tags is defined %}
+              <span class="tag-list">
+                {% for tag in page.taxonomies.tags %}
+                <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+                {% endfor %}
+              </span>
+              {% endif %}
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</div>
+{% endblock content %}

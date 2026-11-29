@@ -1,9 +1,8 @@
 ---
 title: Coroutine to Hide Cache Miss Optimization (1)
-lang: en-US
 date: 2021-02-15
-tags: [ compiler ]
-
+taxonomies:
+  tags: [ compiler ]
 ---
 
 Last year I co-authored the [Corobase](http://www.vldb.org/pvldb/vol14/p431-he.pdf) paper

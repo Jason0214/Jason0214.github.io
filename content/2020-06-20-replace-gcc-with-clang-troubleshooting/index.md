@@ -1,9 +1,8 @@
 ---
 title: Replace gcc with clang Troubleshooting
-lang: en-US
 date: 2020-06-20
-tags: [ toolchain ]
-
+taxonomies:
+  tags: [ toolchain ]
 ---
 
 I was rebuilding [Interval-Based-Reclamation](https://github.com/roghnin/Interval-Based-Reclamation) with `clang` to adapt it to a microbenchmark for garbage collection with coroutine (`clang` has a better coroutine implementation). I made several mistakes which took me a long time to figure out. The mistakes are silly, while the investigation is kinda fun and worth sharing.

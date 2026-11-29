@@ -1,12 +1,15 @@
 ---
 title: Monitor Conntrack
 date: 2026-01-17
-tags: [ network ]
+taxonomies:
+  tags: [ network ]
 ---
 
 # Annoying Random Network Issue
 
 After "bruteforcely" rebooted my router last week, the random network issue seems to happen less frequently, but isn't fully going away. Every few hours, I feel the network may jitter a bit. It is especially obvious when I am in video streaming or in an online meeting. I suspecting it is something with the ISP, but I don't have any clues.
+
+<!-- more -->
 
 # Try log something
 

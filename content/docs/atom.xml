@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>Jiacheng&#39;s Mini Blog</title>
+    <subtitle>Less tech, more life — notes on systems, networking, graphics, home lab, and interactive visual explainers.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://jason0214.github.io/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://jason0214.github.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-01-17T00:00:00+00:00</updated>
+    <id>https://jason0214.github.io/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Monitor Conntrack</title>
+        <published>2026-01-17T00:00:00+00:00</published>
+        <updated>2026-01-17T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/monitor-conntrack/"/>
+        <id>https://jason0214.github.io/monitor-conntrack/</id>
+        
+        <summary type="html">&lt;h1 id=&quot;annoying-random-network-issue&quot;&gt;Annoying Random Network Issue&lt;a class=&quot;zola-anchor&quot; href=&quot;#annoying-random-network-issue&quot; aria-label=&quot;Anchor link for: annoying-random-network-issue&quot;&gt;🔗&lt;/a&gt;&lt;/h1&gt;
+&lt;p&gt;After &quot;bruteforcely&quot; rebooted my router last week, the random network issue seems to happen less frequently, but isn&#39;t fully going away. Every few hours, I feel the network may jitter a bit. It is especially obvious when I am in video streaming or in an online meeting. I suspecting it is something with the ISP, but I don&#39;t have any clues.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Migrate My Blog Generator</title>
+        <published>2026-01-11T00:00:00+00:00</published>
+        <updated>2026-01-11T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/migrate-blog-site-generator/"/>
+        <id>https://jason0214.github.io/migrate-blog-site-generator/</id>
+        
+        <summary type="html">&lt;p&gt;Restart doing some blogs, and moving my blog site generator from VuePress to Zola.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Set Up Wireguard VPN Server</title>
+        <published>2022-02-13T00:00:00+00:00</published>
+        <updated>2022-02-13T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/set-up-wireguard-vpn/"/>
+        <id>https://jason0214.github.io/set-up-wireguard-vpn/</id>
+        
+        <summary type="html">&lt;p&gt;Wireguard is a VPN protocol, which has an implementation presents in the Linux kernel.
+This post records my first time experience setting up a Wireguard VPN for my heterogeneous devices (Macbook, iphone, etc.)&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Graphics and System Readings</title>
+        <published>2021-04-07T00:00:00+00:00</published>
+        <updated>2021-04-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/2021-04-monthly-readings/"/>
+        <id>https://jason0214.github.io/2021-04-monthly-readings/</id>
+        
+        <summary type="html">&lt;p&gt;Blogs and articles that I found interesting.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Graphics and System Readings</title>
+        <published>2021-03-07T00:00:00+00:00</published>
+        <updated>2021-03-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/2021-03-monthly-readings/"/>
+        <id>https://jason0214.github.io/2021-03-monthly-readings/</id>
+        
+        <summary type="html">&lt;p&gt;Blogs and news read during March 2021 that I found interesting.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Graphics and System Readings</title>
+        <published>2021-02-28T00:00:00+00:00</published>
+        <updated>2021-02-28T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/2021-02-monthly-readings/"/>
+        <id>https://jason0214.github.io/2021-02-monthly-readings/</id>
+        
+        <summary type="html">&lt;p&gt;Blogs and news read during Feb. 2021 that I found interesting.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Coroutine to Hide Cache Miss Optimization (1)</title>
+        <published>2021-02-15T00:00:00+00:00</published>
+        <updated>2021-02-15T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/coroutine-to-hide-cache-miss-opt-1/"/>
+        <id>https://jason0214.github.io/coroutine-to-hide-cache-miss-opt-1/</id>
+        
+        <summary type="html">&lt;p&gt;Last year I co-authored the &lt;a rel=&quot;external&quot; href=&quot;http://www.vldb.org/pvldb/vol14/p431-he.pdf&quot;&gt;Corobase&lt;/a&gt; paper
+which was published on PVLDB 2021.
+The paper describes the approach to hide data stalls in an in-memory database with &lt;a rel=&quot;external&quot; href=&quot;https://en.cppreference.com/w/cpp/language/coroutines&quot;&gt;stackless coroutine&lt;/a&gt;.
+Still, there left several open questions, for example, how to properly inline a coroutine,
+which this post may help you to understand.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Graphics and System Readings</title>
+        <published>2021-01-16T00:00:00+00:00</published>
+        <updated>2021-01-16T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/2021-01-monthly-readings/"/>
+        <id>https://jason0214.github.io/2021-01-monthly-readings/</id>
+        
+        <summary type="html">&lt;p&gt;Blogs and news read during Oct. 2020 to Jan. 2021 that I found interesting. Summaries updated in Feb. 2021.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Graphics and System Readings</title>
+        <published>2020-09-22T00:00:00+00:00</published>
+        <updated>2020-09-22T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/2020-09-monthly-readings/"/>
+        <id>https://jason0214.github.io/2020-09-monthly-readings/</id>
+        
+        <summary type="html">&lt;p&gt;Blogs and news read in Sept. 2020 that I found interesting. Summaries updated in Feb. 2021.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Raspberry Pi as a Wifi Access Point</title>
+        <published>2020-07-14T00:00:00+00:00</published>
+        <updated>2020-07-14T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/raspberry-pi-as-a-wifi-access-point/"/>
+        <id>https://jason0214.github.io/raspberry-pi-as-a-wifi-access-point/</id>
+        
+        <summary type="html">&lt;p&gt;Make Raspberry Pi 4 an access point -- and further a transparent proxy.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Cheatsheet of Profiling Multi-Core Systems</title>
+        <published>2020-07-07T00:00:00+00:00</published>
+        <updated>2020-07-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/cheatsheet-of-profiling-multi-core-systems/"/>
+        <id>https://jason0214.github.io/cheatsheet-of-profiling-multi-core-systems/</id>
+        
+        <summary type="html">&lt;p&gt;Cover some quick tools and some of my empirical approaches on profiling multi-core systems.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Profile Voluntary Context Switches</title>
+        <published>2020-07-06T00:00:00+00:00</published>
+        <updated>2020-07-06T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/profile-voluntary-context-switches/"/>
+        <id>https://jason0214.github.io/profile-voluntary-context-switches/</id>
+        
+        <summary type="html">&lt;p&gt;When running benchmarks in &lt;a rel=&quot;external&quot; href=&quot;https://github.com/roghnin/Interval-Based-Reclamation&quot;&gt;Interval-Based-Reclamation&lt;/a&gt;, I observed a suspicious &lt;strong&gt;Voluntary Context Switches&lt;/strong&gt; increase using epoch based reclamation. I profiled the program and traced the context switches back to some mutexes in &lt;a rel=&quot;external&quot; href=&quot;https://github.com/jemalloc/jemalloc&quot;&gt;jemalloc&lt;/a&gt;.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Replace gcc with clang Troubleshooting</title>
+        <published>2020-06-20T00:00:00+00:00</published>
+        <updated>2020-06-20T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/replace-gcc-with-clang-troubleshooting/"/>
+        <id>https://jason0214.github.io/replace-gcc-with-clang-troubleshooting/</id>
+        
+        <summary type="html">&lt;p&gt;I was rebuilding &lt;a rel=&quot;external&quot; href=&quot;https://github.com/roghnin/Interval-Based-Reclamation&quot;&gt;Interval-Based-Reclamation&lt;/a&gt; with &lt;code&gt;clang&lt;/code&gt; to adapt it to a microbenchmark for garbage collection with coroutine (&lt;code&gt;clang&lt;/code&gt; has a better coroutine implementation). I made several mistakes which took me a long time to figure out. The mistakes are silly, while the investigation is kinda fun and worth sharing.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Setup Beagle Bone</title>
+        <published>2020-06-14T00:00:00+00:00</published>
+        <updated>2020-06-14T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/setup-beagle-bone/"/>
+        <id>https://jason0214.github.io/setup-beagle-bone/</id>
+        
+        <summary type="html">&lt;p&gt;Instructions on setting up development environment on Beagle Bone, in case I forget it again.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Make a Photo Gallery with Vuepress</title>
+        <published>2020-06-07T00:00:00+00:00</published>
+        <updated>2020-06-07T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/make-a-photo-gallery-with-vuepress/"/>
+        <id>https://jason0214.github.io/make-a-photo-gallery-with-vuepress/</id>
+        
+        <summary type="html">&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://github.com/vuejs/vuepress&quot;&gt;Vuepress&lt;/a&gt; is a simple framework to generate static webpages.
+I had that idea to use vuepress to make a static photo gallery for my own website.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Scan An Open ssh Port</title>
+        <published>2020-06-01T00:00:00+00:00</published>
+        <updated>2020-06-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/scan-an-open-ssh-port/"/>
+        <id>https://jason0214.github.io/scan-an-open-ssh-port/</id>
+        
+        <summary type="html">&lt;p&gt;I was living in a hotel in the quarantine time, which has a very bad network.
+While I was doing some network configuration checking, I accidentally found the ssh port of the router is open.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Better Proxy with NAT Transfer</title>
+        <published>2020-05-27T00:00:00+00:00</published>
+        <updated>2020-05-27T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/better-proxy-with-nat-transfer/"/>
+        <id>https://jason0214.github.io/better-proxy-with-nat-transfer/</id>
+        
+        <summary type="html">&lt;p&gt;I have a proxy server that works well, but recently I was quite suffering from the bad networking (very high latency and packet loss) accessing my server.&lt;/p&gt;
+&lt;p&gt;I have managed to setup another closeby server to do a NAT transfer, which (at least partially) solved the issue.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Shallow Dive on Microfacet</title>
+        <published>2018-08-27T00:00:00+00:00</published>
+        <updated>2018-08-27T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/shallow-dive-microfacet/"/>
+        <id>https://jason0214.github.io/shallow-dive-microfacet/</id>
+        
+        <summary type="html">&lt;p&gt;Physically based rendering is a recent hot area in game theindustry.
+Most PBR implementation employs a &lt;em&gt;&lt;strong&gt;microfacet model&lt;/strong&gt;&lt;/em&gt; to parameterize the features of the material surface.
+Here is a very shallow dive on microfacet.&lt;/p&gt;</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Cross Compile Embedded Python</title>
+        <published>2018-06-23T00:00:00+00:00</published>
+        <updated>2018-06-23T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://jason0214.github.io/cross-compile-embedded-python/"/>
+        <id>https://jason0214.github.io/cross-compile-embedded-python/</id>
+        
+        <summary type="html">&lt;p&gt;A Brief guide on how to cross compile a python embedded C program onto a linux based embedded device.&lt;/p&gt;</summary>
+        
+    </entry>
+</feed>

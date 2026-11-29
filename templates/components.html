@@ -1,0 +1,42 @@
+{% component stage(id="", title="", badge="", wide=true, caption="", class="") -%}
+<figure{% if id != "" %} id="{{ id }}"{% endif %} class="blog-stage{% if wide %} is-wide{% endif %}{% if class != "" %} {{ class }}{% endif %}" data-blog-stage>
+{%- if title != "" or badge != "" %}
+  <div class="stage-header">
+    <span class="stage-title">{{ title }}</span>
+    {%- if badge != "" %}
+    <div class="stage-header-right">
+      <span class="stage-badge">{{ badge }}</span>
+    </div>
+    {%- endif %}
+  </div>
+{%- endif %}
+  <div class="stage-body">
+{{ body | trim | safe }}
+  </div>
+{%- if caption != "" %}
+  <figcaption class="stage-caption">{{ caption }}</figcaption>
+{%- endif %}
+</figure>
+{%- endcomponent stage %}
+
+{% component anim(src, id="", title="Interactive Animation", badge="Live Animation", height=440, wide=true, caption="") -%}
+<figure{% if id != "" %} id="{{ id }}"{% endif %} class="blog-anim{% if wide %} is-wide{% endif %}" data-blog-anim>
+  <div class="stage-header">
+    <span class="stage-title">{{ title }}</span>
+    <div class="stage-header-right">
+      <span class="stage-badge">{{ badge }}</span>
+      <a class="anim-open-btn" href="{{ src }}" target="_blank" rel="noopener noreferrer" title="Open standalone animation in a new tab">Open &#8599;</a>
+    </div>
+  </div>
+  <div class="anim-frame-wrap">
+    <iframe class="anim-iframe" src="{{ src }}" height="{{ height }}" loading="lazy" title="{{ title }}" data-anim-frame></iframe>
+  </div>
+{%- if caption != "" %}
+  <figcaption class="stage-caption">{{ caption }}</figcaption>
+{%- endif %}
+</figure>
+{%- endcomponent anim %}
+
+{% component equation() -%}
+<div class="blog-equation">{{ body | trim | safe }}</div>
+{%- endcomponent equation %}

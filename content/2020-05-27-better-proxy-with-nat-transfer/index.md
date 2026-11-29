@@ -1,9 +1,8 @@
 ---
 title: Better Proxy with NAT Transfer
-lang: en-US
 date: 2020-05-27
-tags: [ network ]
-
+taxonomies:
+  tags: [ network ]
 ---
 
 I have a proxy server that works well, but recently I was quite suffering from the bad networking (very high latency and packet loss) accessing my server.

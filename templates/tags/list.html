@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Tags — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<div class="taxonomy-container">
+  <header class="taxonomy-header">
+    <h1>Tags</h1>
+    <p>{{ terms | length }} topics across posts and reading digests.</p>
+  </header>
+
+  <div class="tag-cloud">
+    {% for term in terms %}
+    <a class="tag-cloud-item" href="{{ term.permalink | safe }}">
+      <span>#{{ term.name }}</span>
+      <span class="tag-count">{{ term.pages | length }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+
+{% block description %}{% if page.description %}{{ page.description }}{% elif page.summary %}{{ page.summary | striptags | truncate(length=160) }}{% else %}{{ config.description }}{% endif %}{% endblock description %}
+
+{% block head_extra %}
+  {% if page.extra.styles is defined %}
+    {% for style in page.extra.styles %}
+    <link rel="stylesheet" href="{{ page.permalink | safe }}{{ style }}">
+    {% endfor %}
+  {% endif %}
+{% endblock head_extra %}
+
+{% block top_bar %}
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+{% endblock top_bar %}
+
+{% block content %}
+<article class="article-shell">
+  <header class="article-header">
+    <div class="article-eyebrow">
+      {% if page.date %}
+      <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+      {% endif %}
+      <span>·</span>
+      <span>{{ page.reading_time }} min read</span>
+      {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+    </div>
+
+    <h1 class="article-title">{{ page.title }}</h1>
+
+    {% if page.taxonomies is defined and page.taxonomies.tags is defined %}
+    <div class="article-tags">
+      {% for tag in page.taxonomies.tags %}
+      <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </header>
+
+  {% set_global toc_total = 0 %}
+  {% for h1 in page.toc %}
+    {% set_global toc_total = toc_total + 1 + (h1.children | length) %}
+  {% endfor %}
+
+  {% if toc_total >= 3 %}
+  <aside class="article-toc" aria-label="Table of contents">
+    <div class="toc-heading">On this page</div>
+    <ul class="toc-list">
+      {% for h1 in page.toc %}
+      <li>
+        <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
+        {% if h1.children %}
+        <ul>
+          {% for h2 in h1.children %}
+          <li>
+            <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+            {% if h2.children %}
+            <ul>
+              {% for h3 in h2.children %}
+              <li><a href="{{ h3.permalink | safe }}">{{ h3.title }}</a></li>
+              {% endfor %}
+            </ul>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+
+  <div class="article-body">
+    {{ page.content | safe }}
+  </div>
+
+  {% if page.lower or page.higher %}
+  <nav class="article-nav" aria-label="Post navigation">
+    <div>
+      {% if page.lower %}
+      <a class="article-nav-card" href="{{ page.lower.permalink | safe }}">
+        <span class="article-nav-dir">&larr; Older</span>
+        <span class="article-nav-title">{{ page.lower.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+    <div>
+      {% if page.higher %}
+      <a class="article-nav-card is-next" href="{{ page.higher.permalink | safe }}">
+        <span class="article-nav-dir">Newer &rarr;</span>
+        <span class="article-nav-title">{{ page.higher.title }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </nav>
+  {% endif %}
+</article>
+{% endblock content %}
+
+{% block scripts_extra %}
+  {% if page.extra.interactive is defined and page.extra.interactive %}
+  <script src="{{ get_url(path='js/interactive.js', trailing_slash=false) }}" defer></script>
+  {% endif %}
+  {% if page.extra.scripts is defined %}
+    {% for script in page.extra.scripts %}
+    <script type="module" src="{{ page.permalink | safe }}{{ script }}" defer></script>
+    {% endfor %}
+  {% endif %}
+{% endblock scripts_extra %}

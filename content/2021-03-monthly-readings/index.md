@@ -1,9 +1,10 @@
 ---
 title: Graphics and System Readings
-lang: en-US
 date: 2021-03-07
-tags: [ graphics, system ]
-
+taxonomies:
+  tags: [ graphics, system ]
+extra:
+  kind: reading
 ---
 
 Blogs and news read during March 2021 that I found interesting.
@@ -11,7 +12,6 @@ Blogs and news read during March 2021 that I found interesting.
 
 Disclaimer: Opinions on my own and please judge the credibility by yourself.
 
-[[toc]]
 
 ### Proton Has Enabled 7000 Windows Games To Run On Linux
 [https://boilingsteam.com/7000-windows-games-working-on-linux-with-proton/](https://boilingsteam.com/7000-windows-games-working-on-linux-with-proton/)  - March 05, 2021

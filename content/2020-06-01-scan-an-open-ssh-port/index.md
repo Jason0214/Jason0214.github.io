@@ -1,9 +1,8 @@
 ---
 title: Scan An Open ssh Port
-lang: en-US
 date: 2020-06-01
-tags: [ network ]
-
+taxonomies:
+  tags: [ network ]
 ---
 
 I was living in a hotel in the quarantine time, which has a very bad network.

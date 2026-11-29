@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphics and System Readings — Jiacheng&#39;s Mini Blog</title>
+  <meta name="description" content="Blogs and news read during Feb. 2021 that I found interesting.">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng&#39;s Mini Blog" href="https://jason0214.github.io/atom.xml">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("blog-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://jason0214.github.io/main.css">
+  
+  
+
+</head>
+<body>
+  
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="https://jason0214.github.io">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Jiacheng&#39;s Mini Blog</span>
+        
+        <span class="brand-sub">— Less tech, more life</span>
+        
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        
+        <a class="nav-link" href="https://jason0214.github.io#posts">Posts</a>
+        <a class="nav-link" href="https://jason0214.github.io#readings">Readings</a>
+        <a class="nav-link" href="https://jason0214.github.io/tags">Tags</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+<article class="article-shell">
+  <header class="article-header">
+    <div class="article-eyebrow">
+      
+      <time datetime="2021-02-28">2021-02-28</time>
+      
+      <span>·</span>
+      <span>5 min read</span>
+    </div>
+
+    <h1 class="article-title">Graphics and System Readings</h1>
+
+    
+    <div class="article-tags">
+      
+      <a class="tag-chip" href="https://jason0214.github.io/tags/graphics/">#graphics</a>
+      
+      <a class="tag-chip" href="https://jason0214.github.io/tags/system/">#system</a>
+      
+    </div>
+    
+  </header>
+
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+  
+  <aside class="article-toc" aria-label="Table of contents">
+    <div class="toc-heading">On this page</div>
+    <ul class="toc-list">
+      
+      <li>
+        <a href="https://jason0214.github.io/2021-02-monthly-readings/#the-complexity-that-lives-in-the-gui">The complexity that lives in the GUI</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/2021-02-monthly-readings/#cameras-and-lenses">Cameras and Lenses</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/2021-02-monthly-readings/#srgb-gamut-clipping">sRGB gamut clipping</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/2021-02-monthly-readings/#wine-on-wayland-an-exciting-first-update">Wine on Wayland: An exciting first update</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/2021-02-monthly-readings/#explanation-of-the-linux-kernel-memory-consistency-model">Explanation of the Linux-Kernel Memory Consistency Model</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/2021-02-monthly-readings/#a-one-bit-processor-explained-reverse-engineering-the-vintage-mc14500b">A one-bit processor explained: reverse-engineering the vintage MC14500B</a>
+        
+      </li>
+      
+    </ul>
+  </aside>
+  
+
+  <div class="article-body">
+    <p>Blogs and news read during Feb. 2021 that I found interesting.</p>
+<span id="continue-reading"></span>
+<p>Disclaimer: Opinions on my own and please judge the credibility by yourself.</p>
+<h3 id="the-complexity-that-lives-in-the-gui">The complexity that lives in the GUI<a class="zola-anchor" href="#the-complexity-that-lives-in-the-gui" aria-label="Anchor link for: the-complexity-that-lives-in-the-gui">🔗</a></h3>
+<p><a rel="external" href="https://blog.royalsloth.eu/posts/the-complexity-that-lives-in-the-gui/">https://blog.royalsloth.eu/posts/the-complexity-that-lives-in-the-gui/</a> -  December 01, 2021</p>
+<blockquote>
+<p>Classes are a great building blocks for the GUI, because they let you divide the complexity into smaller parts each containing just the internal state of one little component ... if you are organizing the stuff in box A you don’t care about the mess that resides in box B.</p>
+</blockquote>
+<blockquote>
+<p>For a while this strategy of “mess in other boxes is not my problem” works, but soon enough you hit the next challenge. ... Connect the boxes ... Lift the state up ... Introduce a message bus... It goes without saying, that none of the presented options are without problems.</p>
+</blockquote>
+<blockquote>
+<p>Connect the boxes: ... It turns out, for small components this strategy works quite well. As usual, it’s often the wrong thing to do when your project grows large and contains hundreds of such inter class communication paths. Not to mention how injecting hundreds of components is tedious, error prone and ugly to look at.</p>
+</blockquote>
+<blockquote>
+<p>Lift the state up: ... handling this accidental complexity is by lifting the state up and storing the state of your component into another box that is usually called the model ... Model View Controller (MVC) gang rejoice ...
+though you improved the situation a little bit, you still have a huge model that is full of weird edge cases... The more modern GUI frameworks usually arm you with some kind of data binding abstraction, which allows to easily propagate data changes from one model to another via the so called one way, two way data binding ... you realize that it would be really useful if you could attach a change listener that would trigger and perform an action on every change of the state object ... Clicking on buttons will start triggering events which will modify the state in the model that will in turn start triggering event listeners causing your GUI to flash like a christmas tree ...</p>
+</blockquote>
+<blockquote>
+<p>Message bus: ... just spamming messages back and forth causes a lot of performance problems ... Why filter out all the irrelevant messages and waste CPU cycles, when you can subscribe to a specific channel that receives only the messages on the topic you are interested in? ... But, it’s so easy to throw yet another message into the void.</p>
+</blockquote>
+<blockquote>
+<p>There is also another way of making GUIs called Immediate Mode that is commonly used for drawing user interfaces in games ... Immediate Mode GUIs somehow never reached the critical mass and you are probably not going to find it outside of the games industry.</p>
+</blockquote>
+<p>A good discussion on the complexity in developing GUI, especiall in the unavoidable cross component communication. Three commonly used design pattern are discussed here. 1) creates ad-hoc links works; but it does not scale 2)  MVC design can scale, still the data bindings (intra component links) can get very complex 3) Message bus (i.e. publish/subscribe) is a good abstraction, but it either waste cycles on filtering irrelevant message or being error prone on finding the right subscriber.
+From my own experience, I have the same feeling as the author that immediate mode GUI like ImGui has fewer issues.</p>
+<h3 id="cameras-and-lenses">Cameras and Lenses<a class="zola-anchor" href="#cameras-and-lenses" aria-label="Anchor link for: cameras-and-lenses">🔗</a></h3>
+<p><a rel="external" href="https://ciechanow.ski/cameras-and-lenses/">https://ciechanow.ski/cameras-and-lenses/</a></p>
+<p>Long article but relaxing to read.
+It has good animations emebed in the text that you can tweak the camera/lens parameters and check how they affect the image.
+New knowledge for me are</p>
+<ol>
+<li>the Bayer filter in demosaicing.</li>
+<li>The cosine-fourth-power law for objects has an angle to the focal axis (Hope it gives some introduction on how real world cameras compensate for this effect, but it does not.)</li>
+<li>The need for a convex thick lens, because parallel glass may "shift" the ray.</li>
+<li>Spherical aberration that appears to be fuzzy focus points because of the imperfection of lens, which can be solved by <a rel="external" href="https://en.wikipedia.org/wiki/Aspheric_lens">aspheric lens</a></li>
+<li>Chromatic aberration that caused by color spectrum having different focus points, which can be solved with <a rel="external" href="https://en.wikipedia.org/wiki/Achromatic_lens">achromatic lens</a></li>
+</ol>
+<h3 id="srgb-gamut-clipping">sRGB gamut clipping<a class="zola-anchor" href="#srgb-gamut-clipping" aria-label="Anchor link for: srgb-gamut-clipping">🔗</a></h3>
+<p><a rel="external" href="https://bottosson.github.io/posts/gamutclipping/">https://bottosson.github.io/posts/gamutclipping/</a></p>
+<p>Gamut clipping is a technique to display HDR content on SDR color space.
+It does some  transformation for out of gamut colors in a perceptual color space.</p>
+<p>In the article the author compares different gamut editing methods, linear/nonlinear.
+The delivered quality seems to be good, but I am wondering what is an advantage over tone mapping?
+(Also I am not sure how does the author get the "unprocessed" HDR image showing on the page?)</p>
+<h3 id="wine-on-wayland-an-exciting-first-update">Wine on Wayland: An exciting first update<a class="zola-anchor" href="#wine-on-wayland-an-exciting-first-update" aria-label="Anchor link for: wine-on-wayland-an-exciting-first-update">🔗</a></h3>
+<p><a rel="external" href="https://www.collabora.com/news-and-blog/news-and-events/wayland-on-wine-an-exciting-first-update.html">https://www.collabora.com/news-and-blog/news-and-events/wayland-on-wine-an-exciting-first-update.html</a></p>
+<blockquote>
+<p>Copy/paste support works well in both directions (native Wayland apps &lt;=&gt; Wine apps) with many common formats already supported. Drag and drop works in the direction of native Wayland apps to Wine apps for many common formats ...</p>
+</blockquote>
+<p>Progress on Wayland driver of Wine. Wine on Wayland is very interesting as it may bring lots of GPU heavy games onto Wayland.
+While previously, games running on Wayland needs to go through XWayland.
+Being able to get rid of X, it might be an opportunity for us to see how Wayland are capable of running games, like performance wise.</p>
+<h3 id="explanation-of-the-linux-kernel-memory-consistency-model">Explanation of the Linux-Kernel Memory Consistency Model<a class="zola-anchor" href="#explanation-of-the-linux-kernel-memory-consistency-model" aria-label="Anchor link for: explanation-of-the-linux-kernel-memory-consistency-model">🔗</a></h3>
+<p><a rel="external" href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/explanation.txt">https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/memory-model/Documentation/explanation.txt</a></p>
+<p>Best explanation of various memory models, cache coherence, etc that I ever read.
+It lies in the Linux kernel (no surprise actually).
+LKMM supports some sort of formal verification, see <a rel="external" href="https://lwn.net/Articles/799218/">Calibrating your fear of big bad optimizing compilers</a> .</p>
+<h3 id="a-one-bit-processor-explained-reverse-engineering-the-vintage-mc14500b">A one-bit processor explained: reverse-engineering the vintage MC14500B<a class="zola-anchor" href="#a-one-bit-processor-explained-reverse-engineering-the-vintage-mc14500b" aria-label="Anchor link for: a-one-bit-processor-explained-reverse-engineering-the-vintage-mc14500b">🔗</a></h3>
+<p><a rel="external" href="https://www.righto.com/2021/02/a-one-bit-processor-explained-reverse.html">https://www.righto.com/2021/02/a-one-bit-processor-explained-reverse.html</a></p>
+<blockquote>
+<p>... CMOS (complementary MOS) circuitry uses two types of transistors, NMOS and PMOS, working together ...</p>
+</blockquote>
+<p>Some introduction on CMOS transistor, which refers to two types of transistors, namely PMOS and NMOS, working together.
+The 1-bit processor MC14500B has circuits on the die that are so simple that can be visually tell how logical gates, inverters, Flip-flop are composed with transistors.</p>
+
+  </div>
+
+  
+  <nav class="article-nav" aria-label="Post navigation">
+    <div>
+      
+      <a class="article-nav-card" href="https://jason0214.github.io/2021-03-monthly-readings/">
+        <span class="article-nav-dir">&larr; Older</span>
+        <span class="article-nav-title">Graphics and System Readings</span>
+      </a>
+      
+    </div>
+    <div>
+      
+      <a class="article-nav-card is-next" href="https://jason0214.github.io/coroutine-to-hide-cache-miss-opt-1/">
+        <span class="article-nav-dir">Newer &rarr;</span>
+        <span class="article-nav-title">Coroutine to Hide Cache Miss Optimization (1)</span>
+      </a>
+      
+    </div>
+  </nav>
+  
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Jiacheng&#39;s Mini Blog · Less tech, more life</span>
+      <div class="footer-links">
+        
+        <a href="https://github.com/Jason0214" rel="noopener noreferrer">GitHub</a>
+        
+        <a href="https://jason0214.github.io/tags">Tags</a>
+        <a href="https://jason0214.github.io/atom.xml">Atom Feed</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://jason0214.github.io/js/site.js" defer></script>
+  
+  
+  
+
+</body>
+</html>

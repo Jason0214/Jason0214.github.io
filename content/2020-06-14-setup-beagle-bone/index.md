@@ -1,9 +1,8 @@
 ---
 title: Setup Beagle Bone
-lang: en-US
 date: 2020-06-14
-tags: [ embedded system ]
-
+taxonomies:
+  tags: [ embedded system ]
 ---
 
 Instructions on setting up development environment on Beagle Bone, in case I forget it again.

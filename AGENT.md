@@ -1,0 +1,46 @@
+# AGENT.md
+
+Guidance for AI agents working in this Zola (`0.23+`) personal blog (`https://jason0214.github.io`).
+
+## Hard Rules
+- Never read or write files outside this repository.
+- Never read or manually edit `docs/` (generated solely by `zola build`).
+- Keep it zero-Node / zero-npm and free of external CDNs (pure Zola, built-in Sass, vanilla HTML/CSS/JS, colocated assets).
+
+## Structure
+- `config.toml` — Zola site config (`compile_sass = true`, `taxonomies = tags`, `[markdown.highlighting]` with Giallo).
+- `content/YYYY-MM-DD-slug/index.md` — Blog post page bundles + colocated assets (images, CSS, JS, standalone HTML).
+- `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`).
+- `sass/main.scss` — Custom stylesheet (light/dark tokens, breakout grid).
+- `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`).
+- `docs/` — Generated static output (**do not read or edit**).
+
+## Writing Posts
+- Use YAML frontmatter (`---`) with `title`, `date`, `taxonomies.tags`, and optional `draft` / `description` / `extra`:
+  ```yaml
+  ---
+  title: Post Title
+  date: 2026-11-29
+  draft: true           # Optional: WIP post — skipped by `zola build`, previewable via `zola serve --drafts`
+  taxonomies:
+    tags: [ systems ]
+  extra:
+    kind: reading       # Optional: places post in homepage Readings section
+    interactive: true   # Optional: loads /js/interactive.js
+    styles: [ "w.css" ] # Optional: colocated CSS loaded only on this page
+    scripts: [ "a.js" ] # Optional: colocated ES module loaded only on this page
+  ---
+  ```
+- Place `<!-- more -->` after the intro summary; never put `<style>`, `<script>`, or large HTML blocks above it.
+- Preserve the author's bilingual (EN/中文) voice and tone.
+
+## Interactive & Animated Posts (Zola 0.23 Tera v2 Components)
+- **Inline stage:** `{% <stage id="..." title="..." badge="..." wide={true} caption="..."> %}...{% </stage> %}` (no blank lines inside raw HTML blocks; prefix post CSS classes).
+- **Isolated iframe animation:** `{{ <anim src="sim.html" title="..." height={430} wide={true} /> }}` (colocated HTML file; posts `{ type: "blog:anim-resize", height }` to `window.parent` and listens for `blog:visibility` / `blog:theme`).
+- **Equation block:** `{% <equation> %}...{% </equation> %}`
+- Pause `requestAnimationFrame` loops when paused, finished, off-screen (`window.BlogInteractive.observeVisibility`), or under `prefers-reduced-motion`.
+
+## Build & Verify
+- Verify without touching `docs/`: `zola check --skip-external-links`
+- Preview locally (uses gitignored `public/`, never touches `docs/`): `zola serve` (or `zola serve --drafts` to include `draft: true` posts)
+- Build before push (enforced by `.git/hooks/pre-push` via `./install_git_hooks.sh`): `zola build --output-dir docs --force`

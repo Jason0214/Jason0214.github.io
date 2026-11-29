@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Better Proxy with NAT Transfer — Jiacheng&#39;s Mini Blog</title>
+  <meta name="description" content="I have a proxy server that works well, but recently I was quite suffering from the bad networking (very high latency and packet loss) accessing my server.
+I hav…">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng&#39;s Mini Blog" href="https://jason0214.github.io/atom.xml">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("blog-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://jason0214.github.io/main.css">
+  
+  
+
+</head>
+<body>
+  
+<div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="https://jason0214.github.io">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Jiacheng&#39;s Mini Blog</span>
+        
+        <span class="brand-sub">— Less tech, more life</span>
+        
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        
+        <a class="nav-link" href="https://jason0214.github.io#posts">Posts</a>
+        <a class="nav-link" href="https://jason0214.github.io#readings">Readings</a>
+        <a class="nav-link" href="https://jason0214.github.io/tags">Tags</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+<article class="article-shell">
+  <header class="article-header">
+    <div class="article-eyebrow">
+      
+      <time datetime="2020-05-27">2020-05-27</time>
+      
+      <span>·</span>
+      <span>2 min read</span>
+    </div>
+
+    <h1 class="article-title">Better Proxy with NAT Transfer</h1>
+
+    
+    <div class="article-tags">
+      
+      <a class="tag-chip" href="https://jason0214.github.io/tags/network/">#network</a>
+      
+    </div>
+    
+  </header>
+
+  
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+  
+  <aside class="article-toc" aria-label="Table of contents">
+    <div class="toc-heading">On this page</div>
+    <ul class="toc-list">
+      
+      <li>
+        <a href="https://jason0214.github.io/better-proxy-with-nat-transfer/#nat-through-iptables">NAT through iptables</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/better-proxy-with-nat-transfer/#verify-nat-works">Verify NAT works</a>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/better-proxy-with-nat-transfer/#add-firewall-rule-to-allow-only-specific-ips">Add firewall rule to allow only specific IPs</a>
+        
+        <ul>
+          
+          <li>
+            <a href="https://jason0214.github.io/better-proxy-with-nat-transfer/#enable-ip-forward">Enable ip forward</a>
+            
+          </li>
+          
+        </ul>
+        
+      </li>
+      
+      <li>
+        <a href="https://jason0214.github.io/better-proxy-with-nat-transfer/#reference">Reference</a>
+        
+      </li>
+      
+    </ul>
+  </aside>
+  
+
+  <div class="article-body">
+    <p>I have a proxy server that works well, but recently I was quite suffering from the bad networking (very high latency and packet loss) accessing my server.</p>
+<p>I have managed to setup another closeby server to do a NAT transfer, which (at least partially) solved the issue.</p>
+<span id="continue-reading"></span><h2 id="nat-through-iptables">NAT through iptables<a class="zola-anchor" href="#nat-through-iptables" aria-label="Anchor link for: nat-through-iptables">🔗</a></h2>
+<p><code>iptables</code> is quite handy to use to setup a NAT.
+Set up a TCP NAT only takes two rules, while a UDP one may be more complex.
+Here is a TCP example:</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -t</span><span style="color: #98C379;"> nat</span><span style="color: #D19A66;"> -A</span><span style="color: #98C379;"> PREROUTING</span><span style="color: #D19A66;"> -p</span><span style="color: #98C379;"> tcp</span><span style="color: #D19A66;"> --dport</span><span style="color: #E06C75;"> $DST_SERVER_PORT</span><span style="color: #D19A66;"> -j</span><span style="color: #98C379;"> DNAT</span><span style="color: #D19A66;"> --to-destination</span><span style="color: #E06C75;"> $DST_SERVER_IP</span><span style="color: #98C379;">:</span><span style="color: #E06C75;">$DST_SERVER_PORT</span></span>
+<span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -t</span><span style="color: #98C379;"> nat</span><span style="color: #D19A66;"> -A</span><span style="color: #98C379;"> POSTROUTING</span><span style="color: #D19A66;"> -p</span><span style="color: #98C379;"> tcp</span><span style="color: #D19A66;"> -d</span><span style="color: #E06C75;"> $DST_SERVER_IP</span><span style="color: #D19A66;"> --dport</span><span style="color: #E06C75;"> $DST_SERVER_PORT</span><span style="color: #D19A66;"> -j</span><span style="color: #98C379;"> SNAT</span><span style="color: #D19A66;"> --to-source</span><span style="color: #E06C75;"> $LOCAL_PRIVATE_IP</span></span></code></pre>
+<p>Note that:</p>
+<ol>
+<li>These two rules do not change the <code>dst port</code>, make sure to set the listening port of the NAT server the same as the destination server.</li>
+<li>when tampering the source IP of the packets, make it the NAT server's private IP (LOCAL_PRIVATE_IP) instead of the public. It could be very likely that your rented NAT server is also running behind another NAT.</li>
+</ol>
+<h2 id="verify-nat-works">Verify NAT works<a class="zola-anchor" href="#verify-nat-works" aria-label="Anchor link for: verify-nat-works">🔗</a></h2>
+<p>Running <code>tcptrack</code> on your NAT server to check the traffic</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> tcptrack</span><span style="color: #D19A66;"> -i</span><span style="color: #98C379;"> eth0</span></span></code></pre>
+<p>If the setting is good, you will see two ESTABLISHED connections for every incoming TCP connection (exactly a NAT will do).</p>
+<h2 id="add-firewall-rule-to-allow-only-specific-ips">Add firewall rule to allow only specific IPs<a class="zola-anchor" href="#add-firewall-rule-to-allow-only-specific-ips" aria-label="Anchor link for: add-firewall-rule-to-allow-only-specific-ips">🔗</a></h2>
+<p>If you are sure that clients will connect to your NAT server from a static IP or subnet.
+It would be better configure it to a firewall rule, so that bandwidth can be saved from transferring random packets in the network.</p>
+<p><img src="http://linux-training.be/networking/images/iptables_filter.png" alt="1" /></p>
+<p>Note the firewall for NAT goes to FORWARD instead of INPUT.</p>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #7F848E;font-style: italic;"># New chain</span></span>
+<span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -N</span><span style="color: #98C379;"> NAT_WHITE_LIST</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #7F848E;font-style: italic;"># Accept the proxy server</span></span>
+<span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -A</span><span style="color: #98C379;"> NAT_WHITE_LIST</span><span style="color: #D19A66;"> --source=</span><span style="color: #E06C75;">$DST_SERVER_IP</span><span style="color: #D19A66;"> -j</span><span style="color: #98C379;"> RETURN</span></span>
+<span class="giallo-l"><span style="color: #7F848E;font-style: italic;"># Accept known IPs</span></span>
+<span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -A</span><span style="color: #98C379;"> NAT_WHITE_LIST</span><span style="color: #D19A66;"> --source=</span><span style="color: #E06C75;">$ALLOWED_DOMAINS</span><span style="color: #D19A66;"> -j</span><span style="color: #98C379;"> RETURN</span><span> </span></span>
+<span class="giallo-l"><span style="color: #7F848E;font-style: italic;"># DROP others</span></span>
+<span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -A</span><span style="color: #98C379;"> NAT_WHITE_LIST</span><span style="color: #D19A66;"> -j</span><span style="color: #98C379;"> DROP</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #7F848E;font-style: italic;"># Enable chain on FORWARD and NAT port </span></span>
+<span class="giallo-l"><span style="color: #61AFEF;">sudo</span><span style="color: #98C379;"> iptables</span><span style="color: #D19A66;"> -A</span><span style="color: #98C379;"> FORWARD</span><span style="color: #D19A66;"> -j</span><span style="color: #98C379;"> NAT_WHITE_LIST</span></span></code></pre><h3 id="enable-ip-forward">Enable ip forward<a class="zola-anchor" href="#enable-ip-forward" aria-label="Anchor link for: enable-ip-forward">🔗</a></h3>
+<pre class="giallo" style="color: #ABB2BF; background-color: #282C34;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #56B6C2;">echo</span><span style="color: #D19A66;"> 1</span><span> &gt;</span><span style="color: #98C379;"> /proc/sys/net/ipv4/ip_forward</span></span></code></pre><h2 id="reference">Reference<a class="zola-anchor" href="#reference" aria-label="Anchor link for: reference">🔗</a></h2>
+<ul>
+<li><a rel="external" href="http://linux-training.be/networking/ch14.html">http://linux-training.be/networking/ch14.html</a></li>
+</ul>
+
+  </div>
+
+  
+  <nav class="article-nav" aria-label="Post navigation">
+    <div>
+      
+      <a class="article-nav-card" href="https://jason0214.github.io/scan-an-open-ssh-port/">
+        <span class="article-nav-dir">&larr; Older</span>
+        <span class="article-nav-title">Scan An Open ssh Port</span>
+      </a>
+      
+    </div>
+    <div>
+      
+      <a class="article-nav-card is-next" href="https://jason0214.github.io/shallow-dive-microfacet/">
+        <span class="article-nav-dir">Newer &rarr;</span>
+        <span class="article-nav-title">Shallow Dive on Microfacet</span>
+      </a>
+      
+    </div>
+  </nav>
+  
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Jiacheng&#39;s Mini Blog · Less tech, more life</span>
+      <div class="footer-links">
+        
+        <a href="https://github.com/Jason0214" rel="noopener noreferrer">GitHub</a>
+        
+        <a href="https://jason0214.github.io/tags">Tags</a>
+        <a href="https://jason0214.github.io/atom.xml">Atom Feed</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://jason0214.github.io/js/site.js" defer></script>
+  
+  
+  
+
+</body>
+</html>
