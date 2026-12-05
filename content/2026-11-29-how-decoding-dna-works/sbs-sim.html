@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sequencing-by-Synthesis (SBS) Live Flow-Cell Simulator</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #111c30;
+    --border: #24344f;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --a: #22c55e;
+    --t: #ef4444;
+    --c: #3b82f6;
+    --g: #f59e0b;
+    --cap: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  .sim-root {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #17253d;
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn:hover { border-color: var(--accent); color: #fff; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06101f; }
+  .btn.primary:hover { background: #7dd3fc; }
+  .tpl-group {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .tpl-input {
+    width: 112px;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #080e1a;
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tpl-input:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+  @media (max-width: 680px) {
+    .stage-grid { grid-template-columns: 1fr; }
+    .tpl-group { margin-left: 0; }
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    font-family: ui-monospace, monospace;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .phase-pill {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 11px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    background: #050a14;
+    border: 1px solid #1c2a42;
+  }
+  .readout-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #080f1d;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 12.5px;
+  }
+  .readout-seq {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-family: ui-monospace, monospace;
+    font-weight: 800;
+  }
+  .chip {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #06101f;
+  }
+  .chip.empty {
+    background: transparent;
+    border: 1px dashed #334155;
+    color: #475569;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .status-line {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    min-height: 1.5em;
+  }
+</style>
+</head>
+<body>
+<div class="sim-root" id="sim-root">
+  <div class="toolbar">
+    <button type="button" class="btn primary" id="btn-play">Pause</button>
+    <button type="button" class="btn" id="btn-step">Next Cycle</button>
+    <button type="button" class="btn" id="btn-speed">1.0&times; Speed</button>
+    <button type="button" class="btn" id="btn-reset">Reset</button>
+    <label class="tpl-group">
+      Template:
+      <input type="text" class="tpl-input" id="tpl-input" value="CATGACTG" maxlength="10" aria-label="Template DNA sequence">
+    </label>
+  </div>
+
+  <div class="stage-grid">
+    <div class="card">
+      <div class="card-head">
+        <span>Molecular Synthesis (1 Cluster)</span>
+        <span class="phase-pill" id="phase-badge">Cycle 1 · Flow</span>
+      </div>
+      <canvas id="strand-canvas" width="520" height="225"></canvas>
+      <div class="status-line" id="status-text">Pouring color-tagged capped bases over the anchored template strand...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span>Flow-Cell Camera View</span>
+        <span id="cam-cycle" style="color:#e2e8f0">0 / 8 called</span>
+      </div>
+      <canvas id="cam-canvas" width="320" height="225"></canvas>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--a)"></i>A (Green)</span>
+        <span><i class="dot" style="background:var(--t)"></i>T (Red)</span>
+        <span><i class="dot" style="background:var(--c)"></i>C (Blue)</span>
+        <span><i class="dot" style="background:var(--g)"></i>G (Yellow)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="readout-bar">
+    <div style="color:#94a3b8;font-family:ui-monospace,monospace;font-size:12px">CALLED READ:</div>
+    <div class="readout-seq" id="readout-seq"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var COMP = { A: "T", T: "A", C: "G", G: "C" };
+  var COLOR = { A: "#22c55e", T: "#ef4444", C: "#3b82f6", G: "#f59e0b" };
+  var TEXT_DARK = { A: "#052e16", T: "#ffffff", C: "#ffffff", G: "#1c1300" };
+  var BASES = ["A", "T", "C", "G"];
+  var PHASES = ["FLOW", "WASH", "PHOTO", "SNIP"];
+  var PHASE_DUR = [1.45, 0.85, 1.15, 0.95]; // seconds per phase at 1x
+
+  var strandCanvas = document.getElementById("strand-canvas");
+  var strandCtx = strandCanvas.getContext("2d");
+  var camCanvas = document.getElementById("cam-canvas");
+  var camCtx = camCanvas.getContext("2d");
+
+  var btnPlay = document.getElementById("btn-play");
+  var btnStep = document.getElementById("btn-step");
+  var btnSpeed = document.getElementById("btn-speed");
+  var btnReset = document.getElementById("btn-reset");
+  var tplInput = document.getElementById("tpl-input");
+  var phaseBadge = document.getElementById("phase-badge");
+  var statusText = document.getElementById("status-text");
+  var camCycle = document.getElementById("cam-cycle");
+  var readoutSeq = document.getElementById("readout-seq");
+
+  var template = "CATGACTG";
+  var cycle = 0; // 0..template.length-1
+  var phase = 0; // 0..3
+  var phaseTime = 0;
+  var called = [];
+  var running = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var visible = true;
+  var rafId = null;
+  var speeds = [0.6, 1.0, 1.8];
+  var speedIdx = 1;
+  var particles = [];
+  var neighbors = [];
+
+  function initNeighbors() {
+    neighbors = [];
+    var rows = 5, cols = 5;
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var isCenter = r === 2 && c === 2;
+        var seq = [];
+        for (var k = 0; k < 12; k++) {
+          seq.push(BASES[(r * 7 + c * 13 + k * 5 + 3) % 4]);
+        }
+        neighbors.push({
+          x: 42 + c * 59 + (isCenter ? 0 : (((r * 17 + c * 29) % 13) - 6)),
+          y: 34 + r * 40 + (isCenter ? 0 : (((r * 23 + c * 11) % 11) - 5)),
+          isCenter: isCenter,
+          seq: seq,
+        });
+      }
+    }
+  }
+
+  function spawnParticles(targetBase) {
+    particles = [];
+    for (var i = 0; i < 16; i++) {
+      var b = i === 0 ? targetBase : BASES[(i * 3 + cycle) % 4];
+      particles.push({
+        base: b,
+        isWinner: i === 0,
+        x0: 25 + ((i * 37 + cycle * 53) % 460),
+        y0: 18 + ((i * 29 + cycle * 19) % 72),
+        vx: 45 + (i % 5) * 18,
+      });
+    }
+  }
+
+  function renderReadout() {
+    readoutSeq.innerHTML = "";
+    for (var i = 0; i < template.length; i++) {
+      var span = document.createElement("span");
+      if (i < called.length) {
+        var b = called[i];
+        span.className = "chip";
+        span.style.background = COLOR[b];
+        span.style.color = TEXT_DARK[b];
+        span.textContent = b;
+      } else {
+        span.className = "chip empty";
+        span.textContent = "?";
+      }
+      readoutSeq.appendChild(span);
+    }
+    camCycle.textContent = called.length + " / " + template.length + " called";
+  }
+
+  function updateStatus() {
+    if (cycle >= template.length) {
+      phaseBadge.textContent = "Complete · " + template.length + " cycles";
+      statusText.textContent = "Read finished: " + called.join("") + " (complementary to template " + template + "). Hit Reset or edit the template to run again.";
+      return;
+    }
+    var tBase = template[cycle];
+    var pBase = COMP[tBase];
+    var pName = PHASES[phase];
+    phaseBadge.textContent = "Cycle " + (cycle + 1) + " · " + pName;
+    if (phase === 0) {
+      statusText.textContent = "Flow: Template position " + (cycle + 1) + " is " + tBase + ", so a capped " + pBase + " snaps into place and blocks further synthesis.";
+    } else if (phase === 1) {
+      statusText.textContent = "Wash: Flushing away all unbound floating nucleotides so only the locked " + pBase + " remains.";
+    } else if (phase === 2) {
+      statusText.textContent = "Laser & Photo: Laser sweeps the slide; our center cluster flashes " + pBase + " and the camera records it!";
+    } else {
+      statusText.textContent = "Snip: Chemical wash cuts off the purple stopper cap & fluorescent dye — strand unlocked for Cycle " + (cycle + 2) + ".";
+    }
+  }
+
+  function renderCurrentFrame() {
+    var progress = cycle < template.length ? Math.min(1, phaseTime / PHASE_DUR[phase]) : 1;
+    drawStrandView(progress);
+    drawCameraView(progress);
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTs = 0;
+  }
+
+  function startLoop() {
+    if (rafId !== null || !running || !visible || cycle >= template.length) return;
+    lastTs = 0;
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function resetSim(autoPlay) {
+    stopLoop();
+    cycle = 0;
+    phase = 0;
+    phaseTime = 0;
+    called = [];
+    spawnParticles(COMP[template[0]]);
+    if (typeof autoPlay === "boolean") running = autoPlay;
+    btnPlay.textContent = running ? "Pause" : "Play";
+    renderReadout();
+    updateStatus();
+    renderCurrentFrame();
+    startLoop();
+  }
+
+  function advanceCycleManual() {
+    stopLoop();
+    if (cycle >= template.length) {
+      resetSim(false);
+      return;
+    }
+    if (called.length <= cycle) {
+      called.push(COMP[template[cycle]]);
+    }
+    cycle++;
+    phase = 0;
+    phaseTime = 0;
+    if (cycle < template.length) {
+      spawnParticles(COMP[template[cycle]]);
+    }
+    renderReadout();
+    updateStatus();
+    renderCurrentFrame();
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawBaseTile(ctx, x, y, size, base, glow, dimmed) {
+    ctx.save();
+    if (glow > 0) {
+      ctx.shadowColor = COLOR[base];
+      ctx.shadowBlur = 18 * glow;
+    }
+    ctx.globalAlpha = dimmed ? 0.55 : 1;
+    drawRoundedRect(ctx, x, y, size, size, 7);
+    ctx.fillStyle = COLOR[base];
+    ctx.fill();
+    if (glow > 0.2) {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = TEXT_DARK[base];
+    ctx.font = "800 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(base, x + size / 2, y + size / 2 + 1);
+    ctx.restore();
+  }
+
+  function drawStrandView(progress) {
+    var w = strandCanvas.width;
+    var h = strandCanvas.height;
+    strandCtx.clearRect(0, 0, w, h);
+
+    // Glass slide floor
+    strandCtx.fillStyle = "#0e1a2e";
+    strandCtx.fillRect(0, h - 22, w, 22);
+    strandCtx.strokeStyle = "#334155";
+    strandCtx.beginPath();
+    strandCtx.moveTo(0, h - 22);
+    strandCtx.lineTo(w, h - 22);
+    strandCtx.stroke();
+    strandCtx.fillStyle = "#64748b";
+    strandCtx.font = "600 10.5px ui-monospace, monospace";
+    strandCtx.fillText("GLASS FLOW-CELL SURFACE (ANCHORED TEMPLATE)", 14, h - 8);
+
+    var n = template.length;
+    var size = n > 8 ? 30 : 34;
+    var gap = n > 8 ? 8 : 10;
+    var capReserve = 52;
+    var totalW = n * size + (n - 1) * gap;
+    var startX = Math.max(16, Math.min((w - totalW) / 2, w - capReserve - totalW - 8));
+    var tplY = 152;
+    var synY = 102;
+
+    // Labels
+    strandCtx.fillStyle = "#64748b";
+    strandCtx.font = "600 11px ui-monospace, monospace";
+    strandCtx.fillText("BUILT COPY", 14, synY - 12);
+    strandCtx.fillText("TEMPLATE", 14, tplY + size + 14);
+
+    // Draw template strand
+    for (var i = 0; i < n; i++) {
+      var bx = startX + i * (size + gap);
+      drawBaseTile(strandCtx, bx, tplY, size, template[i], 0, false);
+      // Hydrogen bond ticks for completed or active bases
+      if (i < cycle || (i === cycle && cycle < n && (phase > 0 || progress > 0.65))) {
+        strandCtx.strokeStyle = "#475569";
+        strandCtx.setLineDash([2, 2]);
+        strandCtx.beginPath();
+        strandCtx.moveTo(bx + size / 2, synY + size + 2);
+        strandCtx.lineTo(bx + size / 2, tplY - 2);
+        strandCtx.stroke();
+        strandCtx.setLineDash([]);
+      }
+    }
+
+    // Draw already synthesized bases (dimmed because dyes were snipped)
+    for (var j = 0; j < Math.min(cycle, n); j++) {
+      var sx = startX + j * (size + gap);
+      drawBaseTile(strandCtx, sx, synY, size, COMP[template[j]], 0, true);
+    }
+
+    if (cycle < n) {
+      var targetX = startX + cycle * (size + gap);
+      var targetBase = COMP[template[cycle]];
+
+      // Floating nucleotides during FLOW & WASH
+      if (phase === 0 || phase === 1) {
+        particles.forEach(function (p) {
+          if (p.isWinner) return;
+          var px = phase === 0
+            ? p.x0 + progress * 36
+            : p.x0 + 36 + progress * (w + 80);
+          var py = p.y0 + Math.sin(progress * 6 + p.x0) * 4;
+          var alpha = phase === 1 ? Math.max(0, 1 - progress * 1.4) : 0.72;
+          strandCtx.save();
+          strandCtx.globalAlpha = alpha;
+          drawBaseTile(strandCtx, px, py, 22, p.base, 0, false);
+          strandCtx.restore();
+        });
+      }
+
+      // Active base position & state
+      var curX = targetX;
+      var curY = synY;
+      var glow = 0.25;
+      var capAlpha = 1;
+
+      if (phase === 0) {
+        var ease = 1 - Math.pow(1 - Math.min(1, progress / 0.78), 3);
+        var winner = particles[0];
+        curX = winner.x0 + (targetX - winner.x0) * ease;
+        curY = winner.y0 + (synY - winner.y0) * ease;
+      } else if (phase === 2) {
+        glow = 0.4 + Math.sin(progress * Math.PI) * 1.1;
+      } else if (phase === 3) {
+        capAlpha = Math.max(0, 1 - progress * 1.3);
+        glow = Math.max(0, 0.4 * (1 - progress));
+      }
+
+      drawBaseTile(strandCtx, curX, curY, size, targetBase, glow, false);
+
+      // Draw purple STOP CAP on right side of active base
+      if (capAlpha > 0.02) {
+        strandCtx.save();
+        strandCtx.globalAlpha = capAlpha;
+        var capX = curX + size + 3 + (phase === 3 ? progress * 18 : 0);
+        var capY = curY + 5 - (phase === 3 ? progress * 16 : 0);
+        drawRoundedRect(strandCtx, capX, capY, 44, 24, 6);
+        strandCtx.fillStyle = "rgba(168, 85, 247, 0.28)";
+        strandCtx.fill();
+        strandCtx.strokeStyle = "#a855f7";
+        strandCtx.lineWidth = 1.5;
+        strandCtx.stroke();
+        strandCtx.fillStyle = "#e9d5ff";
+        strandCtx.font = "700 9.5px ui-monospace, monospace";
+        strandCtx.textAlign = "center";
+        strandCtx.textBaseline = "middle";
+        strandCtx.fillText("CAP", capX + 22, capY + 12);
+        strandCtx.restore();
+      }
+
+      // Laser scan beam during PHOTO phase
+      if (phase === 2) {
+        var beamX = progress * w;
+        var grad = strandCtx.createLinearGradient(beamX - 28, 0, beamX + 28, 0);
+        grad.addColorStop(0, "rgba(56, 189, 248, 0)");
+        grad.addColorStop(0.5, "rgba(56, 189, 248, 0.45)");
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        strandCtx.fillStyle = grad;
+        strandCtx.fillRect(beamX - 28, 0, 56, h - 22);
+      }
+
+      // Wash wave visual
+      if (phase === 1) {
+        var washX = progress * (w + 100) - 50;
+        var wGrad = strandCtx.createLinearGradient(washX - 45, 0, washX + 45, 0);
+        wGrad.addColorStop(0, "rgba(148, 163, 184, 0)");
+        wGrad.addColorStop(0.5, "rgba(148, 163, 184, 0.2)");
+        wGrad.addColorStop(1, "rgba(148, 163, 184, 0)");
+        strandCtx.fillStyle = wGrad;
+        strandCtx.fillRect(washX - 45, 0, 90, h - 22);
+      }
+    }
+  }
+
+  function drawCameraView(progress) {
+    var w = camCanvas.width;
+    var h = camCanvas.height;
+    camCtx.clearRect(0, 0, w, h);
+
+    // Subtle dark grid
+    camCtx.strokeStyle = "rgba(51, 65, 85, 0.25)";
+    camCtx.lineWidth = 1;
+    for (var gx = 32; gx < w; gx += 32) {
+      camCtx.beginPath(); camCtx.moveTo(gx, 0); camCtx.lineTo(gx, h); camCtx.stroke();
+    }
+    for (var gy = 32; gy < h; gy += 32) {
+      camCtx.beginPath(); camCtx.moveTo(0, gy); camCtx.lineTo(w, gy); camCtx.stroke();
+    }
+
+    var isPhoto = cycle < template.length && phase === 2;
+    var flashStrength = isPhoto ? Math.sin(progress * Math.PI) : 0;
+
+    neighbors.forEach(function (dot) {
+      var b = dot.isCenter
+        ? (cycle < template.length ? COMP[template[cycle]] : COMP[template[template.length - 1]])
+        : dot.seq[cycle % dot.seq.length];
+      var radius = dot.isCenter ? 10 : 6.5;
+      var activeGlow = isPhoto ? (dot.isCenter ? 22 * flashStrength + 6 : 10 * flashStrength + 2) : (dot.isCenter && cycle < template.length && phase === 1 ? 6 : 0);
+      var alpha = isPhoto ? (dot.isCenter ? 1 : 0.72) : (dot.isCenter ? 0.45 : 0.2);
+
+      camCtx.save();
+      camCtx.globalAlpha = alpha;
+      camCtx.fillStyle = COLOR[b];
+      if (activeGlow > 0) {
+        camCtx.shadowColor = COLOR[b];
+        camCtx.shadowBlur = activeGlow;
+      }
+      camCtx.beginPath();
+      camCtx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
+      camCtx.fill();
+      camCtx.restore();
+
+      if (dot.isCenter) {
+        camCtx.save();
+        camCtx.strokeStyle = isPhoto ? "#ffffff" : "rgba(56, 189, 248, 0.75)";
+        camCtx.lineWidth = isPhoto ? 2 : 1.25;
+        camCtx.setLineDash([4, 3]);
+        camCtx.beginPath();
+        camCtx.arc(dot.x, dot.y, 18, 0, Math.PI * 2);
+        camCtx.stroke();
+        camCtx.setLineDash([]);
+        camCtx.restore();
+      }
+    });
+
+    if (isPhoto) {
+      var sy = progress * h;
+      camCtx.fillStyle = "rgba(56, 189, 248, 0.25)";
+      camCtx.fillRect(0, sy - 3, w, 6);
+    }
+  }
+
+  var lastTs = 0;
+  function tick(ts) {
+    rafId = null;
+    if (!running || !visible || cycle >= template.length) {
+      lastTs = 0;
+      return;
+    }
+    if (!lastTs) lastTs = ts;
+    var dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+
+    phaseTime += dt * speeds[speedIdx];
+    var dur = PHASE_DUR[phase];
+    if (phaseTime >= dur) {
+      phaseTime = 0;
+      if (phase === 2 && called.length <= cycle) {
+        called.push(COMP[template[cycle]]);
+        renderReadout();
+      }
+      phase++;
+      if (phase >= PHASES.length) {
+        phase = 0;
+        cycle++;
+        if (cycle < template.length) {
+          spawnParticles(COMP[template[cycle]]);
+        } else {
+          running = false;
+          btnPlay.textContent = "Replay";
+        }
+      }
+      updateStatus();
+    }
+
+    renderCurrentFrame();
+    if (running && visible && cycle < template.length) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  btnPlay.addEventListener("click", function () {
+    if (cycle >= template.length) {
+      resetSim(true);
+      return;
+    }
+    running = !running;
+    btnPlay.textContent = running ? "Pause" : "Play";
+    if (running) startLoop();
+    else stopLoop();
+  });
+
+  btnStep.addEventListener("click", function () {
+    running = false;
+    btnPlay.textContent = "Play";
+    advanceCycleManual();
+  });
+
+  btnSpeed.addEventListener("click", function () {
+    speedIdx = (speedIdx + 1) % speeds.length;
+    btnSpeed.textContent = speeds[speedIdx].toFixed(1) + "\u00d7 Speed";
+  });
+
+  btnReset.addEventListener("click", function () {
+    resetSim(true);
+  });
+
+  tplInput.addEventListener("input", function () {
+    var clean = tplInput.value.toUpperCase().replace(/[^ATCG]/g, "");
+    tplInput.value = clean;
+    if (clean.length >= 1) {
+      template = clean;
+      resetSim(true);
+    }
+  });
+
+  // Parent iframe messaging protocol (auto-height + off-screen auto-pause)
+  function reportHeight() {
+    var root = document.getElementById("sim-root");
+    if (!root || !window.parent || window.parent === window) return;
+    var target = window.location.origin && window.location.origin !== "null" ? window.location.origin : "*";
+    window.parent.postMessage(
+      { type: "blog:anim-resize", height: Math.ceil(root.getBoundingClientRect().height) + 4 },
+      target
+    );
+  }
+
+  window.addEventListener("message", function (ev) {
+    if (ev.source !== window.parent) return;
+    if (window.location.origin !== "null" && ev.origin !== window.location.origin) return;
+    if (!ev.data) return;
+    if (ev.data.type === "blog:visibility") {
+      visible = !!ev.data.visible;
+      if (visible && running) startLoop();
+      else if (!visible) stopLoop();
+    } else if (ev.data.type === "blog:theme") {
+      if (ev.data.reducedMotion && running) {
+        running = false;
+        btnPlay.textContent = "Play";
+        stopLoop();
+      }
+      reportHeight();
+    }
+  });
+
+  var simRoot = document.getElementById("sim-root");
+  if ("ResizeObserver" in window && simRoot) {
+    new ResizeObserver(reportHeight).observe(simRoot);
+  }
+  window.addEventListener("resize", reportHeight);
+  initNeighbors();
+  resetSim(running);
+  setTimeout(reportHeight, 60);
+})();
+</script>
+</body>
+</html>
