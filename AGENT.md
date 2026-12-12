@@ -1,6 +1,6 @@
 # AGENT.md
 
-Guidance for AI agents working in this Zola (`0.23+`) personal blog (`https://jason0214.github.io`).
+Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal blog (`https://jason0214.github.io`).
 
 ## Hard Rules
 - Never read or write files outside this repository.
@@ -8,6 +8,7 @@ Guidance for AI agents working in this Zola (`0.23+`) personal blog (`https://ja
 - Keep it zero-Node / zero-npm and free of external CDNs (pure Zola, built-in Sass, vanilla HTML/CSS/JS, colocated assets).
 
 ## Structure
+- `.zola-version` — Pinned Zola version (installed via `./install_deps.sh`, enforced by `.git/hooks/pre-push`).
 - `config.toml` — Zola site config (`compile_sass = true`, `taxonomies = tags`, `[markdown.highlighting]` with Giallo).
 - `content/YYYY-MM-DD-slug/index.md` — Blog post page bundles + colocated assets (images, CSS, JS, standalone HTML).
 - `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`).
@@ -41,6 +42,7 @@ Guidance for AI agents working in this Zola (`0.23+`) personal blog (`https://ja
 - Pause `requestAnimationFrame` loops when paused, finished, off-screen (`window.BlogInteractive.observeVisibility`), or under `prefers-reduced-motion`.
 
 ## Build & Verify
+- Install/upgrade pinned Zola: `./install_deps.sh`
 - Verify without touching `docs/`: `zola check --skip-external-links`
 - Preview locally (uses gitignored `public/`, never touches `docs/`): `zola serve` (or `zola serve --drafts` to include `draft: true` posts)
 - Build before push (enforced by `.git/hooks/pre-push` via `./install_git_hooks.sh`): `zola build --output-dir docs --force`
