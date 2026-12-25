@@ -658,23 +658,34 @@ img {
   }
 }
 
-// Sticky Table of Contents on extra-wide desktop viewports (clears 1000px breakout stages)
+// Sticky Table of Contents on desktop viewports (>= 1360px, including 1440px laptops)
+@media (min-width: 1360px) and (max-width: 1499px) {
+  .article-shell {
+    --wide-width: 900px;
+  }
+}
+
 .article-toc {
   display: none;
 
-  @media (min-width: 1500px) {
+  @media (min-width: 1360px) {
     display: block;
     position: fixed;
     z-index: 20;
     top: calc(var(--nav-height) + 2.5rem);
-    right: max(1.25rem, calc((100vw - var(--wide-width)) / 2 - 225px));
-    width: 205px;
+    right: max(1.25rem, calc((100vw - var(--wide-width)) / 2 - 205px));
+    width: 185px;
     max-height: calc(100vh - var(--nav-height) - 4.5rem);
     overflow-y: auto;
     padding-left: 0.9rem;
     border-left: 1px solid var(--border);
     font-size: 0.78rem;
     line-height: 1.45;
+  }
+
+  @media (min-width: 1500px) {
+    right: max(1.25rem, calc((100vw - var(--wide-width)) / 2 - 225px));
+    width: 205px;
   }
 }
 
@@ -801,7 +812,7 @@ img {
   }
 
   blockquote {
-    margin: 1.5rem 0;
+    margin: 0.45rem 0 1.5rem;
     padding: 0.85rem 1.2rem;
     border-left: 3px solid var(--accent);
     background: var(--bg-subtle);
@@ -834,7 +845,7 @@ img {
   // Fenced code blocks
   pre {
     position: relative;
-    margin: 1.45rem 0;
+    margin: 0.45rem 0 1.5rem;
     padding: 0.9rem 1.15rem;
     border-radius: var(--radius-md);
     background: var(--code-block-bg) !important;
@@ -868,7 +879,7 @@ img {
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 1.6rem 0;
+    margin: 0.45rem 0 1.5rem;
     font-size: 0.91rem;
     line-height: 1.55;
     display: block;
@@ -1068,7 +1079,7 @@ img {
 // ----------------------------------------------------------------------------
 
 .blog-frame {
-  margin: 1.85rem 0;
+  margin: 0.5rem 0 1.55rem;
   break-inside: avoid;
 
   &.is-compact {
@@ -1163,7 +1174,7 @@ img {
 // ----------------------------------------------------------------------------
 
 .blog-compare {
-  margin: 1.85rem 0;
+  margin: 0.5rem 0 1.55rem;
   break-inside: avoid;
 
   .blog-frame-mat {
@@ -1406,7 +1417,7 @@ img {
 // ----------------------------------------------------------------------------
 
 .blog-mermaid {
-  margin: 1.85rem 0;
+  margin: 0.5rem 0 1.55rem;
   padding: clamp(0.75rem, 2vw, 1.25rem);
   background: var(--frame-mat-bg);
   border: 1px solid var(--frame-mat-border);
