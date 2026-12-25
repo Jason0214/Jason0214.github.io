@@ -888,6 +888,42 @@ img {
   }
 }
 
+.audio-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-strong);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  &.is-playing {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+}
+
+.audio-pill-icon {
+  font-size: 0.72em;
+  line-height: 1;
+}
+
 .code-copy-btn {
   position: absolute;
   top: 0.6rem;

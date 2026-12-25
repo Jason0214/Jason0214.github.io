@@ -229,4 +229,58 @@
       });
     });
   }
+
+  // 7. Compact inline audio play buttons (.audio-pill)
+  var audioBtns = document.querySelectorAll(".audio-pill[data-audio-src]");
+  if (audioBtns.length > 0) {
+    var activeAudio = null;
+    var activeBtn = null;
+
+    var resetAudioBtn = function (btn) {
+      if (!btn) return;
+      btn.classList.remove("is-playing");
+      btn.setAttribute("aria-pressed", "false");
+      var icon = btn.querySelector(".audio-pill-icon");
+      if (icon) icon.textContent = "▶";
+    };
+
+    var stopActive = function () {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      resetAudioBtn(activeBtn);
+      activeBtn = null;
+    };
+
+    audioBtns.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () {
+        var src = btn.getAttribute("data-audio-src");
+        if (!src) return;
+        if (activeBtn === btn) {
+          stopActive();
+          return;
+        }
+        stopActive();
+        var audio = new Audio(src);
+        activeAudio = audio;
+        activeBtn = btn;
+        btn.classList.add("is-playing");
+        btn.setAttribute("aria-pressed", "true");
+        var icon = btn.querySelector(".audio-pill-icon");
+        if (icon) icon.textContent = "■";
+        audio.addEventListener("ended", function () {
+          if (activeBtn === btn) stopActive();
+        });
+        audio.addEventListener("error", function () {
+          if (activeBtn === btn) stopActive();
+        });
+        audio.play().catch(function () {
+          if (activeBtn === btn) stopActive();
+        });
+      });
+    });
+  }
 })();
