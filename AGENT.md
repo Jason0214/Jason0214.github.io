@@ -13,7 +13,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - `content/YYYY-MM-DD-slug/index.md` — Blog post page bundles + colocated assets (images, CSS, JS, standalone HTML).
 - `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`, `frame`).
 - `sass/main.scss` — Custom stylesheet (light/dark tokens, breakout grid).
-- `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`).
+- `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`, auto-loaded self-hosted minimal Mermaid in `static/js/vendor/mermaid-minimal.min.js` + `static/js/mermaid-init.js`).
 - `docs/` — Generated static output (**do not read or edit**).
 
 ## Writing Posts

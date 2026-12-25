@@ -101,6 +101,10 @@
 {% endblock content %}
 
 {% block scripts_extra %}
+  {% if page.content is containing(pat='data-lang="mermaid"') %}
+  <script src="{{ get_url(path='js/vendor/mermaid-minimal.min.js', trailing_slash=false) }}" defer></script>
+  <script src="{{ get_url(path='js/mermaid-init.js', trailing_slash=false) }}" defer></script>
+  {% endif %}
   {% if page.extra.interactive is defined and page.extra.interactive %}
   <script src="{{ get_url(path='js/interactive.js', trailing_slash=false) }}" defer></script>
   {% endif %}

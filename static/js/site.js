@@ -50,6 +50,7 @@
   var codeBlocks = document.querySelectorAll(".article-body pre");
   codeBlocks.forEach(function (pre) {
     if (pre.closest(".blog-stage")) return;
+    if (pre.querySelector('code[data-lang="mermaid"]')) return;
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "code-copy-btn";
