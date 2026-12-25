@@ -283,4 +283,17 @@
       });
     });
   }
+
+  // 8. Before / After image compare sliders (`{{ <compare /> }}`)
+  var compares = document.querySelectorAll("[data-compare]");
+  compares.forEach(function (fig) {
+    var range = fig.querySelector(".blog-compare-range");
+    if (!range) return;
+    var sync = function () {
+      fig.style.setProperty("--compare-pos", range.value + "%");
+    };
+    range.addEventListener("input", sync);
+    range.addEventListener("change", sync);
+    sync();
+  });
 })();

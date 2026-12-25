@@ -51,3 +51,23 @@
 {%- endif %}
 </figure>
 {%- endcomponent frame %}
+
+{% component compare(before, after, alt="", caption="", before_label="Before", after_label="After", width=0, height=0, wide=false, start=50, id="", class="") -%}
+<figure{% if id != "" %} id="{{ id }}"{% endif %} class="blog-compare{% if wide %} is-wide{% endif %}{% if class != "" %} {{ class }}{% endif %}" data-compare style="--compare-pos: {{ start }}%;">
+  <div class="blog-frame-mat">
+  <div class="blog-compare-stage">
+  <img class="blog-compare-img is-after" src="{{ after }}" alt="{{ alt }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async" draggable="false">
+  <div class="blog-compare-clip">
+  <img class="blog-compare-img is-before" src="{{ before }}" alt="" aria-hidden="true"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="lazy" decoding="async" draggable="false">
+  </div>
+  <span class="blog-compare-badge is-before">{{ before_label }}</span>
+  <span class="blog-compare-badge is-after">{{ after_label }}</span>
+  <div class="blog-compare-divider" aria-hidden="true"><span class="blog-compare-handle">&#8596;</span></div>
+  <input class="blog-compare-range" type="range" min="0" max="100" step="0.5" value="{{ start }}" aria-label="拖动对比 {{ before_label }} 与 {{ after_label }}">
+  </div>
+  </div>
+{%- if caption != "" %}
+  <figcaption class="blog-frame-caption">{{ caption | markdown(inline=true) | safe }}</figcaption>
+{%- endif %}
+</figure>
+{%- endcomponent compare %}
