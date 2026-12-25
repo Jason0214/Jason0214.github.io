@@ -133,4 +133,100 @@
       updateToc();
     }
   }
+
+  // 6. Native <dialog> click-to-zoom lightbox for article images
+  var zoomImgs = document.querySelectorAll(".article-body .blog-frame img, .article-body > p > img");
+  if (zoomImgs.length > 0 && typeof HTMLDialogElement !== "undefined") {
+    var dialog = null;
+    var lbImg = null;
+    var lbCaption = null;
+    var lbZoomBtn = null;
+    var lbStage = null;
+    var lastTrigger = null;
+
+    var setZoomed = function (zoomed) {
+      if (!dialog) return;
+      dialog.classList.toggle("is-zoomed", zoomed);
+      if (lbZoomBtn) {
+        lbZoomBtn.textContent = zoomed ? "Fit" : "1:1";
+        lbZoomBtn.setAttribute("aria-pressed", zoomed ? "true" : "false");
+      }
+      if (zoomed && lbStage) {
+        lbStage.scrollLeft = Math.max(0, (lbStage.scrollWidth - lbStage.clientWidth) / 2);
+        lbStage.scrollTop = Math.max(0, (lbStage.scrollHeight - lbStage.clientHeight) / 2);
+      }
+    };
+
+    var ensureLightbox = function () {
+      if (dialog) return dialog;
+      dialog = document.createElement("dialog");
+      dialog.className = "img-lightbox";
+      dialog.setAttribute("aria-label", "Image preview");
+      dialog.innerHTML =
+        '<div class="img-lightbox-inner">' +
+        '  <div class="img-lightbox-bar">' +
+        '    <button type="button" class="img-lightbox-btn" data-lb-zoom aria-pressed="false" title="Toggle actual size">1:1</button>' +
+        '    <button type="button" class="img-lightbox-btn" data-lb-close aria-label="Close image preview">&times;</button>' +
+        "  </div>" +
+        '  <div class="img-lightbox-stage"><img class="img-lightbox-img" alt=""></div>' +
+        '  <p class="img-lightbox-caption"></p>' +
+        "</div>";
+
+      lbImg = dialog.querySelector(".img-lightbox-img");
+      lbCaption = dialog.querySelector(".img-lightbox-caption");
+      lbZoomBtn = dialog.querySelector("[data-lb-zoom]");
+      lbStage = dialog.querySelector(".img-lightbox-stage");
+
+      dialog.querySelector("[data-lb-close]").addEventListener("click", function () {
+        dialog.close();
+      });
+      lbZoomBtn.addEventListener("click", function () {
+        setZoomed(!dialog.classList.contains("is-zoomed"));
+      });
+      lbImg.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        setZoomed(!dialog.classList.contains("is-zoomed"));
+      });
+      lbStage.addEventListener("click", function (ev) {
+        if (ev.target === lbStage) dialog.close();
+      });
+      dialog.addEventListener("close", function () {
+        setZoomed(false);
+        if (lastTrigger && typeof lastTrigger.focus === "function") {
+          lastTrigger.focus();
+        }
+      });
+
+      document.body.appendChild(dialog);
+      return dialog;
+    };
+
+    var openLightbox = function (img) {
+      lastTrigger = img;
+      ensureLightbox();
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || "";
+      var fig = img.closest("figure");
+      var capEl = fig ? fig.querySelector("figcaption") : null;
+      lbCaption.textContent = (capEl && capEl.textContent.trim()) || img.alt || "";
+      setZoomed(false);
+      dialog.showModal();
+    };
+
+    zoomImgs.forEach(function (img) {
+      if (img.closest("a")) return;
+      img.classList.add("is-zoomable-img");
+      img.setAttribute("tabindex", "0");
+      img.setAttribute("role", "button");
+      img.addEventListener("click", function () {
+        openLightbox(img);
+      });
+      img.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openLightbox(img);
+        }
+      });
+    });
+  }
 })();
