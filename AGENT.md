@@ -11,7 +11,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - `.zola-version` — Pinned Zola version (installed via `./install_deps.sh`, enforced by `.git/hooks/pre-push`).
 - `config.toml` — Zola site config (`compile_sass = true`, `taxonomies = tags`, `[markdown.highlighting]` with Giallo).
 - `content/YYYY-MM-DD-slug/index.md` — Blog post page bundles + colocated assets (images, CSS, JS, standalone HTML).
-- `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`).
+- `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`, `frame`).
 - `sass/main.scss` — Custom stylesheet (light/dark tokens, breakout grid).
 - `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`).
 - `docs/` — Generated static output (**do not read or edit**).
@@ -39,6 +39,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - **Inline stage:** `{% <stage id="..." title="..." badge="..." wide={true} caption="..."> %}...{% </stage> %}` (no blank lines inside raw HTML blocks; prefix post CSS classes).
 - **Isolated iframe animation:** `{{ <anim src="sim.html" title="..." height={430} wide={true} /> }}` (colocated HTML file; posts `{ type: "blog:anim-resize", height }` to `window.parent` and listens for `blog:visibility` / `blog:theme`).
 - **Equation block:** `{% <equation> %}...{% </equation> %}`
+- **Mat Frame image:** `{{ <frame src="photo.jpg" alt="..." caption="..." width={1600} height={900} wide={true} compact={false} tone="auto" /> }}` (colocated image inside a light/dark-adaptive gallery mat frame; `tone`: `"auto"` | `"dark"` | `"light"`; defaults to `loading="lazy"`; place on its own unindented line below `<!-- more -->`).
 - Pause `requestAnimationFrame` loops when paused, finished, off-screen (`window.BlogInteractive.observeVisibility`), or under `prefers-reduced-motion`.
 
 ## Build & Verify

@@ -33,6 +33,11 @@
   --stage-border: #dde3ea;
   --stage-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 
+  --frame-mat-bg: #f1efe9;
+  --frame-mat-border: #e2dfd7;
+  --frame-img-border: rgba(15, 23, 42, 0.10);
+  --frame-img-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -74,6 +79,11 @@
   --stage-header-bg: #141f33;
   --stage-border: #26354d;
   --stage-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+
+  --frame-mat-bg: #131c26;
+  --frame-mat-border: #223041;
+  --frame-img-border: rgba(255, 255, 255, 0.11);
+  --frame-img-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.30);
 }
 
 // ----------------------------------------------------------------------------
@@ -634,7 +644,8 @@ img {
 
   > .wide-breakout,
   > .blog-stage.is-wide,
-  > .blog-anim.is-wide {
+  > .blog-anim.is-wide,
+  > .blog-frame.is-wide {
     grid-column: wide;
   }
 
@@ -839,7 +850,7 @@ img {
 
   // Images inside prose (scoped so embedded widgets aren't affected)
   > p > img,
-  > figure:not(.blog-stage):not(.blog-anim) img {
+  > figure:not(.blog-stage):not(.blog-anim):not(.blog-frame) img {
     margin: 1.6rem auto;
     border-radius: var(--radius-md);
     border: 1px solid var(--border);
@@ -1007,6 +1018,74 @@ img {
   text-align: center;
   letter-spacing: 0.02em;
   overflow-x: auto;
+}
+
+// ----------------------------------------------------------------------------
+// Mat Frame Image Component (`{{ <frame ... /> }}`)
+// ----------------------------------------------------------------------------
+
+.blog-frame {
+  margin: 1.85rem 0;
+  break-inside: avoid;
+
+  &.is-compact {
+    max-width: 520px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.blog-frame-mat {
+  --frame-pad: clamp(0.5rem, 1.6vw, 0.85rem);
+  --frame-inner-radius: 8px;
+
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--frame-pad);
+  background: var(--frame-mat-bg);
+  border: 1px solid var(--frame-mat-border);
+  border-radius: calc(var(--frame-inner-radius) + var(--frame-pad) + 1px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--frame-inner-radius);
+    box-shadow: 0 0 0 1px var(--frame-img-border), var(--frame-img-shadow);
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+  }
+}
+
+.blog-frame.is-tone-dark .blog-frame-mat {
+  background: #eae6dd;
+  border-color: #dcd7cb;
+}
+
+[data-theme="dark"] .blog-frame.is-tone-dark .blog-frame-mat {
+  background: #16202c;
+  border-color: #27374b;
+
+  img {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.20), var(--frame-img-shadow);
+  }
+}
+
+[data-theme="dark"] .blog-frame.is-tone-light .blog-frame-mat img {
+  filter: brightness(0.86) contrast(1.04);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), var(--frame-img-shadow);
+}
+
+.blog-frame-caption {
+  margin-top: 0.65rem;
+  padding: 0 0.35rem;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
 }
 
 .anim-open-btn {

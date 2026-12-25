@@ -40,3 +40,14 @@
 {% component equation() -%}
 <div class="blog-equation">{{ body | trim | safe }}</div>
 {%- endcomponent equation %}
+
+{% component frame(src, alt="", caption="", id="", width=0, height=0, wide=false, compact=false, tone="auto", loading="lazy", class="") -%}
+<figure{% if id != "" %} id="{{ id }}"{% endif %} class="blog-frame{% if wide and not compact %} is-wide{% endif %}{% if compact %} is-compact{% endif %}{% if tone == "dark" %} is-tone-dark{% elif tone == "light" %} is-tone-light{% endif %}{% if class != "" %} {{ class }}{% endif %}">
+  <div class="blog-frame-mat">
+  <img src="{{ src }}" alt="{{ alt }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %} loading="{% if loading == "eager" %}eager{% else %}lazy{% endif %}"{% if loading == "eager" %} fetchpriority="high"{% endif %} decoding="async">
+  </div>
+{%- if caption != "" %}
+  <figcaption class="blog-frame-caption">{{ caption | markdown(inline=true) | safe }}</figcaption>
+{%- endif %}
+</figure>
+{%- endcomponent frame %}
