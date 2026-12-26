@@ -99,3 +99,26 @@
 </div>
 
 {% endcomponent video_card %}
+
+{% component link_card(url, title, desc="", source="", thumb="", class="") -%}
+<div class="blog-link-card{% if thumb != "" %} has-thumb{% endif %}{% if class != "" %} {{ class }}{% endif %}">
+  <a class="blc-link" href="{{ url }}" target="_blank" rel="noopener noreferrer">
+  <span class="blc-body">
+  <span class="blc-meta">
+  <span class="blc-source">{% if source != "" %}{{ source }}{% else %}Article{% endif %}</span>
+  <span class="blc-ext" aria-hidden="true">&#8599;</span>
+  </span>
+  <span class="blc-title">{{ title }}</span>
+{%- if desc != "" %}
+  <span class="blc-desc">{{ desc }}</span>
+{%- endif %}
+  </span>
+{%- if thumb != "" %}
+  <span class="blc-thumb">
+  <img src="{{ thumb }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  </span>
+{%- endif %}
+  </a>
+</div>
+
+{% endcomponent link_card %}
