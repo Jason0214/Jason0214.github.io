@@ -11,7 +11,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - `.zola-version` — Pinned Zola version (installed via `./install_deps.sh`, enforced by `.git/hooks/pre-push`).
 - `config.toml` — Zola site config (`compile_sass = true`, `taxonomies = tags`, `[markdown.highlighting]` with Giallo).
 - `content/YYYY-MM-DD-slug/index.md` — Blog post page bundles + colocated assets (images, CSS, JS, standalone HTML).
-- `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`, `frame`, `compare`).
+- `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`, `frame`, `compare`, `video_card`).
 - `sass/main.scss` — Custom stylesheet (light/dark tokens, breakout grid).
 - `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`, auto-loaded self-hosted minimal Mermaid in `static/js/vendor/mermaid-minimal.min.js` + `static/js/mermaid-init.js`).
 - `docs/` — Generated static output (**do not read or edit**).
@@ -41,6 +41,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - **Equation block:** `{% <equation> %}...{% </equation> %}`
 - **Mat Frame image:** `{{ <frame src="photo.jpg" alt="..." caption="..." width={1600} height={900} wide={true} compact={false} tone="auto" /> }}` (colocated image inside a light/dark-adaptive gallery mat frame; `tone`: `"auto"` | `"dark"` | `"light"`; defaults to `loading="lazy"`; place on its own unindented line below `<!-- more -->`).
 - **Before / After compare slider:** `{{ <compare before="a.jpg" after="b.jpg" alt="..." caption="..." before_label="原片" after_label="调色后" width={852} height={477} /> }}` (interactive range-based image comparison slider inside a Mat Frame; supports mouse, touch, and keyboard).
+- **Static video card:** `{{ <video_card url="https://..." title="..." thumb="cover.jpg" desc="..." duration="12:34" platform="Bilibili" /> }}` (zero-JS local-thumbnail video preview card; place on its own unindented line below `<!-- more -->`).
 - Pause `requestAnimationFrame` loops when paused, finished, off-screen (`window.BlogInteractive.observeVisibility`), or under `prefers-reduced-motion`.
 
 ## Build & Verify

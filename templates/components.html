@@ -71,3 +71,31 @@
 {%- endif %}
 </figure>
 {%- endcomponent compare %}
+
+{% component video_card(url, title, thumb, desc="", duration="", platform="Bilibili", cta="", class="") -%}
+<div class="blog-video-card{% if class != "" %} {{ class }}{% endif %}">
+  <a class="bvc-link" href="{{ url }}" target="_blank" rel="noopener noreferrer">
+  <span class="bvc-thumb">
+  <img src="{{ thumb }}" alt="{{ title }}" width="800" height="450" loading="lazy" decoding="async">
+  <span class="bvc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg></span>
+{%- if duration != "" %}
+  <span class="bvc-duration">{{ duration }}</span>
+{%- endif %}
+  </span>
+  <span class="bvc-body">
+  <span class="bvc-meta">
+  <span class="bvc-platform">{{ platform }}</span>
+  <span class="bvc-ext" aria-hidden="true">&#8599;</span>
+  </span>
+  <span class="bvc-title">{{ title }}</span>
+{%- if desc != "" %}
+  <span class="bvc-desc">{{ desc }}</span>
+{%- endif %}
+{%- if cta != "" %}
+  <span class="bvc-cta">{{ cta }}</span>
+{%- endif %}
+  </span>
+  </a>
+</div>
+
+{% endcomponent video_card %}
