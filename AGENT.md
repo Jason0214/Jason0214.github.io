@@ -13,7 +13,8 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - `content/YYYY-MM-DD-slug/index.md` — Blog post page bundles + colocated assets (images, CSS, JS, standalone HTML).
 - `templates/` — Custom Tera v2 templates and reusable components (`templates/components.html`: `stage`, `anim`, `equation`, `frame`, `compare`, `video_card`, `link_card`).
 - `sass/main.scss` — Custom stylesheet (light/dark tokens, breakout grid).
-- `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`, auto-loaded self-hosted minimal Mermaid in `static/js/vendor/mermaid-minimal.min.js` + `static/js/mermaid-init.js`).
+- `static/` — Copied verbatim into `docs/` (`static/js/site.js`, opt-in `static/js/interactive.js`, auto-loaded self-hosted minimal Mermaid in `static/js/vendor/mermaid-minimal.min.js` + shared `static/js/mermaid-theme.js` + `static/js/mermaid-init.js`).
+- `tools/wechat-export/` & `wechat.toml` — Standalone Rust CLI that consumes Zola-rendered HTML (plus `static/js/vendor/mermaid-minimal.min.js` + `mermaid-theme.js`) to export a WeChat Official Account ready preview & asset bundle into gitignored `.wechat-export/<slug>/` (guided by `.agents/skills/blog-to-wechat/SKILL.md`).
 - `docs/` — Generated static output (**do not read or edit**).
 
 ## Writing Posts

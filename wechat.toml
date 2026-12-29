@@ -1,0 +1,39 @@
+# Site contract for tools/wechat-export
+# Decouples blog-specific config from the Rust converter binary.
+
+[site]
+base_url = "https://jason0214.github.io"
+blog_name = "Jiacheng's Mini Blog"
+mermaid_js = "static/js/vendor/mermaid-minimal.min.js"
+mermaid_theme_js = "static/js/mermaid-theme.js"
+output_dir = ".wechat-export"
+
+[theme]
+accent = "#2f9e6e"
+ink = "#22292f"
+muted = "#64748b"
+surface = "#f8f9fa"
+border = "#e5e7eb"
+code_bg = "#282c34"
+code_fg = "#abb2bf"
+
+[links]
+# Domains that must never appear in WeChat articles unless explicitly mapped to an allowed URL (e.g. Bilibili).
+drop_domains = [
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "youtu.be",
+]
+
+# Domains that WeChat natively allows as clickable links inside articles.
+clickable_domains = [
+  "mp.weixin.qq.com",
+]
+
+# Reusable URL overrides (e.g. YouTube channel/video -> verified Bilibili equivalent).
+# Set value to "" to explicitly drop a URL without warning.
+# Per-post overrides can also be passed via `--links-map path/to/map.toml`.
+[links.replacements]
+"https://www.youtube.com/@linksphotograph" = "https://space.bilibili.com/3816626"
+"https://www.youtube.com/@littlechineseeverywhere" = "https://space.bilibili.com/17815937"

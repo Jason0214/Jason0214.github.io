@@ -1,1 +1,4 @@
 public/
+.wechat-export/
+tools/wechat-export/target/
+
