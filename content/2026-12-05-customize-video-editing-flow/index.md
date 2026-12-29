@@ -18,7 +18,7 @@ taxonomies:
 
 但是这是一个好的时代，没拍到的故事和无人机 AI 变不出来，但 AI agent 至少帮我跨越最磨人的剪辑门槛。我起码能先交付一个剪辑完的视频了，至于质量嘛，那就只能尽力而为啦。
 
-{{ <video_card url="https://www.bilibili.com/video/BV19GCozkEEx/" title="Laugavegur 2026.7（精彩全收录）" thumb="video-cover-laugavegur-full.jpg" desc="全程由 Antigravity + Neon 剪辑的 5 天冰岛高地重装徒步全收录，还意外撞上 Laugavegur Ultra Marathon。" duration="22:41" platform="Bilibili" cta="前往 B 站观看" /> }}
+{{ <video_card url="https://www.bilibili.com/video/BV19GCozkEEx/" title="Laugavegur 2026.7（精彩全收录）" thumb="video-cover-laugavegur-full.jpg" desc="全程由 Antigravity + Neon 剪辑的 5 天冰岛高地徒步全收录，还意外撞上 Laugavegur Ultra Marathon。" duration="22:41" platform="Bilibili" cta="前往 B 站观看" /> }}
 
 > **B 站视频简介：** 2026/7月我们去了冰岛，直奔Laugavegur徒步。意外之喜还遇上了一年一度的Laugavegur Ultra Marathon。5个月后美景还是念念不忘，于是有了这个精彩片段全收录。2026的当下，只要会说中文就能剪视频，真是个好的时代啊！ 区区3M(non-cached) token，全程antigravity操作。谢谢朋友推荐trail，并一路帮我记录素材。也感谢Neon，qwen和whisper的大力帮助！
 
@@ -185,9 +185,9 @@ Neon一直把很知名的黑色等腰三角形的`Illasúla`山，混淆成了�
 
 ### 程序员友好的版本控制
 
-我们的徒步过程没有跌宕起伏的故事，更多是小的切片。文字版的徒步记录可以看同行队友写的游记：
+我们的徒步过程没有跌宕起伏的故事，更多是小的切片。文字版的徒步记录可以看队友写的游记：
 
-{{ <link_card url="https://mp.weixin.qq.com/s/cRLrRqm3ftzsVAjVuZQsOQ" title="在冰岛的55KM" desc="The Laugavegur Trail · 同行队友写的文字版冰岛五日徒步游记。" source="微信公众号 · 酉时清醒" /> }}
+{{ <link_card url="https://mp.weixin.qq.com/s/cRLrRqm3ftzsVAjVuZQsOQ" title="在冰岛的55KM" desc="The Laugavegur Trail · 队友写的文字版冰岛五日徒步游记。" source="微信公众号 · 酉时清醒" /> }}
 
 线性的按天叙事足以。
 我让 Neon 按天分作章节，为每个章节写了详尽的 Markdown 剪辑脚本，本来打算在最终渲染 1080p 前先审脚本确认细节。
@@ -342,7 +342,7 @@ Neon 的第一版，火山口湖的蓝绿就回来了一些，虽说饱和度稍
 
 之前手动剪片的时候，我又拿GPX 在 [Google Earth Studio](https://www.google.com/earth/studio/) 做了一小段3D的虚拟航拍。
 
-{{ <video_card url="https://www.bilibili.com/video/BV1TcpG66E6Y/" title="Jökultungur Descending（Google Earth Studio 3D Flyover）" thumb="video-cover-google-earth.jpg" desc="用实录 GPX 轨迹在 Google Earth Studio 渲染的 Day 2 冰川舌大下降 3D 航拍预览，最后为了沉浸感忍痛放弃。" duration="1:35" platform="Bilibili" cta="前往 B 站观看" /> }}
+{{ <video_card url="https://www.bilibili.com/video/BV1TcpG66E6Y/" title="Jökultungur Descending（手动 Google Earth Studio 3D Flyover）" thumb="video-cover-google-earth.jpg" desc="前期用实录 GPX 轨迹在 Google Earth Studio 手动制作的 Day 2 冰川舌大下降 3D 航拍预览，最后为了沉浸感忍痛放弃。" duration="1:35" platform="Bilibili" cta="前往 B 站观看" /> }}
 
 私以为还不错，但跟Neon 真诚讨论后觉得Google Earth Studio在正片太破坏徒步的沉浸感，又不如越野跑的冷开场来的好，于是放弃了。
 出乎我意料的是，Neon在制作每一章节的标题卡的时候，又把这段GPX的数据掏了出来。做了一个兼具创意(大概率预训练里偷来的)和美感的路段标题卡。
