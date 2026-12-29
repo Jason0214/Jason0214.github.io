@@ -11,6 +11,14 @@ extra:
   scripts: [ "dna-anim.js" ]
 ---
 
+
+申请基因检测
+医院给的报告只有一行字
+申请要完整数据
+于是我收到了20GB的data
+
+TODO: CAT file showing 150 words
+
 If you have ever wondered how a lab takes a tube of saliva and hands you back a file containing your genetic blueprint, you might picture a sci-fi microscope zooming in on a glowing double helix and scanning it from start to finish like a barcode.
 
 **The reality is wildly stranger.**
@@ -29,9 +37,62 @@ None of these rules are arbitrary. **Every single one traces directly back to a 
 
 Let's walk through the entire journey step by step — no biology or computer science degree required.
 
+{% <stage id="pipeline-map" title="Visual 0 — The Full Journey at a Glance (From Wet Spit to Digital Genome)" badge="End-to-End Map" wide={true} caption="Steps 1–3 happen physically inside test tubes and a glass flow cell; Steps 4–7 happen inside algorithms on a computer."> %}
+<div class="gd-wrap">
+  <svg class="gd-fc-svg" viewBox="0 0 760 225" role="img" aria-label="Six-step end-to-end DNA sequencing pipeline from saliva collection, shearing and bead sizing, flow-cell bridge cloning, 150-cycle laser imaging, FASTQ raw reads, to BWT alignment, pileup, and VCF output">
+    <rect x="14" y="14" width="490" height="22" rx="6" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="259" y="29" fill="#7dd3fc" font-size="11.5" font-weight="700" text-anchor="middle">PART I: WET LAB &amp; PHYSICS (Test Tubes &rarr; Glass Flow Cell)</text>
+    <rect x="514" y="14" width="232" height="22" rx="6" fill="#a855f7" fill-opacity="0.18" stroke="#c084fc" stroke-opacity="0.45"/>
+    <text x="630" y="29" fill="#e9d5ff" font-size="11.5" font-weight="700" text-anchor="middle">PART II: COMPUTER SCIENCE</text>
+    <rect x="14" y="48" width="110" height="126" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="69" y="68" fill="#7dd3fc" font-size="11" font-weight="800" text-anchor="middle">1. COLLECT</text>
+    <text x="69" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">Spit / Blood</text>
+    <text x="69" y="114" fill="#94a3b8" font-size="10.5" text-anchor="middle">Millions of cells</text>
+    <text x="69" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">= millions of</text>
+    <text x="69" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">identical books</text>
+    <path d="M126 111 L138 111" stroke="#38bdf8" stroke-width="2.5"/><polygon points="140,111 133,107 133,115" fill="#38bdf8"/>
+    <rect x="142" y="48" width="110" height="126" rx="9" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="197" y="68" fill="#86efac" font-size="11" font-weight="800" text-anchor="middle">2. SHATTER</text>
+    <text x="197" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">Bead Sieve</text>
+    <text x="197" y="114" fill="#94a3b8" font-size="10.5" text-anchor="middle">Ultrasound cuts</text>
+    <text x="197" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">Filter 300–600 bp</text>
+    <text x="197" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">+ glue adapters</text>
+    <path d="M254 111 L266 111" stroke="#38bdf8" stroke-width="2.5"/><polygon points="268,111 261,107 261,115" fill="#38bdf8"/>
+    <rect x="270" y="48" width="110" height="126" rx="9" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="325" y="68" fill="#fde68a" font-size="11" font-weight="800" text-anchor="middle">3. CLONE</text>
+    <text x="325" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">Flow Cell</text>
+    <text x="325" y="114" fill="#94a3b8" font-size="10.5" text-anchor="middle">Anchor on glass</text>
+    <text x="325" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">Bridge copy into</text>
+    <text x="325" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">~1,000 twins/dot</text>
+    <path d="M382 111 L394 111" stroke="#38bdf8" stroke-width="2.5"/><polygon points="396,111 389,107 389,115" fill="#38bdf8"/>
+    <rect x="398" y="48" width="106" height="126" rx="9" fill="#0f172a" stroke="#ec4899" stroke-width="1.5"/>
+    <text x="451" y="68" fill="#f9a8d4" font-size="11" font-weight="800" text-anchor="middle">4. PHOTO</text>
+    <text x="451" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">150 Flashes</text>
+    <text x="451" y="114" fill="#94a3b8" font-size="10.5" text-anchor="middle">Add 1 base &rarr; snap</text>
+    <text x="451" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">2&times;150 bp pairs</text>
+    <text x="451" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">30&times; depth</text>
+    <path d="M506 111 L516 111" stroke="#c084fc" stroke-width="2.5"/><polygon points="518,111 511,107 511,115" fill="#c084fc"/>
+    <rect x="520" y="48" width="106" height="126" rx="9" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="573" y="68" fill="#e9d5ff" font-size="11" font-weight="800" text-anchor="middle">5. FASTQ</text>
+    <text x="573" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">600M Reads</text>
+    <text x="573" y="114" fill="#94a3b8" font-size="10.5" text-anchor="middle">~50–100 GB text</text>
+    <text x="573" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">Letters + Phred</text>
+    <text x="573" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">quality scores</text>
+    <path d="M628 111 L638 111" stroke="#c084fc" stroke-width="2.5"/><polygon points="640,111 633,107 633,115" fill="#c084fc"/>
+    <rect x="642" y="48" width="104" height="126" rx="9" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="694" y="68" fill="#86efac" font-size="11" font-weight="800" text-anchor="middle">6. DECODE</text>
+    <text x="694" y="92" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">BAM &rarr; VCF</text>
+    <text x="694" y="114" fill="#94a3b8" font-size="10.5" text-anchor="middle">BWT + DP align</text>
+    <text x="694" y="130" fill="#94a3b8" font-size="10.5" text-anchor="middle">Stack 30&times; pileup</text>
+    <text x="694" y="146" fill="#94a3b8" font-size="10.5" text-anchor="middle">~4M unique diffs</text>
+    <text x="380" y="204" fill="#94a3b8" font-size="12" text-anchor="middle">Notice the data funnel: 2 meters of DNA per cell &rarr; ~100 GB of raw flashing-dot reads &rarr; ~4 million personal variants (VCF).</text>
+  </svg>
+</div>
+{% </stage> %}
+
 ---
 
-## Step 0: What Are We Actually Trying to Read?
+## 当我们在读基因的时候我们在读什么
 
 Inside almost every cell of your body sits a manual made of a molecule called **DNA**. Its alphabet has only **four chemical letters**:
 
@@ -53,7 +114,7 @@ How big is this book?
 
 ---
 
-## Step 1: Why Can't We Just Use a Microscope? (And Why We Shred the Book)
+## 显微镜能派上用场吗
 
 Before touching a computer, we hit our first brick wall: **physics**.
 
@@ -62,12 +123,17 @@ The distance between two neighboring letters on a DNA strand is **0.34 nanometer
 
 Because of a law of optics called the **diffraction limit**, a light wave cannot resolve details much smaller than half its wavelength (~200 nm). Trying to read DNA letters with an optical microscope is like trying to read Braille while wearing boxing gloves — worse, **like trying to read Braille with a bowling ball**.
 
-### Restriction #2: Long DNA Snaps Like Wet Spaghetti (And Short DNA Is Too Stiff!)
-Because we can't just look at an intact chromosome, we have to read it chemically on a glass chip. That means breaking long chromosomes into manageable fragments — usually **300 to 600 letters long**.
+### Restriction #2: Long DNA Snaps Like Wet Spaghetti — Why Fragments Must Hit 300–600 Letters
+An intact human chromosome is **50 to 250 million letters long** (up to 8.5 cm stretched out) and only **2 nanometers wide** — an aspect ratio over **10,000,000 : 1**. Under moving liquid (even gentle pipetting), hydrodynamic shear forces pull on opposite ends of the polymer so hard that they literally snap the DNA backbone (*Levinthal & Davison, 1961*).
 
-Wait: why **300–600 letters**, and not 50 or 5,000?
-1. **Below ~150 letters, DNA is rigid.** Double-stranded DNA has a physical stiffness called its **persistence length** (~50 nanometers, or ~150 base pairs). Shorter than that, it acts like an uncooked stick of spaghetti — it literally cannot bend over into an arch!
-2. **Above ~1,000 letters, DNA flops loosely.** On the sequencing glass slide (called a **flow cell**), fragments have to bend over like a bridge to make copies of themselves. Huge strands flop around, tangle with neighbors, and produce blurry, overlapping spots.
+Because we can't handle intact chromosomes anyway, we intentionally shatter them into manageable fragments — typically **300 to 600 letters long** (plus ~120–136 letters of standard adapter handles glued onto both ends).
+
+Wait: why **300–600 letters** specifically, and not 50 or 5,000?
+1. **Why not LONGER than ~600 letters? (Polymer physics & optics):** On the sequencing glass chip (a **flow cell**), each single-stranded fragment has to diffuse down to the glass, bend back over to touch a neighboring primer hook (forming a "bridge"), and clone itself into a tight dot. Longer DNA coils diffuse more slowly, spend far more time floating up in bulk liquid instead of near the surface (an **entropic looping penalty**, since the 3D volume the free end explores grows roughly as *L*<sup>3/2</sup>), crowd out nearby hooks, and grow into **larger, dimmer, fuzzier clusters**. Above **~500–600 letters**, clustering yield drops steeply and base quality — especially on Read 2 — degrades measurably (*Gohl et al., 2019; Tan et al., 2019*).
+2. **Why not SHORTER than ~300 letters? (Geometry, repeats & bridge stress):** A common myth says short DNA is "too stiff to bend" because double-stranded DNA has a bending stiffness (**persistence length**) of **~50 nm (~150 bp)**. In reality, the strand that bends over to form the bridge is **single-stranded DNA (ssDNA)**, whose persistence length is only **~1–3 nm (~2–6 letters)** — floppy as wet thread! In fact, ultra-short fragments and empty adapter dimers (~120–140 bp) cluster *more* aggressively than 450 bp fragments and hijack the flow cell if not cleaned out. The real ~300-letter floor comes from three things:
+   - **Paired-end geometry (`2×150 bp`):** Standard sequencing reads 150 letters from the left and 150 from the right (**300 letters total**). Below 300 letters, the two reads overlap and waste capacity reading the same bases twice. Below **150 letters**, the machine reads right off the end of your DNA into the opposite adapter (**adapter read-through**), crashing signal and quality scores.
+   - **Bridging short repeats:** Inserts of **350–550 letters** are long enough for paired reads to leap straight across ~300-letter repetitive elements like ***Alu* retrotransposons** (which appear over 1 million times in the human genome).
+   - **dsDNA bridge stiffness at extreme shortness:** Once polymerase copies a bent ssDNA bridge into a temporary **double-stranded** arch anchored at both ends, *total* constructs shorter than ~150 bp do feel sharp elastic bending stress (*Mercier, Slater & Mayer, 2003*).
 
 {% <stage title="Visual 1 — Two Physical Laws That Force Our Hand" badge="Physics & Mechanics" wide={true}> %}
 <div class="gd-wrap">
@@ -83,29 +149,416 @@ Wait: why **300–600 letters**, and not 50 or 5,000?
     </div>
     <div class="gd-bridge-grid">
       <div class="gd-bridge-card">
-        <h4 style="color:#fca5a5">Too Short (&lt; 150 letters)</h4>
+        <h4 style="color:#fca5a5">Too Short (&lt; 300 letters)</h4>
         <div class="gd-bridge-vis"><div class="gd-rod"></div></div>
-        <div style="font-size:12px;color:#94a3b8">Shorter than DNA's <strong>persistence length</strong>. Acts like a stiff rod — can't bend over to form a copying bridge on the glass.</div>
+        <div style="font-size:12px;color:#94a3b8">Floppy ssDNA actually clusters <em>too</em> fast (hijacking the chip), overlaps 2&times;150 reads, and causes <strong>adapter read-through</strong> below 150 bp (plus dsDNA arch stress at extreme shortness).</div>
       </div>
       <div class="gd-bridge-card">
         <h4 style="color:#86efac">Just Right (300–600 letters)</h4>
         <div class="gd-bridge-vis"><div class="gd-arch"></div></div>
-        <div style="font-size:12px;color:#94a3b8">Flexible enough to arch cleanly onto a nearby anchor and grow a tight, bright cluster of ~1,000 identical copies.</div>
+        <div style="font-size:12px;color:#94a3b8">No read overlap, spans ~300 bp repeats, diffuses fast, and grows a tight, bright cluster of ~1,000 identical copies below the ~500–600 bp quality drop-off.</div>
       </div>
       <div class="gd-bridge-card">
-        <h4 style="color:#fde68a">Too Long (&gt; 1,000 letters)</h4>
+        <h4 style="color:#fde68a">Too Long (&gt; 600–1,000 letters)</h4>
         <div class="gd-bridge-vis"><div class="gd-flop"></div></div>
-        <div style="font-size:12px;color:#94a3b8">Flops over neighboring clusters, copies slowly, and creates fuzzy, overlapping light blobs the camera can't separate.</div>
+        <div style="font-size:12px;color:#94a3b8">Diffuses slowly, loses its free end in 3D space (entropic looping penalty), crowds primers, and produces dimmer, fuzzier clusters with worse Read 2 quality.</div>
       </div>
     </div>
   </div>
 </div>
 {% </stage> %}
 
-### Why Do We Copy Each Scrap Into ~1,000 Identical Twins?
-Before reading, the machine takes each shredded DNA scrap, glues tiny standard "handle" tags (called **adapters**) onto both ends, washes the scraps across a glass slide coated with matching anchors, and runs **Bridge Amplification** — bending each scrap over and copying it repeatedly right in place until each single scrap becomes a microscopic lawn (a **cluster**) of **~1,000 identical copies**.
+#### Wait: If We Shatter DNA Randomly, How Do We Mount Only 300–600 Letters — Without Leaving Holes?!
+Two fair questions usually pop up right here:
 
-**Root cause (Signal-to-Noise):** A single glowing dye molecule emits only a tiny trickle of light photons — way too faint for a camera sensor to reliably see above electronic background noise. Putting 1,000 identical copies in one spot is like replacing one person whispering in a stadium with **1,000 people shouting the exact same letter in unison**.
+1. **How do we control the length? (A Magnetic Bead Sieve!)**
+   Labs blast the DNA tube with tuned ultrasonic sound waves (or cutting enzymes), which doesn't cut every piece to an exact number — it produces a **bell curve** of lengths centered around **~450 letters** (ranging roughly from 100 to 1,200 letters). Next, they filter that mixture with microscopic **magnetic beads** (**SPRI / AMPure beads**) suspended in a salt + PEG buffer where **longer DNA sticks to beads at lower buffer concentrations than shorter DNA**:
+   - **Pass 1 (Remove > 600 bp):** Add a *small* dose of bead buffer → only huge **> 600 bp** chunks stick to the beads → hold a magnet to the tube and **throw the beads away**, keeping the liquid.
+   - **Pass 2 (Remove < 300 bp):** Add *more* bead buffer to that liquid → now the **300–600 bp** Goldilocks pieces stick to the beads while tiny **< 300 bp** scraps stay floating → hold the magnet, **pour out the liquid**, rinse, and release your clean 300–600 bp DNA!
+   *(So no fragment is literally "450 bp exact" — **~450 bp** is just the average of the filtered bell curve!)*
+2. **Wait — if we throw away the < 300 bp and > 600 bp scraps, didn't we just delete parts of our genome?!**
+   **No — because you never extract DNA from just 1 cell!** A single tube of saliva or blood contains **millions of cells**, each carrying an identical copy of your exact same 3.1-billion-letter book. Because ultrasonic shattering snaps every copy at **completely different random places**, a gene that got smashed into an unusable 90-letter scrap in Cell #1 lands safely inside a 430-letter chunk in Cell #2 and a 490-letter chunk in Cell #3. Imagine shredding **1,000,000 identical copies of *War and Peace*** randomly and throwing out every scrap shorter than 2 inches or longer than 4 inches — every single sentence of the book still survives thousands of times over!
+
+{% <stage id="bead-sieve" title="Visual 1A — How We Control Fragment Size (And Why Filtering Leaves Zero Holes)" badge="Wet-Lab Procedure" wide={true} caption="Click the 3 steps to see ultrasonic shearing, the 2-pass magnetic bead sieve, and why millions of cells guarantee 100% genome coverage."> %}
+<div class="gd-wrap">
+  <p class="gd-sub">How labs turn wildly random shattered DNA into a clean 300–600 bp library without losing a single gene.</p>
+  <input type="radio" id="gd-sv-1" name="gd-sv" class="gd-radio">
+  <input type="radio" id="gd-sv-2" name="gd-sv" class="gd-radio" checked>
+  <input type="radio" id="gd-sv-3" name="gd-sv" class="gd-radio">
+  <div class="gd-tabs">
+    <label for="gd-sv-1" class="gd-tab">1. Ultrasonic Bell Curve</label>
+    <label for="gd-sv-2" class="gd-tab">2. Magnetic Bead Sieve (2 Passes)</label>
+    <label for="gd-sv-3" class="gd-tab">3. Millions of Cells (Zero Holes)</label>
+  </div>
+  <div class="gd-panel gd-sv1">
+    <svg class="gd-fc-svg" viewBox="0 0 760 215" role="img" aria-label="Bell curve of DNA fragment lengths after ultrasonic shearing showing discarded short fragments below 300 bp, kept 300 to 600 bp peak around 450 bp, and discarded long fragments above 600 bp">
+      <text x="380" y="26" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">After Ultrasonic Shearing: Lengths Form a Bell Curve Centered Around ~450 bp</text>
+      <rect x="80" y="44" width="160" height="122" fill="#ef4444" fill-opacity="0.1"/>
+      <rect x="240" y="44" width="230" height="122" fill="#22c55e" fill-opacity="0.14"/>
+      <rect x="470" y="44" width="210" height="122" fill="#f59e0b" fill-opacity="0.1"/>
+      <path d="M80 166 C150 164, 210 130, 260 88 C300 54, 345 48, 355 48 C380 48, 425 68, 470 112 C530 156, 600 165, 680 166" fill="none" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="240" y1="44" x2="240" y2="166" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="470" y1="44" x2="470" y2="166" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="355" y1="48" x2="355" y2="166" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="70" y1="166" x2="690" y2="166" stroke="#64748b" stroke-width="1.5"/>
+      <text x="160" y="70" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">Discard (&lt; 300 bp)</text>
+      <text x="355" y="74" fill="#86efac" font-size="12" font-weight="800" text-anchor="middle">KEEP (300–600 bp)</text>
+      <text x="355" y="90" fill="#bbf7d0" font-size="10.5" text-anchor="middle">Mean ~450 bp (NOT exact!)</text>
+      <text x="575" y="70" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle">Discard (&gt; 600 bp)</text>
+      <text x="100" y="185" fill="#94a3b8" font-size="11" text-anchor="middle">100 bp</text>
+      <text x="240" y="185" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">300 bp</text>
+      <text x="355" y="185" fill="#86efac" font-size="11.5" font-weight="700" text-anchor="middle">~450 bp</text>
+      <text x="470" y="185" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle">600 bp</text>
+      <text x="650" y="185" fill="#94a3b8" font-size="11" text-anchor="middle">1,200+ bp</text>
+    </svg>
+    <div class="gd-note">Notice that “~450 bp” is the <strong>peak average</strong> of a bell curve — individual pieces inside the kept window still vary (370 bp, 442 bp, 530 bp).</div>
+  </div>
+  <div class="gd-panel gd-sv2">
+    <svg class="gd-fc-svg" viewBox="0 0 760 220" role="img" aria-label="Two-pass SPRI magnetic bead size selection showing Pass 1 pulling out long >600 bp fragments on beads and keeping the liquid, and Pass 2 pulling 300 to 600 bp fragments onto beads while short <300 bp fragments wash away">
+      <text x="380" y="24" fill="#bae6fd" font-size="13" font-weight="700" text-anchor="middle">Double-Sided Magnetic Bead Sieve (Longer DNA Sticks to Beads First!)</text>
+      <rect x="24" y="42" width="332" height="162" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+      <text x="190" y="64" fill="#fde68a" font-size="12.5" font-weight="700" text-anchor="middle">Pass 1: Add LOW Bead Buffer</text>
+      <rect x="64" y="78" width="70" height="106" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="136" y="106" width="22" height="52" rx="4" fill="#ef4444" stroke="#fca5a5"/>
+      <text x="147" y="136" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">MAG</text>
+      <circle cx="122" cy="116" r="5" fill="#f59e0b"/><circle cx="122" cy="132" r="5" fill="#f59e0b"/><circle cx="122" cy="148" r="5" fill="#f59e0b"/>
+      <circle cx="88" cy="110" r="3.5" fill="#4ade80"/><circle cx="96" cy="132" r="3.5" fill="#4ade80"/><circle cx="86" cy="152" r="3" fill="#fca5a5"/><circle cx="102" cy="158" r="3" fill="#fca5a5"/>
+      <text x="255" y="102" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle">&gt;600 bp stick to magnet</text>
+      <text x="255" y="118" fill="#fca5a5" font-size="11" text-anchor="middle">&rarr; Throw beads away!</text>
+      <text x="255" y="148" fill="#86efac" font-size="11.5" font-weight="700" text-anchor="middle">Keep liquid (&lt;600 bp)</text>
+      <text x="255" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">Transfer to Tube 2 &rarr;</text>
+      <path d="M362 124 L394 124" stroke="#38bdf8" stroke-width="3"/><polygon points="396,124 386,118 386,130" fill="#38bdf8"/>
+      <rect x="402" y="42" width="334" height="162" rx="10" fill="#0f172a" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="569" y="64" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">Pass 2: Add MORE Bead Buffer</text>
+      <rect x="442" y="78" width="70" height="106" rx="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+      <rect x="514" y="106" width="22" height="52" rx="4" fill="#ef4444" stroke="#fca5a5"/>
+      <text x="525" y="136" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">MAG</text>
+      <circle cx="500" cy="116" r="5" fill="#4ade80"/><circle cx="500" cy="132" r="5" fill="#4ade80"/><circle cx="500" cy="148" r="5" fill="#4ade80"/>
+      <circle cx="466" cy="122" r="3" fill="#fca5a5"/><circle cx="476" cy="146" r="3" fill="#fca5a5"/><circle cx="464" cy="160" r="3" fill="#fca5a5"/>
+      <text x="636" y="102" fill="#86efac" font-size="11.5" font-weight="700" text-anchor="middle">300–600 bp stick to magnet</text>
+      <text x="636" y="118" fill="#bbf7d0" font-size="11" text-anchor="middle">&rarr; KEEP these beads!</text>
+      <text x="636" y="148" fill="#fca5a5" font-size="11.5" font-weight="700" text-anchor="middle">&lt;300 bp stay in liquid</text>
+      <text x="636" y="164" fill="#94a3b8" font-size="10.5" text-anchor="middle">&rarr; Pour down the drain!</text>
+    </svg>
+    <div class="gd-note">Finally, add pure water (no PEG) to Tube 2 — the <strong>300–600 bp</strong> pieces release cleanly off the beads, ready for the flow cell!</div>
+  </div>
+  <div class="gd-panel gd-sv3">
+    <svg class="gd-fc-svg" viewBox="0 0 760 215" role="img" aria-label="Three identical copies of a chromosome from three different cells broken at different random positions so that even when one copy breaks a gene into a discarded short scrap, other cells preserve intact 430 bp and 490 bp fragments covering the entire gene">
+      <text x="380" y="24" fill="#86efac" font-size="13" font-weight="700" text-anchor="middle">Why Throwing Away &lt;300 &amp; &gt;600 bp Scraps Leaves ZERO Holes: Millions of Identical Cells!</text>
+      <rect x="290" y="38" width="180" height="148" rx="6" fill="#38bdf8" fill-opacity="0.1" stroke="#38bdf8" stroke-dasharray="4 3"/>
+      <text x="380" y="54" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">Target Gene Region</text>
+      <text x="48" y="84" fill="#cbd5e1" font-size="11.5" font-weight="700">Cell #1:</text>
+      <rect x="110" y="70" width="210" height="20" rx="4" fill="#22c55e" fill-opacity="0.4" stroke="#4ade80"/><text x="215" y="84" fill="#bbf7d0" font-size="10.5" text-anchor="middle">410 bp (kept)</text>
+      <rect x="326" y="70" width="54" height="20" rx="4" fill="#ef4444" fill-opacity="0.35" stroke="#fca5a5" stroke-dasharray="3 2"/><text x="353" y="84" fill="#fca5a5" font-size="9.5" text-anchor="middle">90 bp &times;</text>
+      <rect x="386" y="70" width="330" height="20" rx="4" fill="#f59e0b" fill-opacity="0.3" stroke="#fde68a" stroke-dasharray="3 2"/><text x="551" y="84" fill="#fde68a" font-size="10.5" text-anchor="middle">820 bp (discarded &times;)</text>
+      <text x="48" y="124" fill="#cbd5e1" font-size="11.5" font-weight="700">Cell #2:</text>
+      <rect x="110" y="110" width="130" height="20" rx="4" fill="#ef4444" fill-opacity="0.3" stroke="#fca5a5" stroke-dasharray="3 2"/><text x="175" y="124" fill="#fca5a5" font-size="10" text-anchor="middle">210 bp &times;</text>
+      <rect x="246" y="110" width="230" height="20" rx="4" fill="#22c55e" fill-opacity="0.65" stroke="#4ade80" stroke-width="1.8"/><text x="361" y="124" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">430 bp &mdash; KEPT! (covers gene)</text>
+      <rect x="482" y="110" width="234" height="20" rx="4" fill="#22c55e" fill-opacity="0.4" stroke="#4ade80"/><text x="599" y="124" fill="#bbf7d0" font-size="10.5" text-anchor="middle">450 bp (kept)</text>
+      <text x="48" y="164" fill="#cbd5e1" font-size="11.5" font-weight="700">Cell #3:</text>
+      <rect x="110" y="150" width="205" height="20" rx="4" fill="#22c55e" fill-opacity="0.4" stroke="#4ade80"/><text x="212" y="164" fill="#bbf7d0" font-size="10.5" text-anchor="middle">400 bp (kept)</text>
+      <rect x="321" y="150" width="255" height="20" rx="4" fill="#22c55e" fill-opacity="0.65" stroke="#4ade80" stroke-width="1.8"/><text x="448" y="164" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">490 bp &mdash; KEPT! (overlapping)</text>
+      <rect x="582" y="150" width="134" height="20" rx="4" fill="#ef4444" fill-opacity="0.3" stroke="#fca5a5" stroke-dasharray="3 2"/><text x="649" y="164" fill="#fca5a5" font-size="10" text-anchor="middle">190 bp &times;</text>
+      <text x="380" y="202" fill="#94a3b8" font-size="11.5" text-anchor="middle">Multiply this by millions of cells in one saliva tube &rarr; every letter survives on thousands of overlapping 300–600 bp chunks.</text>
+    </svg>
+  </div>
+</div>
+{% </stage> %}
+
+<details>
+<summary><strong>Physics &amp; Biology References (Why 300–600 bp)</strong></summary>
+
+- **Hydrodynamic shearing of long DNA:** Levinthal, C., &amp; Davison, P. F. (1961). *Degradation of deoxyribonucleic acid under hydrodynamic shearing forces.* J. Mol. Biol., 3(6), 674–683. DOI: `10.1016/S0022-2836(61)80030-2`
+- **dsDNA (~50 nm) vs. ssDNA (~0.75–3 nm) persistence length:** Smith, S. B., Cui, Y., &amp; Bustamante, C. (1996), *Science* 271(5250), 795–799 (`10.1126/science.271.5250.795`); Murphy, M. C., et al. (2004), *Biophysical Journal* 86(4), 2530–2537 (`10.1016/S0006-3495(04)74308-8`)
+- **Bridge amplification physics &amp; crowding:** Adessi, C., et al. (2000), *Nucleic Acids Research* 28(20), e87 (`10.1093/nar/28.20.e87`); Mercier, J.-F., Slater, G. W., &amp; Mayer, P. (2003), *Biophysical Journal* (`10.1016/S0006-3495(03)74636-0`); Mercier, J.-F., &amp; Slater, G. W. (2005), *Biophysical Journal* 89(1), 32–42 (`10.1529/biophysj.104.051904`)
+- **Illumina size bias &amp; &gt;500 bp Read 2 quality drop:** Gohl, D. M., et al. (2019), *Genome Biology* 20:85 (`10.1186/s13059-019-1691-6`); Tan, G., et al. (2019), *Scientific Reports* (`10.1038/s41598-019-39076-7`); Illumina Support Bulletin, *"How short inserts affect sequencing performance."*
+
+</details>
+
+### Wait — What Even Is This “Glass Slide” (Flow Cell)?
+
+Calling it a “glass slide” makes it sound like a flat piece of microscope glass with saliva smeared on top. In reality, modern DNA sequencing happens inside a **mini-fridge-sized automated robot** (combining liquid pumps, precision heaters, lasers, and a high-speed fluorescence camera), and the “glass slide” is a **palm-sized microfluidic glass cartridge** called a **flow cell**.
+
+{{ <frame src="novaseq-6000-machine.jpg" alt="An Illumina NovaSeq 6000 DNA sequencing machine standing in a laboratory, with a touchscreen displaying live run graphs on top, a glowing green status strip, flow-cell loading tray, and large reagent cabinet underneath." caption="A real whole-genome sequencer (**Illumina NovaSeq 6000**): touchscreen + optics deck on top, chemical reagent drawers and waste jugs below. *(Photo: Magnus Manske, CC BY-SA 4.0, Wikimedia Commons)*" width={1200} height={1600} compact={true} tone="auto" /> }}
+
+Inside the top loading bay of that machine sits the **flow cell** itself — roughly the size of a thick smartphone or a large glass slide wrapped in a white plastic frame:
+
+{{ <frame src="novaseq-6000-flow-cell.jpg" alt="Close-up photo of an Illumina NovaSeq 6000 S4 flow cell showing four horizontal dark glass microfluidic lanes inside a white plastic frame, diamond-shaped fluid inlet ports at each end, and rainbow iridescence across the glass." caption="The “glass slide” up close (**Illumina NovaSeq 6000 S4 flow cell**). Notice the **4 parallel hollow glass lanes**, the tiny diamond inlet/outlet ports at each end where liquid chemicals flow through, and that **rainbow CD-like shimmer** — caused by billions of microscopic nanowell pits etched directly into the glass. *(Photo: Ciro Santilli, CC BY-SA 4.0, Wikimedia Commons)*" width={1800} height={842} wide={true} tone="auto" /> }}
+
+Why is it called a **flow** cell? Because it is actually a **sealed glass sandwich** with paper-thin hollow tunnels (~0.1 mm tall) running down the middle. During a run, the machine pumps your liquid DNA sample — and later hundreds of rounds of glowing chemical letters and wash buffers — straight through those sealed glass tunnels while a laser and camera scan through the clear glass from outside.
+
+**Click through the 4 zoom levels below to go from the lab machine all the way down to the glowing DNA dots inside the glass:**
+
+{% <stage id="flowcell-zoom" title="Visual 1B — Inside the “Glass Slide”: 4-Level Zoom (Machine &rarr; Glowing DNA)" badge="Click Zoom Level" wide={true} caption="How a fridge-sized sequencer, a palm-sized glass cartridge, nanoscale Velcro hooks, and glowing star-like DNA clusters fit together."> %}
+<div class="gd-wrap">
+  <p class="gd-sub">Step from <strong>1 meter</strong> down to <strong>100 nanometers</strong> to see what actually happens inside the flow cell.</p>
+  <input type="radio" id="gd-fc-1" name="gd-fc" class="gd-radio">
+  <input type="radio" id="gd-fc-2" name="gd-fc" class="gd-radio" checked>
+  <input type="radio" id="gd-fc-3" name="gd-fc" class="gd-radio">
+  <input type="radio" id="gd-fc-4" name="gd-fc" class="gd-radio">
+  <div class="gd-tabs">
+    <label for="gd-fc-1" class="gd-tab">1. Inside the Machine (~1 m)</label>
+    <label for="gd-fc-2" class="gd-tab">2. Glass Sandwich (~15 cm)</label>
+    <label for="gd-fc-3" class="gd-tab">3. Nanowell Floor (~100 nm)</label>
+    <label for="gd-fc-4" class="gd-tab">4. Camera View (~1 &mu;m dots)</label>
+  </div>
+  <div class="gd-panel gd-fc1">
+    <svg class="gd-fc-svg" viewBox="0 0 760 245" role="img" aria-label="Cutaway diagram of a DNA sequencer showing reagent pumps, flow cell stage, lasers, camera, and waste tank">
+      <rect x="20" y="72" width="140" height="128" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+      <text x="90" y="96" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Reagent Drawers</text>
+      <rect x="38" y="108" width="28" height="46" rx="4" fill="#22c55e" fill-opacity="0.25" stroke="#22c55e"/>
+      <rect x="76" y="108" width="28" height="46" rx="4" fill="#3b82f6" fill-opacity="0.25" stroke="#3b82f6"/>
+      <rect x="114" y="108" width="28" height="46" rx="4" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b"/>
+      <text x="90" y="176" fill="#94a3b8" font-size="11" text-anchor="middle">DNA, enzymes, dyes,</text>
+      <text x="90" y="190" fill="#94a3b8" font-size="11" text-anchor="middle">&amp; wash buffers</text>
+      <path d="M160 136 L252 136" stroke="#38bdf8" stroke-width="4" stroke-dasharray="7 5"/>
+      <polygon points="252,136 242,130 242,142" fill="#38bdf8"/>
+      <text x="206" y="124" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">Fluidic Pump</text>
+      <rect x="305" y="16" width="150" height="58" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+      <text x="380" y="40" fill="#e9d5ff" font-size="13" font-weight="700" text-anchor="middle">Lasers + Camera</text>
+      <text x="380" y="58" fill="#94a3b8" font-size="11" text-anchor="middle">Scans glass tile by tile</text>
+      <polygon points="355,74 405,74 438,124 322,124" fill="#a855f7" fill-opacity="0.16"/>
+      <line x1="380" y1="74" x2="380" y2="124" stroke="#c084fc" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="255" y="124" width="250" height="28" rx="6" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8" stroke-width="2"/>
+      <text x="380" y="142" fill="#f8fafc" font-size="12.5" font-weight="700" text-anchor="middle">FLOW CELL (“Glass Slide”)</text>
+      <rect x="275" y="158" width="210" height="34" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+      <text x="380" y="179" fill="#cbd5e1" font-size="11.5" text-anchor="middle">Heated / Cooled Metal Stage</text>
+      <path d="M505 136 L598 136" stroke="#64748b" stroke-width="4" stroke-dasharray="7 5"/>
+      <polygon points="598,136 588,130 588,142" fill="#64748b"/>
+      <text x="551" y="124" fill="#94a3b8" font-size="11" text-anchor="middle">Used liquid</text>
+      <rect x="602" y="96" width="136" height="96" rx="10" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+      <text x="670" y="136" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">Waste Jug</text>
+      <text x="670" y="156" fill="#94a3b8" font-size="11" text-anchor="middle">Collects spent wash</text>
+      <text x="670" y="170" fill="#94a3b8" font-size="11" text-anchor="middle">&amp; leftover chemicals</text>
+      <text x="380" y="226" fill="#94a3b8" font-size="12" text-anchor="middle">Think of the sequencer as a miniature automated chemistry lab + fluorescent camera built around one flat glass chip.</text>
+    </svg>
+    <div class="gd-fc-meta"><span class="gd-fc-pill">Fluidics: pumps 4 steps/cycle</span><span class="gd-fc-pill">Optics: lasers + CMOS camera</span><span class="gd-fc-pill">Runs ~24–44 hours per flow cell</span></div>
+  </div>
+  <div class="gd-panel gd-fc2">
+    <svg class="gd-fc-svg" viewBox="0 0 760 245" role="img" aria-label="Side cross-section of a flow cell showing top glass plate, hollow liquid tunnel, and bottom glass plate coated with DNA anchors">
+      <text x="380" y="26" fill="#bae6fd" font-size="13" font-weight="700" text-anchor="middle">Side Cutaway of ONE Hollow Glass Lane (Why It’s Called a “Flow” Cell)</text>
+      <rect x="65" y="48" width="630" height="30" rx="5" fill="#94a3b8" fill-opacity="0.22" stroke="#cbd5e1" stroke-width="1.5"/>
+      <text x="380" y="67" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Top Glass Plate (optically clear — laser &amp; camera look straight through here)</text>
+      <rect x="65" y="78" width="630" height="68" fill="#0ea5e9" fill-opacity="0.14"/>
+      <line x1="65" y1="78" x2="65" y2="146" stroke="#38bdf8" stroke-dasharray="4 4"/>
+      <line x1="695" y1="78" x2="695" y2="146" stroke="#38bdf8" stroke-dasharray="4 4"/>
+      <path d="M25 112 L145 112" stroke="#38bdf8" stroke-width="3.5"/>
+      <polygon points="145,112 135,106 135,118" fill="#38bdf8"/>
+      <path d="M235 112 L345 112" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.8"/>
+      <polygon points="345,112 335,106 335,118" fill="#38bdf8"/>
+      <path d="M435 112 L545 112" stroke="#38bdf8" stroke-width="3" stroke-opacity="0.8"/>
+      <polygon points="545,112 535,106 535,118" fill="#38bdf8"/>
+      <path d="M625 112 L735 112" stroke="#38bdf8" stroke-width="3.5"/>
+      <polygon points="735,112 725,106 725,118" fill="#38bdf8"/>
+      <text x="52" y="102" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">INLET</text>
+      <text x="712" y="102" fill="#7dd3fc" font-size="11" font-weight="700" text-anchor="middle">OUTLET</text>
+      <text x="380" y="99" fill="#bae6fd" font-size="12" font-weight="700" text-anchor="middle">Hollow Microfluidic Tunnel (~0.1 mm tall — thickness of a human hair)</text>
+      <text x="380" y="132" fill="#94a3b8" font-size="11.5" text-anchor="middle">Liquid DNA scraps, enzymes, fluorescent letters &amp; wash solutions flow through here</text>
+      <rect x="65" y="146" width="630" height="36" rx="5" fill="#334155" fill-opacity="0.65" stroke="#cbd5e1" stroke-width="1.5"/>
+      <path d="M120 146 L120 137 M135 146 L135 137 M150 146 L150 137 M165 146 L165 137 M260 146 L260 137 M275 146 L275 137 M290 146 L290 137 M305 146 L305 137 M450 146 L450 137 M465 146 L465 137 M480 146 L480 137 M495 146 L495 137 M590 146 L590 137 M605 146 L605 137 M620 146 L620 137" stroke="#4ade80" stroke-width="2"/>
+      <text x="380" y="169" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">Bottom Glass Plate — coated with billions of microscopic DNA anchor hooks</text>
+      <text x="380" y="212" fill="#94a3b8" font-size="12" text-anchor="middle">Nothing sits exposed in the open air: your DNA is chemically anchored to the glass floor inside a sealed channel.</text>
+    </svg>
+    <div class="gd-fc-meta"><span class="gd-fc-pill">NovaSeq S4 has 4 separate lanes</span><span class="gd-fc-pill">Channel height: ~0.1 mm</span><span class="gd-fc-pill">DNA stays glued while liquids wash past</span></div>
+  </div>
+  <div class="gd-panel gd-fc3">
+    <svg class="gd-fc-svg" viewBox="0 0 760 245" role="img" aria-label="Nanoscale view of etched nanowells on the glass floor carpeted with short P5 and P7 DNA primer hooks catching a DNA fragment">
+      <text x="380" y="24" fill="#86efac" font-size="13" font-weight="700" text-anchor="middle">Zooming 100,000&times; Into the Glass Floor: Etched Nanowells + “DNA Velcro” Lawn</text>
+      <path d="M20 165 L120 165 L135 202 L295 202 L310 165 L450 165 L465 202 L625 202 L640 165 L740 165 L740 226 L20 226 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.8"/>
+      <text x="215" y="220" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Nanowell #1 (~300–400 nm wide)</text>
+      <text x="545" y="220" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Nanowell #2 (holds a different DNA scrap)</text>
+      <line x1="158" y1="202" x2="158" y2="178" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="184" y1="202" x2="184" y2="178" stroke="#f59e0b" stroke-width="3"/>
+      <line x1="215" y1="202" x2="215" y2="178" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="246" y1="202" x2="246" y2="178" stroke="#f59e0b" stroke-width="3"/>
+      <line x1="272" y1="202" x2="272" y2="178" stroke="#38bdf8" stroke-width="3"/>
+      <path d="M158 178 C158 88, 246 88, 246 178" fill="none" stroke="#4ade80" stroke-width="3.5"/>
+      <circle cx="158" cy="178" r="4" fill="#38bdf8"/>
+      <circle cx="246" cy="178" r="4" fill="#f59e0b"/>
+      <text x="202" y="88" fill="#86efac" font-size="11.5" font-weight="700" text-anchor="middle">1 DNA scrap arching over</text>
+      <text x="202" y="102" fill="#94a3b8" font-size="10.5" text-anchor="middle">(Bridge Amplification)</text>
+      <line x1="485" y1="202" x2="485" y2="146" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="498" y1="202" x2="498" y2="142" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="511" y1="202" x2="511" y2="148" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="524" y1="202" x2="524" y2="140" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="537" y1="202" x2="537" y2="145" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="550" y1="202" x2="550" y2="141" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="563" y1="202" x2="563" y2="147" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="576" y1="202" x2="576" y2="143" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="589" y1="202" x2="589" y2="148" stroke="#c084fc" stroke-width="2.5"/>
+      <line x1="602" y1="202" x2="602" y2="144" stroke="#c084fc" stroke-width="2.5"/>
+      <text x="545" y="114" fill="#e9d5ff" font-size="11.5" font-weight="700" text-anchor="middle">After ~35 copy rounds:</text>
+      <text x="545" y="129" fill="#cbd5e1" font-size="10.5" text-anchor="middle">1 full Cluster (~1,000 identical twins!)</text>
+      <rect x="20" y="38" width="215" height="32" rx="6" fill="#0f172a" stroke="#334155"/>
+      <line x1="34" y1="54" x2="50" y2="54" stroke="#38bdf8" stroke-width="3"/>
+      <text x="56" y="58" fill="#cbd5e1" font-size="11">P5 hook</text>
+      <line x1="120" y1="54" x2="136" y2="54" stroke="#f59e0b" stroke-width="3"/>
+      <text x="142" y="58" fill="#cbd5e1" font-size="11">P7 hook</text>
+    </svg>
+    <div class="gd-fc-meta"><span class="gd-fc-pill">Billions of etched pits = rainbow shimmer</span><span class="gd-fc-pill">Hooks match adapters glued to your DNA</span><span class="gd-fc-pill">1 nanowell = 1 pure clonal cluster</span></div>
+  </div>
+  <div class="gd-panel gd-fc4">
+    <svg class="gd-fc-svg" viewBox="0 0 760 245" role="img" aria-label="Simulated fluorescence camera image of a flow cell showing a dark background with dozens of glowing green, red, blue, and yellow cluster dots">
+      <rect x="18" y="20" width="420" height="205" rx="9" fill="#000000" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="62" cy="58" r="6" fill="#22c55e"/><circle cx="112" cy="58" r="6" fill="#ef4444"/><circle cx="162" cy="58" r="6" fill="#3b82f6"/><circle cx="212" cy="58" r="6" fill="#f59e0b"/><circle cx="262" cy="58" r="6" fill="#22c55e"/><circle cx="312" cy="58" r="6" fill="#3b82f6"/><circle cx="362" cy="58" r="6" fill="#ef4444"/><circle cx="404" cy="58" r="5" fill="#1e293b"/>
+      <circle cx="87" cy="96" r="6" fill="#3b82f6"/><circle cx="137" cy="96" r="6" fill="#22c55e"/><circle cx="187" cy="96" r="6" fill="#f59e0b"/><circle cx="237" cy="96" r="6" fill="#ef4444"/><circle cx="287" cy="96" r="6" fill="#22c55e"/><circle cx="337" cy="96" r="6" fill="#f59e0b"/><circle cx="387" cy="96" r="6" fill="#3b82f6"/>
+      <circle cx="62" cy="134" r="6" fill="#f59e0b"/><circle cx="112" cy="134" r="6" fill="#3b82f6"/><circle cx="162" cy="134" r="6" fill="#22c55e"/><circle cx="212" cy="134" r="7" fill="#22c55e" stroke="#ffffff" stroke-width="2"/><circle cx="262" cy="134" r="6" fill="#ef4444"/><circle cx="312" cy="134" r="6" fill="#f59e0b"/><circle cx="362" cy="134" r="6" fill="#22c55e"/><circle cx="404" cy="134" r="6" fill="#ef4444"/>
+      <circle cx="87" cy="172" r="6" fill="#ef4444"/><circle cx="137" cy="172" r="6" fill="#f59e0b"/><circle cx="187" cy="172" r="6" fill="#3b82f6"/><circle cx="237" cy="172" r="6" fill="#3b82f6"/><circle cx="287" cy="172" r="6" fill="#ef4444"/><circle cx="337" cy="172" r="6" fill="#22c55e"/><circle cx="387" cy="172" r="6" fill="#f59e0b"/>
+      <circle cx="62" cy="204" r="5" fill="#1e293b"/><circle cx="112" cy="204" r="6" fill="#22c55e"/><circle cx="162" cy="204" r="6" fill="#ef4444"/><circle cx="212" cy="204" r="6" fill="#f59e0b"/><circle cx="262" cy="204" r="6" fill="#3b82f6"/><circle cx="312" cy="204" r="6" fill="#22c55e"/><circle cx="362" cy="204" r="6" fill="#3b82f6"/><circle cx="404" cy="204" r="6" fill="#22c55e"/>
+      <line x1="221" y1="134" x2="462" y2="96" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <rect x="462" y="28" width="278" height="186" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+      <text x="480" y="54" fill="#f8fafc" font-size="13.5" font-weight="700">What the Camera Actually Sees</text>
+      <text x="480" y="78" fill="#cbd5e1" font-size="12">The sequencer NEVER “sees” a double helix.</text>
+      <text x="480" y="98" fill="#cbd5e1" font-size="12">It photographs a starry grid of glowing dots:</text>
+      <text x="480" y="126" fill="#86efac" font-size="12" font-weight="700">&bull; Highlighted dot = 1 Cluster (~1,000 copies)</text>
+      <text x="480" y="146" fill="#94a3b8" font-size="11.5">This cycle it flashed Green &rarr; letter is A.</text>
+      <text x="480" y="172" fill="#94a3b8" font-size="11.5">Next cycle, the camera snaps the same</text>
+      <text x="480" y="188" fill="#94a3b8" font-size="11.5">X/Y dot again &mdash; 150 photos in a row!</text>
+      <text x="480" y="206" fill="#64748b" font-size="11">(Dark dots = empty nanowells)</text>
+    </svg>
+    <div class="gd-fc-meta"><span class="gd-fc-pill">Up to ~10 billion clusters per S4 flow cell</span><span class="gd-fc-pill">Each X/Y dot &rarr; 1 read in your FASTQ file</span></div>
+  </div>
+</div>
+{% </stage> %}
+
+### How (and Why) Do We Clone Each Scrap Into ~1,000 Identical Twins?
+
+Before reading, we glue two tiny standard "handle" tags (**adapters** — let's call them **Blue `P5`** on the left and **Orange `P7`** on the right) onto every 300–600 bp DNA scrap, then wash them through the glass flow cell. Remember that the glass floor is carpeted with matching upright **Blue (`P5`)** and **Orange (`P7`)** Velcro hooks spaced just ~5–10 nm apart.
+
+#### How ~1,000 Copies Are Physically Made on Glass (Bridge Amplification)
+Each individual DNA scrap that lands in a spot clones itself right in place through **Bridge Amplification** — turning 1 strand into 2, then 4, 8, 16… until ~1,000 identical blades of grass fill one tiny ~0.5 µm patch (a **cluster**).
+
+**Click through the 5 steps below to watch 1 DNA scrap grow into ~1,000 anchored twins:**
+
+{% <stage id="bridge-amp" title="Visual 1C — Bridge Amplification: How 1 DNA Scrap Physically Becomes ~1,000 Twins" badge="5-Step Mechanism" wide={true} caption="Thermal jiggling bends each floppy single strand into a bridge so polymerase can double it right on the glass floor (1 → 2 → 4 → ... → ~1,000)."> %}
+<div class="gd-wrap">
+  <p class="gd-sub">Step through how a single floating DNA fragment turns into a tight clonal lawn of ~1,000 identical copies inside one nanowell.</p>
+  <input type="radio" id="gd-ba-1" name="gd-ba" class="gd-radio">
+  <input type="radio" id="gd-ba-2" name="gd-ba" class="gd-radio">
+  <input type="radio" id="gd-ba-3" name="gd-ba" class="gd-radio" checked>
+  <input type="radio" id="gd-ba-4" name="gd-ba" class="gd-radio">
+  <input type="radio" id="gd-ba-5" name="gd-ba" class="gd-radio">
+  <div class="gd-tabs">
+    <label for="gd-ba-1" class="gd-tab">1. Catch (1 copy)</label>
+    <label for="gd-ba-2" class="gd-tab">2. Weld to Glass</label>
+    <label for="gd-ba-3" class="gd-tab">3. Bend (Bridge)</label>
+    <label for="gd-ba-4" class="gd-tab">4. Copy &amp; Unzip (1 &rarr; 2)</label>
+    <label for="gd-ba-5" class="gd-tab">5. Repeat ~30&times; (&rarr; ~1,000)</label>
+  </div>
+  <div class="gd-panel gd-ba1">
+    <svg class="gd-fc-svg" viewBox="0 0 760 210" role="img" aria-label="Step 1: One single-stranded DNA fragment with P5 and P7 adapters catches onto a matching blue P5 hook on the glass floor">
+      <rect x="20" y="168" width="720" height="28" rx="4" fill="#1e293b" stroke="#64748b"/>
+      <text x="380" y="187" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Glass Flow-Cell Floor (dense carpet of P5 Blue &amp; P7 Orange Velcro hooks)</text>
+      <line x1="120" y1="168" x2="120" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="210" y1="168" x2="210" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="300" y1="168" x2="300" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="390" y1="168" x2="390" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="480" y1="168" x2="480" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="570" y1="168" x2="570" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="650" y1="168" x2="650" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <path d="M308 148 L308 66" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+      <line x1="308" y1="148" x2="308" y2="132" stroke="#38bdf8" stroke-width="4.5"/>
+      <line x1="308" y1="78" x2="308" y2="62" stroke="#f59e0b" stroke-width="4.5"/>
+      <text x="330" y="74" fill="#fde68a" font-size="11.5" font-weight="700">&larr; Orange P7 handle (free tip)</text>
+      <text x="330" y="108" fill="#86efac" font-size="12" font-weight="700">1 floating DNA scrap</text>
+      <text x="330" y="138" fill="#7dd3fc" font-size="11.5" font-weight="700">&larr; Blue P5 end snaps onto Blue hook!</text>
+      <text x="380" y="30" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Step 1: A floating single-stranded DNA scrap hooks onto a matching Blue P5 anchor</text>
+    </svg>
+    <div class="gd-note">Like a piece of kelp snagging onto the ocean floor, one DNA fragment is now tethered to a specific spot on the glass.</div>
+  </div>
+  <div class="gd-panel gd-ba2">
+    <svg class="gd-fc-svg" viewBox="0 0 760 210" role="img" aria-label="Step 2: Polymerase copies the template starting from the glass hook, permanently welding the new strand to the glass while the original washes away">
+      <rect x="20" y="168" width="720" height="28" rx="4" fill="#1e293b" stroke="#64748b"/>
+      <text x="380" y="187" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Glass Flow-Cell Floor</text>
+      <line x1="120" y1="168" x2="120" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="210" y1="168" x2="210" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="300" y1="168" x2="300" y2="62" stroke="#4ade80" stroke-width="4"/>
+      <line x1="300" y1="168" x2="300" y2="142" stroke="#38bdf8" stroke-width="4.5"/>
+      <line x1="300" y1="78" x2="300" y2="62" stroke="#f59e0b" stroke-width="4.5"/>
+      <circle cx="300" cy="168" r="5" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+      <path d="M322 140 L344 74" stroke="#64748b" stroke-width="3" stroke-dasharray="5 4"/>
+      <text x="355" y="92" fill="#94a3b8" font-size="11.5">Original floating strand melts off &amp; washes away</text>
+      <text x="155" y="106" fill="#86efac" font-size="12" font-weight="700" text-anchor="middle">New copy is chemically</text>
+      <text x="155" y="122" fill="#86efac" font-size="12" font-weight="700" text-anchor="middle">WELDED to the glass &rarr;</text>
+      <line x1="390" y1="168" x2="390" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="480" y1="168" x2="480" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="570" y1="168" x2="570" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="650" y1="168" x2="650" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <text x="380" y="30" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Step 2: Polymerase extends the glass hook into a permanently anchored DNA strand</text>
+    </svg>
+    <div class="gd-note">Because DNA polymerase grows directly out of the glass-glued hook, the newly built strand cannot wash away during future chemical rinses.</div>
+  </div>
+  <div class="gd-panel gd-ba3">
+    <svg class="gd-fc-svg" viewBox="0 0 760 210" role="img" aria-label="Step 3: The floppy single-stranded DNA bends over like a bridge so its free orange P7 tip touches an adjacent orange hook on the glass">
+      <rect x="20" y="168" width="720" height="28" rx="4" fill="#1e293b" stroke="#64748b"/>
+      <text x="380" y="187" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Glass Flow-Cell Floor</text>
+      <line x1="120" y1="168" x2="120" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="210" y1="168" x2="210" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <line x1="300" y1="168" x2="300" y2="142" stroke="#38bdf8" stroke-width="4.5"/>
+      <line x1="430" y1="168" x2="430" y2="142" stroke="#f59e0b" stroke-width="4.5"/>
+      <path d="M300 142 C300 58, 430 58, 430 142" fill="none" stroke="#4ade80" stroke-width="4"/>
+      <circle cx="300" cy="142" r="5" fill="#38bdf8"/>
+      <circle cx="430" cy="142" r="5" fill="#f59e0b"/>
+      <text x="365" y="64" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">Floppy ssDNA bends over into a BRIDGE!</text>
+      <text x="530" y="138" fill="#fde68a" font-size="11.5" font-weight="700">&larr; Orange tip snaps onto</text>
+      <text x="530" y="153" fill="#fde68a" font-size="11.5">neighboring Orange P7 hook</text>
+      <line x1="560" y1="168" x2="560" y2="142" stroke="#38bdf8" stroke-width="3.5"/>
+      <line x1="650" y1="168" x2="650" y2="142" stroke="#f59e0b" stroke-width="3.5"/>
+      <text x="380" y="30" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Step 3: Thermal jiggling bends the strand over to touch a neighboring Orange P7 hook</text>
+    </svg>
+    <div class="gd-note">Single-stranded DNA is super flexible (~1–3 nm persistence length), so its free tip naturally arches down and latches onto a nearby complementary hook.</div>
+  </div>
+  <div class="gd-panel gd-ba4">
+    <svg class="gd-fc-svg" viewBox="0 0 760 210" role="img" aria-label="Step 4: Polymerase copies the arched bridge into double-stranded DNA, then a chemical wash unzips the two rails so two upright strands stand side by side">
+      <rect x="20" y="168" width="720" height="28" rx="4" fill="#1e293b" stroke="#64748b"/>
+      <text x="380" y="187" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">Glass Flow-Cell Floor</text>
+      <line x1="120" y1="168" x2="120" y2="142" stroke="#38bdf8" stroke-width="4"/>
+      <line x1="250" y1="168" x2="250" y2="142" stroke="#f59e0b" stroke-width="4"/>
+      <path d="M120 142 C120 62, 250 62, 250 142" fill="none" stroke="#4ade80" stroke-width="3.5"/>
+      <path d="M128 142 C128 72, 242 72, 242 142" fill="none" stroke="#c084fc" stroke-width="3.5"/>
+      <text x="185" y="64" fill="#e9d5ff" font-size="11.5" font-weight="700" text-anchor="middle">Copy arch (double-stranded)</text>
+      <path d="M300 116 L390 116" stroke="#38bdf8" stroke-width="3"/>
+      <polygon points="390,116 378,110 378,122" fill="#38bdf8"/>
+      <text x="345" y="104" fill="#7dd3fc" font-size="11.5" font-weight="700" text-anchor="middle">Unzip (Denature)</text>
+      <line x1="470" y1="168" x2="470" y2="66" stroke="#4ade80" stroke-width="4"/>
+      <line x1="470" y1="168" x2="470" y2="142" stroke="#38bdf8" stroke-width="4.5"/>
+      <line x1="560" y1="168" x2="560" y2="66" stroke="#c084fc" stroke-width="4"/>
+      <line x1="560" y1="168" x2="560" y2="142" stroke="#f59e0b" stroke-width="4.5"/>
+      <text x="515" y="54" fill="#86efac" font-size="12.5" font-weight="700" text-anchor="middle">1 strand just became 2!</text>
+      <text x="652" y="116" fill="#94a3b8" font-size="11.5" text-anchor="middle">Both spring upright,</text>
+      <text x="652" y="132" fill="#94a3b8" font-size="11.5" text-anchor="middle">ready to bend again!</text>
+      <text x="380" y="30" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Step 4: Polymerase builds the partner rail, then a wash unzips them into 2 upright strands</text>
+    </svg>
+    <div class="gd-note">Notice that both strands are welded right next to each other — one forward copy (on Blue) and one reverse-complement copy (on Orange).</div>
+  </div>
+  <div class="gd-panel gd-ba5">
+    <svg class="gd-fc-svg" viewBox="0 0 760 210" role="img" aria-label="Step 5: After about 30 rounds of doubling, ~1,000 identical DNA strands crowd one nanowell, then reverse strands are cleaved off so all remaining copies read the same direction">
+      <rect x="20" y="168" width="720" height="28" rx="4" fill="#1e293b" stroke="#64748b"/>
+      <text x="380" y="187" fill="#94a3b8" font-size="11.5" font-weight="700" text-anchor="middle">1 Single Nanowell / Cluster Spot (~0.5 &mu;m wide)</text>
+      <line x1="80" y1="168" x2="80" y2="82" stroke="#4ade80" stroke-width="3"/><line x1="96" y1="168" x2="96" y2="86" stroke="#c084fc" stroke-width="3"/><line x1="112" y1="168" x2="112" y2="80" stroke="#4ade80" stroke-width="3"/><line x1="128" y1="168" x2="128" y2="84" stroke="#c084fc" stroke-width="3"/><line x1="144" y1="168" x2="144" y2="79" stroke="#4ade80" stroke-width="3"/><line x1="160" y1="168" x2="160" y2="85" stroke="#c084fc" stroke-width="3"/><line x1="176" y1="168" x2="176" y2="82" stroke="#4ade80" stroke-width="3"/><line x1="192" y1="168" x2="192" y2="86" stroke="#c084fc" stroke-width="3"/><line x1="208" y1="168" x2="208" y2="80" stroke="#4ade80" stroke-width="3"/><line x1="224" y1="168" x2="224" y2="84" stroke="#c084fc" stroke-width="3"/><line x1="240" y1="168" x2="240" y2="81" stroke="#4ade80" stroke-width="3"/><line x1="256" y1="168" x2="256" y2="85" stroke="#c084fc" stroke-width="3"/>
+      <text x="168" y="64" fill="#cbd5e1" font-size="11.5" font-weight="700" text-anchor="middle">2 &rarr; 4 &rarr; 8 &rarr; ... &rarr; ~1,000 mixed strands</text>
+      <path d="M292 120 L402 120" stroke="#f59e0b" stroke-width="3"/>
+      <polygon points="402,120 390,114 390,126" fill="#f59e0b"/>
+      <text x="347" y="106" fill="#fde68a" font-size="11.5" font-weight="700" text-anchor="middle">Final “Haircut”</text>
+      <text x="347" y="138" fill="#94a3b8" font-size="10.5" text-anchor="middle">Snip &amp; wash reverse copies</text>
+      <line x1="448" y1="168" x2="448" y2="80" stroke="#4ade80" stroke-width="3.5"/><line x1="472" y1="168" x2="472" y2="83" stroke="#4ade80" stroke-width="3.5"/><line x1="496" y1="168" x2="496" y2="79" stroke="#4ade80" stroke-width="3.5"/><line x1="520" y1="168" x2="520" y2="82" stroke="#4ade80" stroke-width="3.5"/><line x1="544" y1="168" x2="544" y2="80" stroke="#4ade80" stroke-width="3.5"/><line x1="568" y1="168" x2="568" y2="84" stroke="#4ade80" stroke-width="3.5"/><line x1="592" y1="168" x2="592" y2="79" stroke="#4ade80" stroke-width="3.5"/><line x1="616" y1="168" x2="616" y2="83" stroke="#4ade80" stroke-width="3.5"/><line x1="640" y1="168" x2="640" y2="81" stroke="#4ade80" stroke-width="3.5"/><line x1="664" y1="168" x2="664" y2="82" stroke="#4ade80" stroke-width="3.5"/>
+      <text x="556" y="64" fill="#86efac" font-size="12" font-weight="700" text-anchor="middle">All ~1,000 copies point the SAME way!</text>
+      <text x="380" y="30" fill="#e2e8f0" font-size="13" font-weight="700" text-anchor="middle">Step 5: Exponential doubling fills the spot, then one quick snip aligns the whole choir</text>
+    </svg>
+    <div class="gd-note">In theory 10 perfect doublings give <code>2<sup>10</sup> = 1,024</code>; in practice ~25–35 imperfect rounds fill every free hook in the spot. Snipping off the reverse strands ensures all ~1,000 remaining strands flash the exact same letter together on Cycle 1!</div>
+  </div>
+</div>
+{% </stage> %}
+
+#### Why ~1,000 Copies Specifically — Not 1, and Not 1,000,000?
+That "~1,000" number isn't arbitrary either — it is a tight trade-off between **camera physics** and **glass real estate**:
+
+- **Why NOT 1 copy (or 10 copies)?**
+  1. **Too dim for a fast camera (Signal-to-Noise):** One fluorescent dye molecule emits only a tiny trickle of photons before laser light permanently burns it out (*photobleaching*). Putting ~1,000 identical copies in one spot is like replacing one person whispering in a stadium with **1,000 people shouting the exact same letter in unison** — bright enough for a wide-field camera to snap millions of dots in milliseconds.
+  2. **Zero fault tolerance:** Chemistry makes tiny mistakes on every cycle (~0.3% of strands fall out of sync per cycle, as we'll see in Step 3). With 1 strand, a single chemical glitch ruins the whole read immediately. With ~1,000 copies, even if 300 strands drift by Cycle 150, ~700 still shout the true letter.
+- **Why NOT 1,000,000 copies?**
+  - Every copy needs its own physical primer hook on the glass (~5–10 nm apart). **~1,000 copies** fit inside a dot **~0.4–1 µm wide** — already right near the smallest spot an optical camera can sharply resolve!
+  - Growing clusters of **1,000,000 copies** would take **1,000× more glass area** per cluster, fitting **1,000× fewer DNA reads** on each flow cell and making your genome **1,000× more expensive** for virtually zero gain.
 
 ---
 
@@ -208,7 +661,7 @@ For perspective, there are only about **10<sup>80</sup> atoms in the entire obse
 And every extra cycle costs real money in expensive reagents and machine hours. Going from 150 to 300 cycles roughly **doubles the run time and chemical cost** while producing progressively noisier letters.
 
 ### The Genius Workaround: Paired-End Sequencing (`2×150 bp`)
-Wait — remember our DNA fragments on the slide are **~450 letters long**, right?
+Wait — remember our DNA fragments on the slide average **~450 letters long** (each individual fragment has a slightly different length from that 300–600 bp magnetic-sieve bell curve — say 380 bp or 510 bp — not an exact 450!), right?
 
 Instead of torturing the chemistry to read 300 letters in a row and drowning in noise at the end, engineers came up with a brilliant trick:
 1. Read **150 crisp letters from the LEFT end** (Read 1).
@@ -500,6 +953,31 @@ Aligners use **Seed-and-Extend**:
 1. **Seed:** Chop your 150-letter read into short ~20-letter snippets ("seeds") and look them up instantaneously using the BWT index. Even if your read has 2 mutations, at least a few 20-letter seeds will match perfectly and pinpoint the exact neighborhood in the genome!
 2. **Extend (Dynamic Programming):** Zoom into that tiny neighborhood and align the full 150-letter read using a classic computer science grid algorithm (**Needleman-Wunsch / Smith-Waterman**).
 
+{% <stage title="Visual 7A-2 — How Seed-and-Extend Finds a Mutated Read in Milliseconds" badge="2-Step Procedure" wide={true} caption="Instead of running slow dynamic programming across 3 billion letters, BWT exact seeds teleport the aligner straight to the right neighborhood."> %}
+<div class="gd-wrap">
+  <svg class="gd-fc-svg" viewBox="0 0 760 198" role="img" aria-label="Diagram of Seed-and-Extend alignment: a 150 bp read containing a mutation is split into 20 bp seeds, an exact seed matches instantaneously via the BWT index to a candidate coordinate on Chromosome 7, and dynamic programming aligns the full 150 bp read across the mutation">
+    <rect x="20" y="20" width="230" height="72" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="135" y="40" fill="#7dd3fc" font-size="11.5" font-weight="800" text-anchor="middle">STEP 1: CHOP INTO SEEDS</text>
+    <rect x="34" y="52" width="60" height="24" rx="4" fill="#22c55e" fill-opacity="0.3" stroke="#4ade80"/><text x="64" y="68" fill="#bbf7d0" font-size="10.5" font-weight="700" text-anchor="middle">Seed 1 ✓</text>
+    <rect x="102" y="52" width="62" height="24" rx="4" fill="#ef4444" fill-opacity="0.25" stroke="#fca5a5"/><text x="133" y="68" fill="#fca5a5" font-size="10" text-anchor="middle">SNP here &times;</text>
+    <rect x="172" y="52" width="64" height="24" rx="4" fill="#22c55e" fill-opacity="0.3" stroke="#4ade80"/><text x="204" y="68" fill="#bbf7d0" font-size="10.5" font-weight="700" text-anchor="middle">Seed 3 ✓</text>
+    <path d="M254 56 L290 56" stroke="#38bdf8" stroke-width="2.5"/><polygon points="292,56 284,51 284,61" fill="#38bdf8"/>
+    <rect x="296" y="20" width="200" height="72" rx="9" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="396" y="40" fill="#e9d5ff" font-size="11.5" font-weight="800" text-anchor="middle">STEP 2: BWT INSTANT JUMP</text>
+    <text x="396" y="60" fill="#f8fafc" font-size="11.5" text-anchor="middle">20 hops in 1.5 GB index &rarr;</text>
+    <text x="396" y="78" fill="#86efac" font-size="11" font-family="ui-monospace,monospace" text-anchor="middle">Chr7: 117,548,600</text>
+    <path d="M500 56 L536 56" stroke="#c084fc" stroke-width="2.5"/><polygon points="538,56 530,51 530,61" fill="#c084fc"/>
+    <rect x="542" y="20" width="198" height="72" rx="9" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="641" y="40" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">STEP 3: EXTEND (DP GRID)</text>
+    <text x="641" y="60" fill="#cbd5e1" font-size="11" text-anchor="middle">Align full 150 bp locally,</text>
+    <text x="641" y="78" fill="#fde68a" font-size="11" text-anchor="middle">scoring typos &amp; gaps cleanly</text>
+    <rect x="20" y="116" width="720" height="64" rx="9" fill="#020617" stroke="#334155"/>
+    <text x="38" y="138" fill="#94a3b8" font-size="11" font-family="ui-monospace,monospace">Ref  (3B bp): ... G A T T A C A G T A <tspan fill="#fde68a" font-weight="700">C</tspan> C G A T G C T A G ...</text>
+    <text x="38" y="160" fill="#86efac" font-size="11" font-family="ui-monospace,monospace">Read (150bp):     <tspan fill="#4ade80" font-weight="700">G A T T A C</tspan> A G T A <tspan fill="#ef4444" font-weight="700">T</tspan> C <tspan fill="#4ade80" font-weight="700">G A T G C T</tspan> (pinned by Seeds 1 &amp; 3!)</text>
+  </svg>
+</div>
+{% </stage> %}
+
 Think of this grid as **finding the cheapest taxi route from the top-left corner to the bottom-right corner of a city**:
 - Moving **diagonally** when the Reference letter and Read letter match is **free (+0 cost)**.
 - Moving **diagonally** when they disagree (a typo/mutation) costs **+1**.
@@ -618,6 +1096,47 @@ Two revolutionary technologies pulled this off — and finally finished that mis
 1. **PacBio HiFi (Single-Molecule Real-Time):** Traps **one** copying enzyme at the bottom of a microscopic metallic well narrower than a wavelength of light (so only the single letter entering the enzyme lights up!). No stopper caps, no washing cycles, no choir to dephase — reads **15,000–25,000 letters** in one gulp at >99.9% accuracy!
 2. **Oxford Nanopore:** Throws out lasers and dyes completely! It threads a single DNA strand through a microscopic protein tunnel (a **nanopore**) in a membrane and measures tiny changes in **electrical current** as each letter squeezes through. Because there is no chemical cycle ceiling at all, read length is limited mostly by how carefully you kept your DNA from snapping — routinely **10,000 to 100,000+ letters**, with world records past **4 million letters** in a single read!
 
+{% <stage title="Visual 9A — How Long-Read Machines Smash the 150-bp Ceiling (No Cluster, No Cycles!)" badge="Single-Molecule Physics" wide={true} caption="Both PacBio and Oxford Nanopore read ONE single DNA strand continuously — eliminating the 1,000-strand choir and dephasing completely."> %}
+<div class="gd-wrap">
+  <svg class="gd-fc-svg" viewBox="0 0 760 225" role="img" aria-label="Side-by-side comparison of PacBio HiFi zero-mode waveguide reading one DNA molecule with real-time laser flashes versus Oxford Nanopore pulling a single DNA strand through a protein nanopore while measuring electrical current changes">
+    <rect x="16" y="16" width="354" height="194" rx="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="193" y="38" fill="#e9d5ff" font-size="13" font-weight="700" text-anchor="middle">1. PacBio HiFi (Single-Enzyme Light Well)</text>
+    <rect x="86" y="54" width="60" height="92" fill="#334155" stroke="#64748b"/>
+    <rect x="240" y="54" width="60" height="92" fill="#334155" stroke="#64748b"/>
+    <rect x="86" y="146" width="214" height="16" fill="#0ea5e9" fill-opacity="0.22" stroke="#38bdf8"/>
+    <ellipse cx="193" cy="134" rx="22" ry="12" fill="#a855f7" fill-opacity="0.45" stroke="#c084fc" stroke-width="2"/>
+    <text x="193" y="138" fill="#fff" font-size="9.5" font-weight="700" text-anchor="middle">1 Enzyme</text>
+    <path d="M168 126 C155 76, 231 76, 218 126" fill="none" stroke="#4ade80" stroke-width="3"/>
+    <circle cx="193" cy="120" r="6" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="193" y="72" fill="#86efac" font-size="10.5" font-weight="700" text-anchor="middle">1 continuous DNA loop</text>
+    <text x="193" y="182" fill="#cbd5e1" font-size="11" text-anchor="middle">Metal well (&lt;100 nm) blocks background light:</text>
+    <text x="193" y="198" fill="#94a3b8" font-size="10.5" text-anchor="middle">camera films 1 enzyme flashing live (15–25k bp!)</text>
+    <rect x="390" y="16" width="354" height="194" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="567" y="38" fill="#fde68a" font-size="13" font-weight="700" text-anchor="middle">2. Oxford Nanopore (Electric Protein Tunnel)</text>
+    <rect x="410" y="102" width="106" height="22" rx="4" fill="#334155" stroke="#64748b"/>
+    <rect x="576" y="102" width="148" height="22" rx="4" fill="#334155" stroke="#64748b"/>
+    <path d="M516 90 L534 102 L534 124 L516 136 Z" fill="#f59e0b" fill-opacity="0.55" stroke="#fde68a"/>
+    <path d="M576 90 L558 102 L558 124 L576 136 Z" fill="#f59e0b" fill-opacity="0.55" stroke="#fde68a"/>
+    <path d="M546 56 L546 158" stroke="#4ade80" stroke-width="4" stroke-dasharray="6 3"/>
+    <circle cx="546" cy="84" r="10" fill="#38bdf8" fill-opacity="0.4" stroke="#7dd3fc"/>
+    <text x="456" y="84" fill="#7dd3fc" font-size="10" font-weight="700" text-anchor="middle">Motor ratchets DNA &rarr;</text>
+    <rect x="604" y="54" width="122" height="40" rx="6" fill="#020617" stroke="#475569"/>
+    <polyline points="612,82 628,82 628,66 648,66 648,78 668,78 668,62 690,62 690,85 718,85" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <text x="665" y="150" fill="#fde68a" font-size="10.5" font-weight="700" text-anchor="middle">Live Current (pA)</text>
+    <text x="567" y="182" fill="#cbd5e1" font-size="11" text-anchor="middle">No lasers, no dyes, no chemical cycles:</text>
+    <text x="567" y="198" fill="#94a3b8" font-size="10.5" text-anchor="middle">each base shifts electrical current (10k–4M bp!)</text>
+  </svg>
+</div>
+{% </stage> %}
+
+Because Nanopore replaces lasers, cameras, and giant fluidic pumps with a tiny electronic chip full of microscopic protein pores, the entire sequencer shrinks from a **mini-fridge** (like the NovaSeq 6000 we saw earlier) down to a **USB-stick-sized gadget you can plug straight into a laptop**:
+
+{{ <frame src="oxford-nanopore-minion-usb.jpg" alt="An Oxford Nanopore MinION DNA sequencer opened to reveal its miniature flow cell chip, plugged directly into a MacBook laptop via a single USB cable on a workbench." caption="Compare this to the mini-fridge-sized NovaSeq 6000 above: an **Oxford Nanopore MinION** plugged straight into a MacBook over USB. *(Photo: Ciro Santilli, CC BY-SA 4.0, Wikimedia Commons)*" width={1200} height={1600} compact={true} tone="auto" /> }}
+
+That isn't sci-fi — an engineer actually used this exact USB-sized MinION to swab his own cheek, extract and sequence his own human genome **five times on his kitchen table** (~$1,100 per run, ~4 hours of hands-on prep + ~72 hours of USB sequencing), and then inspect his resulting VCF variants against clinical databases (`ClinVar`, `gnomAD`, `PharmGKB`):
+
+{{ <link_card url="https://bradleywoolf.com/projects/sequencing-my-own-dna-at-home" title="Sequencing My Own DNA at Home" desc="A real-world kitchen-table walkthrough of extracting cheek DNA, running an Oxford Nanopore MinION over USB, and analyzing the resulting VCF genome." source="bradleywoolf.com" /> }}
+
 So why do labs still use 150-bp Illumina machines for most human genomes? **Pure economics.** Packing billions of parallel clusters onto one cheap glass slide still produces DNA letters at rock-bottom cost per gigabase.
 
 {% <stage title="Visual 9 — Three Ways to Decode DNA (Comparing the Root Trade-offs)" badge="Technology Map" wide={true}> %}
@@ -660,8 +1179,8 @@ So why do labs still use 150-bp Illumina machines for most human genomes? **Pure
 
 | Seemingly Weird Rule | What It Means | The Real Root Cause |
 | :--- | :--- | :--- |
-| **Shred DNA into 300–600 bp** | Can't read an intact chromosome; can't use 50 bp or 5,000 bp fragments | Light diffraction blocks microscopy; `<150 bp` is stiffer than DNA's persistence length; `>1,000 bp` flops & blurs clusters |
-| **Grow ~1,000 identical copies** | Bridge amplification before reading | Single fluorescent dye molecule is too dim for camera sensors (signal-to-noise) |
+| **Shred DNA into 300–600 bp** | Can't read an intact chromosome; can't use 50 bp or 5,000 bp fragments | Long chromosomes snap under fluid shear; `<300 bp` wastes paired-end overlap & causes adapter read-through; `>600 bp` diffuses slowly, blurs clusters & degrades Read 2 |
+| **Grow ~1,000 identical copies** | Bridge amplification before reading | Single fluorescent dye molecule is too dim for camera sensors + zero fault tolerance against dephasing; 1M copies would waste 1,000&times; glass area |
 | **Stop at 150 letters (`2×150 bp`)** | Industry-standard paired-end read length | **Dephasing:** (0.997)<sup>N</sup> choir falls out of sync + laser photodamage + dye scars + time/cost vs. uniqueness sweet spot |
 | **30× Coverage (90B letters)** | Reading the 3B-letter genome 30 times | Random raindrop gaps (*e*<sup>&minus;C</sup>), 50/50 coin flip between Mom & Dad's copies, and outvoting ~0.1% typos |
 | **Quality strings like `II?5+!`** | Cryptic symbols in FASTQ files | Packs logarithmic Phred score into 1 byte using `ASCII(Q + 33)` — starting at `!` (33) to dodge invisible ASCII control codes |

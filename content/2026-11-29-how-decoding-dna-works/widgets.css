@@ -606,3 +606,76 @@
 .gd-tech-card { background: var(--gd-surface); border: 1px solid var(--gd-border); border-radius: 10px; padding: 14px; }
 .gd-tech-bar { height: 8px; border-radius: 999px; margin: 8px 0; background: #0f172a; overflow: hidden; }
 .gd-tech-fill { height: 100%; border-radius: 999px; }
+
+/* Widget 1B: Flow-Cell 4-Level Zoom Explorer */
+#gd-fc-1:checked ~ .gd-tabs label[for="gd-fc-1"],
+#gd-fc-2:checked ~ .gd-tabs label[for="gd-fc-2"],
+#gd-fc-3:checked ~ .gd-tabs label[for="gd-fc-3"],
+#gd-fc-4:checked ~ .gd-tabs label[for="gd-fc-4"] {
+  background: var(--gd-accent);
+  color: #0b1220;
+  border-color: var(--gd-accent);
+}
+#gd-fc-1:checked ~ .gd-fc1,
+#gd-fc-2:checked ~ .gd-fc2,
+#gd-fc-3:checked ~ .gd-fc3,
+#gd-fc-4:checked ~ .gd-fc4 {
+  display: block;
+}
+
+.gd-fc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 9px;
+  background: #020617;
+  border: 1px solid var(--gd-border);
+}
+
+.gd-fc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.gd-fc-pill {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+}
+
+/* Widget 1C: Bridge Amplification 5-Step Explorer */
+#gd-ba-1:checked ~ .gd-tabs label[for="gd-ba-1"],
+#gd-ba-2:checked ~ .gd-tabs label[for="gd-ba-2"],
+#gd-ba-3:checked ~ .gd-tabs label[for="gd-ba-3"],
+#gd-ba-4:checked ~ .gd-tabs label[for="gd-ba-4"],
+#gd-ba-5:checked ~ .gd-tabs label[for="gd-ba-5"] {
+  background: var(--gd-accent);
+  color: #0b1220;
+  border-color: var(--gd-accent);
+}
+#gd-ba-1:checked ~ .gd-ba1,
+#gd-ba-2:checked ~ .gd-ba2,
+#gd-ba-3:checked ~ .gd-ba3,
+#gd-ba-4:checked ~ .gd-ba4,
+#gd-ba-5:checked ~ .gd-ba5 {
+  display: block;
+}
+
+/* Widget 1A: Shatter + Magnetic Bead Sieve + Millions-of-Cells Explorer */
+#gd-sv-1:checked ~ .gd-tabs label[for="gd-sv-1"],
+#gd-sv-2:checked ~ .gd-tabs label[for="gd-sv-2"],
+#gd-sv-3:checked ~ .gd-tabs label[for="gd-sv-3"] {
+  background: var(--gd-accent);
+  color: #0b1220;
+  border-color: var(--gd-accent);
+}
+#gd-sv-1:checked ~ .gd-sv1,
+#gd-sv-2:checked ~ .gd-sv2,
+#gd-sv-3:checked ~ .gd-sv3 {
+  display: block;
+}
