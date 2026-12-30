@@ -12,30 +12,7 @@ extra:
 ---
 
 
-申请基因检测
-医院给的报告只有一行字
-申请要完整数据
-于是我收到了20GB的data
-
-TODO: CAT file showing 150 words
-
-If you have ever wondered how a lab takes a tube of saliva and hands you back a file containing your genetic blueprint, you might picture a sci-fi microscope zooming in on a glowing double helix and scanning it from start to finish like a barcode.
-
-**The reality is wildly stranger.**
-
 <!-- more -->
-
-To read your DNA today, scientists take the most precious instruction manual in your body, **violently shred it into hundreds of millions of confetti-sized scraps**, glue microscopic handles onto every scrap, glue those scraps to a piece of glass, copy each scrap into a tiny clone army, photograph them flashing under lasers **150 times**, and then hand the resulting mountain of gibberish to computer algorithms that spend hours piecing the book back together.
-
-Along the way, you run into bizarre, hyper-specific numbers that sound completely arbitrary:
-- Why are DNA reads almost always **150 letters long** (and not 1,000, or 10,000)?
-- Why do we read the entire genome **30 times over** instead of once?
-- Why do DNA quality files look like cartoon swear words (`!#$%...IIIII`)?
-- Why did the "finished" Human Genome Project leave **8% of the book blank** for nearly 20 years?
-
-None of these rules are arbitrary. **Every single one traces directly back to a hard law of physics, chemistry, or mathematics.**
-
-Let's walk through the entire journey step by step — no biology or computer science degree required.
 
 {% <stage id="pipeline-map" title="Visual 0 — The Full Journey at a Glance (From Wet Spit to Digital Genome)" badge="End-to-End Map" wide={true} caption="Steps 1–3 happen physically inside test tubes and a glass flow cell; Steps 4–7 happen inside algorithms on a computer."> %}
 <div class="gd-wrap">
@@ -90,50 +67,9 @@ Let's walk through the entire journey step by step — no biology or computer sc
 </div>
 {% </stage> %}
 
----
-
 ## 当我们在读基因的时候我们在读什么
 
-Inside almost every cell of your body sits a manual made of a molecule called **DNA**. Its alphabet has only **four chemical letters**:
-
-- **A** (Adenine)
-- **T** (Thymine)
-- **C** (Cytosine)
-- **G** (Guanine)
-
-DNA is famous for being a twisted ladder (**double helix**) because it keeps a built-in backup copy on the opposite rail. The rails always pair by one ironclad rule:
-- **A** always pairs with **T**
-- **C** always pairs with **G**
-
-If one side reads `A T G C`, you automatically know the opposite rail reads `T A C G`. *(Remember this pairing rule — it is the entire secret engine of DNA sequencing!)*
-
-How big is this book?
-- One copy of your genome is about **3.1 billion letters** long (roughly **1,000 copies of *War and Peace***).
-- You actually carry **two copies** in every cell — one set of 23 chromosomes from your mom and one set from your dad (**6.2 billion letters** total).
-- Stretched end to end, the DNA from **one single microscopic cell** is **2 meters (6.5 feet) long**, crammed into a nucleus 0.006 millimeters wide.
-
----
-
 ## 显微镜能派上用场吗
-
-Before touching a computer, we hit our first brick wall: **physics**.
-
-### Restriction #1: Light Is Too Fat to See DNA Letters
-The distance between two neighboring letters on a DNA strand is **0.34 nanometers** (0.34 billionths of a meter). Visible light has a wavelength of **400 to 700 nanometers** — more than **1,000 times wider** than a single DNA letter.
-
-Because of a law of optics called the **diffraction limit**, a light wave cannot resolve details much smaller than half its wavelength (~200 nm). Trying to read DNA letters with an optical microscope is like trying to read Braille while wearing boxing gloves — worse, **like trying to read Braille with a bowling ball**.
-
-### Restriction #2: Long DNA Snaps Like Wet Spaghetti — Why Fragments Must Hit 300–600 Letters
-An intact human chromosome is **50 to 250 million letters long** (up to 8.5 cm stretched out) and only **2 nanometers wide** — an aspect ratio over **10,000,000 : 1**. Under moving liquid (even gentle pipetting), hydrodynamic shear forces pull on opposite ends of the polymer so hard that they literally snap the DNA backbone (*Levinthal & Davison, 1961*).
-
-Because we can't handle intact chromosomes anyway, we intentionally shatter them into manageable fragments — typically **300 to 600 letters long** (plus ~120–136 letters of standard adapter handles glued onto both ends).
-
-Wait: why **300–600 letters** specifically, and not 50 or 5,000?
-1. **Why not LONGER than ~600 letters? (Polymer physics & optics):** On the sequencing glass chip (a **flow cell**), each single-stranded fragment has to diffuse down to the glass, bend back over to touch a neighboring primer hook (forming a "bridge"), and clone itself into a tight dot. Longer DNA coils diffuse more slowly, spend far more time floating up in bulk liquid instead of near the surface (an **entropic looping penalty**, since the 3D volume the free end explores grows roughly as *L*<sup>3/2</sup>), crowd out nearby hooks, and grow into **larger, dimmer, fuzzier clusters**. Above **~500–600 letters**, clustering yield drops steeply and base quality — especially on Read 2 — degrades measurably (*Gohl et al., 2019; Tan et al., 2019*).
-2. **Why not SHORTER than ~300 letters? (Geometry, repeats & bridge stress):** A common myth says short DNA is "too stiff to bend" because double-stranded DNA has a bending stiffness (**persistence length**) of **~50 nm (~150 bp)**. In reality, the strand that bends over to form the bridge is **single-stranded DNA (ssDNA)**, whose persistence length is only **~1–3 nm (~2–6 letters)** — floppy as wet thread! In fact, ultra-short fragments and empty adapter dimers (~120–140 bp) cluster *more* aggressively than 450 bp fragments and hijack the flow cell if not cleaned out. The real ~300-letter floor comes from three things:
-   - **Paired-end geometry (`2×150 bp`):** Standard sequencing reads 150 letters from the left and 150 from the right (**300 letters total**). Below 300 letters, the two reads overlap and waste capacity reading the same bases twice. Below **150 letters**, the machine reads right off the end of your DNA into the opposite adapter (**adapter read-through**), crashing signal and quality scores.
-   - **Bridging short repeats:** Inserts of **350–550 letters** are long enough for paired reads to leap straight across ~300-letter repetitive elements like ***Alu* retrotransposons** (which appear over 1 million times in the human genome).
-   - **dsDNA bridge stiffness at extreme shortness:** Once polymerase copies a bent ssDNA bridge into a temporary **double-stranded** arch anchored at both ends, *total* constructs shorter than ~150 bp do feel sharp elastic bending stress (*Mercier, Slater & Mayer, 2003*).
 
 {% <stage title="Visual 1 — Two Physical Laws That Force Our Hand" badge="Physics & Mechanics" wide={true}> %}
 <div class="gd-wrap">
@@ -167,17 +103,6 @@ Wait: why **300–600 letters** specifically, and not 50 or 5,000?
   </div>
 </div>
 {% </stage> %}
-
-#### Wait: If We Shatter DNA Randomly, How Do We Mount Only 300–600 Letters — Without Leaving Holes?!
-Two fair questions usually pop up right here:
-
-1. **How do we control the length? (A Magnetic Bead Sieve!)**
-   Labs blast the DNA tube with tuned ultrasonic sound waves (or cutting enzymes), which doesn't cut every piece to an exact number — it produces a **bell curve** of lengths centered around **~450 letters** (ranging roughly from 100 to 1,200 letters). Next, they filter that mixture with microscopic **magnetic beads** (**SPRI / AMPure beads**) suspended in a salt + PEG buffer where **longer DNA sticks to beads at lower buffer concentrations than shorter DNA**:
-   - **Pass 1 (Remove > 600 bp):** Add a *small* dose of bead buffer → only huge **> 600 bp** chunks stick to the beads → hold a magnet to the tube and **throw the beads away**, keeping the liquid.
-   - **Pass 2 (Remove < 300 bp):** Add *more* bead buffer to that liquid → now the **300–600 bp** Goldilocks pieces stick to the beads while tiny **< 300 bp** scraps stay floating → hold the magnet, **pour out the liquid**, rinse, and release your clean 300–600 bp DNA!
-   *(So no fragment is literally "450 bp exact" — **~450 bp** is just the average of the filtered bell curve!)*
-2. **Wait — if we throw away the < 300 bp and > 600 bp scraps, didn't we just delete parts of our genome?!**
-   **No — because you never extract DNA from just 1 cell!** A single tube of saliva or blood contains **millions of cells**, each carrying an identical copy of your exact same 3.1-billion-letter book. Because ultrasonic shattering snaps every copy at **completely different random places**, a gene that got smashed into an unusable 90-letter scrap in Cell #1 lands safely inside a 430-letter chunk in Cell #2 and a 490-letter chunk in Cell #3. Imagine shredding **1,000,000 identical copies of *War and Peace*** randomly and throwing out every scrap shorter than 2 inches or longer than 4 inches — every single sentence of the book still survives thousands of times over!
 
 {% <stage id="bead-sieve" title="Visual 1A — How We Control Fragment Size (And Why Filtering Leaves Zero Holes)" badge="Wet-Lab Procedure" wide={true} caption="Click the 3 steps to see ultrasonic shearing, the 2-pass magnetic bead sieve, and why millions of cells guarantee 100% genome coverage."> %}
 <div class="gd-wrap">
@@ -265,29 +190,9 @@ Two fair questions usually pop up right here:
 </div>
 {% </stage> %}
 
-<details>
-<summary><strong>Physics &amp; Biology References (Why 300–600 bp)</strong></summary>
-
-- **Hydrodynamic shearing of long DNA:** Levinthal, C., &amp; Davison, P. F. (1961). *Degradation of deoxyribonucleic acid under hydrodynamic shearing forces.* J. Mol. Biol., 3(6), 674–683. DOI: `10.1016/S0022-2836(61)80030-2`
-- **dsDNA (~50 nm) vs. ssDNA (~0.75–3 nm) persistence length:** Smith, S. B., Cui, Y., &amp; Bustamante, C. (1996), *Science* 271(5250), 795–799 (`10.1126/science.271.5250.795`); Murphy, M. C., et al. (2004), *Biophysical Journal* 86(4), 2530–2537 (`10.1016/S0006-3495(04)74308-8`)
-- **Bridge amplification physics &amp; crowding:** Adessi, C., et al. (2000), *Nucleic Acids Research* 28(20), e87 (`10.1093/nar/28.20.e87`); Mercier, J.-F., Slater, G. W., &amp; Mayer, P. (2003), *Biophysical Journal* (`10.1016/S0006-3495(03)74636-0`); Mercier, J.-F., &amp; Slater, G. W. (2005), *Biophysical Journal* 89(1), 32–42 (`10.1529/biophysj.104.051904`)
-- **Illumina size bias &amp; &gt;500 bp Read 2 quality drop:** Gohl, D. M., et al. (2019), *Genome Biology* 20:85 (`10.1186/s13059-019-1691-6`); Tan, G., et al. (2019), *Scientific Reports* (`10.1038/s41598-019-39076-7`); Illumina Support Bulletin, *"How short inserts affect sequencing performance."*
-
-</details>
-
-### Wait — What Even Is This “Glass Slide” (Flow Cell)?
-
-Calling it a “glass slide” makes it sound like a flat piece of microscope glass with saliva smeared on top. In reality, modern DNA sequencing happens inside a **mini-fridge-sized automated robot** (combining liquid pumps, precision heaters, lasers, and a high-speed fluorescence camera), and the “glass slide” is a **palm-sized microfluidic glass cartridge** called a **flow cell**.
-
 {{ <frame src="novaseq-6000-machine.jpg" alt="An Illumina NovaSeq 6000 DNA sequencing machine standing in a laboratory, with a touchscreen displaying live run graphs on top, a glowing green status strip, flow-cell loading tray, and large reagent cabinet underneath." caption="A real whole-genome sequencer (**Illumina NovaSeq 6000**): touchscreen + optics deck on top, chemical reagent drawers and waste jugs below. *(Photo: Magnus Manske, CC BY-SA 4.0, Wikimedia Commons)*" width={1200} height={1600} compact={true} tone="auto" /> }}
 
-Inside the top loading bay of that machine sits the **flow cell** itself — roughly the size of a thick smartphone or a large glass slide wrapped in a white plastic frame:
-
 {{ <frame src="novaseq-6000-flow-cell.jpg" alt="Close-up photo of an Illumina NovaSeq 6000 S4 flow cell showing four horizontal dark glass microfluidic lanes inside a white plastic frame, diamond-shaped fluid inlet ports at each end, and rainbow iridescence across the glass." caption="The “glass slide” up close (**Illumina NovaSeq 6000 S4 flow cell**). Notice the **4 parallel hollow glass lanes**, the tiny diamond inlet/outlet ports at each end where liquid chemicals flow through, and that **rainbow CD-like shimmer** — caused by billions of microscopic nanowell pits etched directly into the glass. *(Photo: Ciro Santilli, CC BY-SA 4.0, Wikimedia Commons)*" width={1800} height={842} wide={true} tone="auto" /> }}
-
-Why is it called a **flow** cell? Because it is actually a **sealed glass sandwich** with paper-thin hollow tunnels (~0.1 mm tall) running down the middle. During a run, the machine pumps your liquid DNA sample — and later hundreds of rounds of glowing chemical letters and wash buffers — straight through those sealed glass tunnels while a laser and camera scan through the clear glass from outside.
-
-**Click through the 4 zoom levels below to go from the lab machine all the way down to the glowing DNA dots inside the glass:**
 
 {% <stage id="flowcell-zoom" title="Visual 1B — Inside the “Glass Slide”: 4-Level Zoom (Machine &rarr; Glowing DNA)" badge="Click Zoom Level" wide={true} caption="How a fridge-sized sequencer, a palm-sized glass cartridge, nanoscale Velcro hooks, and glowing star-like DNA clusters fit together."> %}
 <div class="gd-wrap">
@@ -421,15 +326,6 @@ Why is it called a **flow** cell? Because it is actually a **sealed glass sandwi
 </div>
 {% </stage> %}
 
-### How (and Why) Do We Clone Each Scrap Into ~1,000 Identical Twins?
-
-Before reading, we glue two tiny standard "handle" tags (**adapters** — let's call them **Blue `P5`** on the left and **Orange `P7`** on the right) onto every 300–600 bp DNA scrap, then wash them through the glass flow cell. Remember that the glass floor is carpeted with matching upright **Blue (`P5`)** and **Orange (`P7`)** Velcro hooks spaced just ~5–10 nm apart.
-
-#### How ~1,000 Copies Are Physically Made on Glass (Bridge Amplification)
-Each individual DNA scrap that lands in a spot clones itself right in place through **Bridge Amplification** — turning 1 strand into 2, then 4, 8, 16… until ~1,000 identical blades of grass fill one tiny ~0.5 µm patch (a **cluster**).
-
-**Click through the 5 steps below to watch 1 DNA scrap grow into ~1,000 anchored twins:**
-
 {% <stage id="bridge-amp" title="Visual 1C — Bridge Amplification: How 1 DNA Scrap Physically Becomes ~1,000 Twins" badge="5-Step Mechanism" wide={true} caption="Thermal jiggling bends each floppy single strand into a bridge so polymerase can double it right on the glass floor (1 → 2 → 4 → ... → ~1,000)."> %}
 <div class="gd-wrap">
   <p class="gd-sub">Step through how a single floating DNA fragment turns into a tight clonal lawn of ~1,000 identical copies inside one nanowell.</p>
@@ -550,58 +446,7 @@ Each individual DNA scrap that lands in a spot clones itself right in place thro
 </div>
 {% </stage> %}
 
-#### Why ~1,000 Copies Specifically — Not 1, and Not 1,000,000?
-That "~1,000" number isn't arbitrary either — it is a tight trade-off between **camera physics** and **glass real estate**:
-
-- **Why NOT 1 copy (or 10 copies)?**
-  1. **Too dim for a fast camera (Signal-to-Noise):** One fluorescent dye molecule emits only a tiny trickle of photons before laser light permanently burns it out (*photobleaching*). Putting ~1,000 identical copies in one spot is like replacing one person whispering in a stadium with **1,000 people shouting the exact same letter in unison** — bright enough for a wide-field camera to snap millions of dots in milliseconds.
-  2. **Zero fault tolerance:** Chemistry makes tiny mistakes on every cycle (~0.3% of strands fall out of sync per cycle, as we'll see in Step 3). With 1 strand, a single chemical glitch ruins the whole read immediately. With ~1,000 copies, even if 300 strands drift by Cycle 150, ~700 still shout the true letter.
-- **Why NOT 1,000,000 copies?**
-  - Every copy needs its own physical primer hook on the glass (~5–10 nm apart). **~1,000 copies** fit inside a dot **~0.4–1 µm wide** — already right near the smallest spot an optical camera can sharply resolve!
-  - Growing clusters of **1,000,000 copies** would take **1,000× more glass area** per cluster, fitting **1,000× fewer DNA reads** on each flow cell and making your genome **1,000× more expensive** for virtually zero gain.
-
----
-
-## Step 2: Reading DNA One Flash at a Time (Sequencing-by-Synthesis)
-
-Most of the world's DNA decoding today uses a method called **Sequencing-by-Synthesis (SBS)** (pioneered by Illumina). Instead of trying to *look* at the DNA strand directly, the machine **builds the missing partner rail one letter at a time** — and makes each newly added letter flash a specific color!
-
-Here is the trick. Scientists engineer special chemical versions of `A`, `T`, `C`, and `G`, each wearing **two tiny gadgets**:
-1. **A color glow-tag** (a fluorescent dye: say, Green for `A`, Red for `T`, Blue for `C`, Yellow for `G`).
-2. **A removable stopper cap** (a *reversible terminator*): once this letter snaps onto the growing strand, **no other letter can attach behind it** until the cap is chemically snipped off.
-
-Every reading round (**Cycle**) repeats four steps across **billions of clusters simultaneously**:
-1. **Flow:** Pour in all four capped, color-tagged letters + a copying enzyme. Wherever a cluster's next template letter is `C`, only a `G` snaps in — and stops!
-2. **Wash:** Rinse away all unused floating letters.
-3. **Photo:** Shine a laser and take a high-res photo of the whole glass chip. Every cluster glows the color of the single letter it just added.
-4. **Snip:** Pour in a chemical that cuts off the glow-tag and the stopper cap. Now the strand is unlocked for the next cycle!
-
-**Click through the cycles below to watch a single cluster read out 4 letters:**
-
 {{ <anim src="sbs-sim.html" title="Interactive 2 — Sequencing-by-Synthesis (SBS) Live Flow-Cell Simulator" badge="Live Animation" height={430} wide={true} caption="Type any A/T/C/G template sequence, adjust speed, or step cycle by cycle to watch Flow → Wash → Laser Flash → Snip in real time." /> }}
-
----
-
-## Step 3: Tracing the Famous "150" All the Way to Its Root!
-
-Now comes the million-dollar question: **If that cycle works so well, why do we stop at 150 letters?** Why not just keep clicking "Next Cycle" 10,000 times?
-
-Let's trace the number **150** all the way down to **chemistry, probability, and economics**.
-
-### Root Cause A: The Choir Falling Out of Sync (Phasing & Pre-phasing)
-Remember that each glowing dot on the slide isn't 1 molecule — it is a **choir of ~1,000 identical DNA strands** singing together.
-
-Real-world chemistry is never 100.000% perfect. On every single cycle, tiny chemical accidents happen to a few strands inside the cluster:
-1. **Phasing (Lagging behind — ~0.2% per cycle):** On 2 out of every 1,000 strands, the chemical wash fails to snip off the stopper cap. Those strands get skipped on the next cycle and are now **permanently 1 letter behind** the choir.
-2. **Pre-phasing (Jumping ahead — ~0.1% per cycle):** About 1 in 1,000 incoming DNA letters arrived from the factory with a defective stopper cap. Two letters snap on in one round, so that strand is now **permanently 1 letter ahead** of the choir.
-
-At **0.3% combined error per cycle**, Cycle 1 looks spotless: **99.7%** of the choir is in sync.
-
-**The trap is exponential compounding.** After *N* cycles, the fraction of strands still in sync is:
-
-{% <equation> %}In-Sync Fraction = (1 &minus; 0.003)<sup>N</sup> = (0.997)<sup>N</sup>{% </equation> %}
-
-Look what happens as you keep adding cycles — **press Play or scrub Cycle 1 to 350 below to watch a 40-strand slice of the cluster fall apart:**
 
 {% <stage id="dephasing-sim" title="Interactive 3 — Why 150? Live Dephasing Choir & Signal Decay Simulator" badge="Live Simulator" wide={true} caption="Press Play or scrub the cycle slider (1 → 350) and error rate to watch 40 strands fall out of phase and blur the camera pixel."> %}
 <div class="gd-wrap" id="gd-dephasing-app">
@@ -646,30 +491,6 @@ Look what happens as you keep adding cycles — **press Play or scrub Cycle 1 to
 </div>
 {% </stage> %}
 
-### Root Cause B: Laser Sunburn & Chemical Scars
-Even if you mathematically model and partially subtract out the choir's dephasing (which modern sequencers do!), two more physical ceilings hit around 150–300 cycles:
-- **Photodamage:** Every cycle blasts the delicate DNA strands with intense lasers and reactive chemicals. Strands slowly break and wash away, making the cluster dimmer every round.
-- **Molecular scars:** Snipping off the fluorescent dye isn't 100% clean — it leaves a tiny chemical stub ("scar") attached to the letter. After hundreds of cycles, these scars pile up and physically jam the copying enzyme.
-
-### Root Cause C: Math & Money (Why 150 Is "Long Enough")
-How many unique 150-letter DNA strings could possibly exist?
-
-{% <equation> %}4<sup>150</sup> &approx; 2 &times; 10<sup>90</sup> possible sequences{% </equation> %}
-
-For perspective, there are only about **10<sup>80</sup> atoms in the entire observable universe**. Even a 20-letter DNA string (4<sup>20</sup> &approx; 1.1 trillion) would be unique in a 3-billion-letter random book. The only reason we need 150 letters instead of 20 is that real DNA has lots of repeated phrases.
-
-And every extra cycle costs real money in expensive reagents and machine hours. Going from 150 to 300 cycles roughly **doubles the run time and chemical cost** while producing progressively noisier letters.
-
-### The Genius Workaround: Paired-End Sequencing (`2×150 bp`)
-Wait — remember our DNA fragments on the slide average **~450 letters long** (each individual fragment has a slightly different length from that 300–600 bp magnetic-sieve bell curve — say 380 bp or 510 bp — not an exact 450!), right?
-
-Instead of torturing the chemistry to read 300 letters in a row and drowning in noise at the end, engineers came up with a brilliant trick:
-1. Read **150 crisp letters from the LEFT end** (Read 1).
-2. Wash the copy away, **flip the DNA arch upside-down** right on the glass slide, and start a fresh choir!
-3. Read **150 crisp letters from the RIGHT end** (Read 2).
-
-You get **300 high-accuracy letters** AND a hidden bonus: you know both 150-letter reads came from the same ~450-letter scrap, so you know **how far apart they sit**. Even if Read 2 lands inside a confusing repetitive stretch of DNA, Read 1 acts like a grappling hook anchored in unique DNA right next door!
-
 {% <stage title="Visual 4 — Paired-End Architecture (Why You Always See '2×150 bp')" badge="Physical Layout" wide={true}> %}
 <div class="gd-wrap">
   <p class="gd-sub">Reading both ends of a ~450-letter fragment avoids the 300-cycle noise cliff while giving algorithms a built-in ruler.</p>
@@ -699,20 +520,6 @@ You get **300 high-accuracy letters** AND a hidden bonus: you know both 150-lett
   </div>
 </div>
 {% </stage> %}
-
----
-
-## Step 4: Why Do We Read the Genome 30 Times Over? ("30× Coverage")
-
-If your genome is 3 billion letters long, a standard clinical whole-genome test doesn't read 3 billion letters. It reads **90 billion letters** (about **600 million** 150-letter reads). Scientists call this **30× coverage**.
-
-Why waste 29 extra copies? Three root causes — one from **statistics**, one from **biology**, and one from **engineering**.
-
-1. **The Raindrop Problem (Poisson Statistics):** We don't slice DNA neatly like page 1, page 2, page 3. We shred millions of cells and sample scraps **at random** — like raindrops falling on sidewalk tiles. If you average only **1 raindrop per tile (1× coverage)**, basic probability (*e*<sup>&minus;1</sup> &approx; 36.8%) guarantees that **more than a third of your tiles stay completely dry** — over **1 billion letters completely unread!**
-2. **Mom vs. Dad (Diploid Biology):** Remember, you have **two** versions of every chromosome. Suppose Mom gave you an `A` at a disease gene, and Dad gave you a `G`. Every read covering that spot flips a 50/50 coin between Mom and Dad. If you only read that spot 5 times, there is a **6.25% chance** all 5 coins land on Mom's `A` — and you completely miss Dad's mutation!
-3. **Outvoting Machine Typos:** Even great sequencers misread about **1 in 1,000 letters (0.1%)**. With 1 read, a typo looks like a mutation. With 30 reads stacked up, 1 typo vs. 29 matching letters is trivially laughed out of the room.
-
-**Switch between 1×, 5×, and 30× below to see why 30× became the clinical gold standard:**
 
 {% <stage title="Interactive 5 — The Raindrop & Parent-Coin Problem (1× vs. 5× vs. 30×)" badge="Click Coverage Depth" wide={true}> %}
 <div class="gd-wrap">
@@ -759,32 +566,6 @@ Why waste 29 extra copies? Three root causes — one from **statistics**, one fr
   </div>
 </div>
 {% </stage> %}
-
----
-
-## Step 5: Why DNA Files Look Like Cartoon Swear Words (FASTQ & Phred Scores)
-
-When the sequencing machine finishes its 150 cycles, it hands you a giant text file called a **FASTQ** file (often **50–100 gigabytes** for one human).
-
-Every single one of your 600 million reads takes up **exactly 4 lines**:
-1. **Line 1 (`@`):** The read's ID tag (which machine, which glass slide, and its X/Y microscope coordinates).
-2. **Line 2:** The actual 150 DNA letters (`GATTACA...`).
-3. **Line 3 (`+`):** Just a separator line.
-4. **Line 4:** A bizarre string of punctuation and letters — the exact same length as Line 2 — like `IIIIIHGGFE?5+!`.
-
-### Root Cause: Packing Numbers Into 1 Byte (ASCII + 33)
-Every letter the camera read comes with a **confidence score** called a **Phred Quality Score (*Q*)**, measured on a logarithmic scale (just like earthquake magnitudes!):
-
-{% <equation> %}Q = &minus;10 &times; log<sub>10</sub>(Chance of Error){% </equation> %}
-
-Why not just write the numbers like `40 40 30 20 10`?
-Because writing two digits plus a space takes **3 characters per letter** — which across 90 billion letters would bloat your files by **180 extra gigabytes**!
-
-Instead, computer engineers used a clever compression trick: every computer keyboard character has an underlying **ASCII number** (for example, `A` = 65, `?` = 63). So they take each quality score *Q*, **add 33**, and print that single ASCII character!
-
-Why **+33** specifically? Because ASCII numbers **0 through 31** are invisible control signals (like "beep" or "new line") and **32** is a blank space — which would break text parsers! **ASCII 33 (`!`)** is the very first visible, printable non-space character on a computer.
-
-**Click the quality symbols below to decode a FASTQ line yourself:**
 
 {% <stage title="Interactive 6 — Anatomy of a FASTQ File & Phred (ASCII + 33) Decoder" badge="Data Layout" wide={true}> %}
 <div class="gd-wrap">
@@ -844,43 +625,6 @@ Why **+33** specifically? Because ASCII numbers **0 through 31** are invisible c
   </div>
 </div>
 {% </stage> %}
-
----
-
-## Step 6: The Computer Science Puzzle — Reassembling 600 Million Scraps!
-
-Now we hand our 600 million 150-letter scraps to a computer. This is where biology becomes **pure computer science** — and where naive methods crash into an astronomical wall.
-
-### Why Can't We Just Hit `Ctrl+F`?
-Suppose we already have a **Reference Human Genome** (a "box-lid picture" of the puzzle, built from the Human Genome Project — since any two humans are **99.9% identical**). Why not just slide each read across the 3-billion-letter reference until it matches?
-
-Do the math:
-
-{% <equation> %}600,000,000 reads &times; 3,000,000,000 positions = 1.8 &times; 10<sup>18</sup> checks{% </equation> %}
-
-That is **1.8 quintillion** comparisons. Even at **1 billion checks per second**, decoding ONE person's genome would take **57 years**!
-
-Worse: we can't even use exact `Ctrl+F`, because **your DNA has real differences** (swapped, missing, or extra letters) plus occasional sequencer typos!
-
-Computer scientists solved this with three extraordinarily clever data structures and algorithms.
-
----
-
-### Algorithm 1: The Magic Index — Burrows-Wheeler Transform (BWT)
-Instead of scanning the 3-billion-letter book every time, you build an **index** of the Reference Genome once — like the index at the back of a textbook.
-
-A naive index listing every position in the genome used to require **15 to 40+ gigabytes of memory**, too huge for ordinary computers. Then bioinformatics borrowed a mind-bending data compression trick called the **Burrows-Wheeler Transform (BWT)** (powering modern tools like **BWA** and **Bowtie2**).
-
-How does BWT work on a tiny toy genome like `CATCAT$` (`$` marks the end of the book)?
-1. Write down every wrap-around rotation of the string.
-2. Sort all rows alphabetically.
-3. Keep **only the LAST column**!
-
-Two miracles happen simultaneously:
-- **Compression miracle:** Identical letters clump together (`T C C T $ A A` instead of scrambled letters), shrinking a 3-billion-letter index down to **~1.5 GB** — small enough to fit in a laptop's RAM!
-- **Search miracle (FM-Index):** Because of a mathematical symmetry between the First and Last columns, you can locate **every occurrence of a 150-letter read** inside a 3-billion-letter genome in just **150 tiny steps** instead of 3 billion!
-
-**Step through the BWT transformation on `CATCAT$` below:**
 
 {% <stage title="Interactive 7A — Burrows-Wheeler Transform (How to Index 3 Billion Letters)" badge="Data Structure" wide={true}> %}
 <div class="gd-wrap">
@@ -944,15 +688,6 @@ Two miracles happen simultaneously:
 </div>
 {% </stage> %}
 
----
-
-### Algorithm 2: Fuzzy Matching — "Seed-and-Extend" & The City-Grid Map
-Wait: BWT finds **exact** matches, but what if your read has a mutation or a missing letter?
-
-Aligners use **Seed-and-Extend**:
-1. **Seed:** Chop your 150-letter read into short ~20-letter snippets ("seeds") and look them up instantaneously using the BWT index. Even if your read has 2 mutations, at least a few 20-letter seeds will match perfectly and pinpoint the exact neighborhood in the genome!
-2. **Extend (Dynamic Programming):** Zoom into that tiny neighborhood and align the full 150-letter read using a classic computer science grid algorithm (**Needleman-Wunsch / Smith-Waterman**).
-
 {% <stage title="Visual 7A-2 — How Seed-and-Extend Finds a Mutated Read in Milliseconds" badge="2-Step Procedure" wide={true} caption="Instead of running slow dynamic programming across 3 billion letters, BWT exact seeds teleport the aligner straight to the right neighborhood."> %}
 <div class="gd-wrap">
   <svg class="gd-fc-svg" viewBox="0 0 760 198" role="img" aria-label="Diagram of Seed-and-Extend alignment: a 150 bp read containing a mutation is split into 20 bp seeds, an exact seed matches instantaneously via the BWT index to a candidate coordinate on Chromosome 7, and dynamic programming aligns the full 150 bp read across the mutation">
@@ -978,11 +713,6 @@ Aligners use **Seed-and-Extend**:
 </div>
 {% </stage> %}
 
-Think of this grid as **finding the cheapest taxi route from the top-left corner to the bottom-right corner of a city**:
-- Moving **diagonally** when the Reference letter and Read letter match is **free (+0 cost)**.
-- Moving **diagonally** when they disagree (a typo/mutation) costs **+1**.
-- Moving **sideways or down** (skipping a letter = an insertion or deletion!) costs **+1**.
-
 {% <stage title="Visual 7B — Dynamic Programming Alignment Grid (Handling Deletions & Typos)" badge="Algorithm Layout" wide={true}> %}
 <div class="gd-wrap">
   <p class="gd-sub">Aligning Reference <code>GATTAC</code> (top) against your Read <code>GATAC</code> (left — missing one <code>T</code>). Follow the green/gold minimum-cost path from top-left to bottom-right.</p>
@@ -1001,28 +731,6 @@ Think of this grid as **finding the cheapest taxi route from the top-left corner
   </div>
 </div>
 {% </stage> %}
-
----
-
-### Algorithm 3: What If There Is NO Reference Map? (De Bruijn Graphs & Why Repeats Break 150-bp Reads)
-
-What if you discover a brand-new deep-sea octopus — or want to build the very first human genome **from scratch** (*de novo* assembly) with no box-lid picture?
-
-You might try comparing every read against every other read to see how they overlap. Two catastrophes immediately hit:
-1. Comparing 600 million reads against 600 million reads takes **3.6 &times; 10<sup>17</sup>** pairwise checks.
-2. Mathematically, finding a path that visits every read once (a **Hamiltonian Path**) is **NP-hard** — a famous class of problems so brutally difficult that no fast algorithm is known to exist!
-
-**The Genius Switch: De Bruijn Graphs (*k*-mers)**
-Instead of treating each read as a "city" you must visit once, computer scientists chop every read into tiny overlapping windows of length *k* (called ***k*-mers**). Now each (*k* &minus; 1)-letter overlap is an **intersection**, and each *k*-mer is a **one-way street**!
-
-Suddenly, reconstructing the genome means **driving down every street once** (an **Eulerian Path** — solved in 1736 by Leonhard Euler for the Seven Bridges of Königsberg!). Unlike the impossible Hamiltonian Path, an Eulerian Path can be solved in **lightning-fast linear time**!
-
-### Root Cause of the "Missing 8%" of the Human Genome: The Repeat Roundabout!
-De Bruijn graphs also reveal **the single biggest weakness of 150-letter reads**.
-
-Look at what happens when the DNA contains a **repeat** (like `CGCGCGCG...`) that is **longer than your 150-letter read**: the graph curls into a **traffic roundabout**. You know you entered the roundabout and exited the roundabout, **but because no single 150-letter read spans all the way across it**, it is mathematically impossible to know whether the genome loops around 4 times, 12 times, or 500 times!
-
-This exact limitation left **~8% of the human genome** (mostly massive repetitive regions around chromosome centers and tips) as blank "uncharted gaps" from 2003 all the way until **2022**!
 
 {% <stage title="Visual 7C — De Bruijn Graph Assembly & The Repeat Roundabout" badge="Graph Algorithm" wide={true}> %}
 <div class="gd-wrap">
@@ -1047,21 +755,6 @@ This exact limitation left **~8% of the human genome** (mostly massive repetitiv
 </div>
 {% </stage> %}
 
----
-
-## Step 7: Pileup & Variant Calling — Finding What Makes YOU Unique
-
-Once all 600 million reads are aligned to their home coordinates on the Reference Genome (stored in a compressed binary file called a **BAM** or **CRAM** file), the computer stacks them vertically like pancakes — a view called a **Pileup**.
-
-Now it scans down every single one of the 3.1 billion columns, using Bayesian probability (weighing both read counts AND those Phred quality scores!) to distinguish real biology from noise:
-- **All reads match the Reference:** Boring! Same as everyone else. Skip it.
-- **1 lone read disagrees (low quality):** Almost certainly a sequencing typo. Ignore it!
-- **~50% match Reference, ~50% show a different letter:** A **Heterozygous Variant** (one parent gave you the different letter!).
-- **~100% show a different letter:** A **Homozygous Variant** (both Mom and Dad gave you that letter!).
-- **~50% or ~100% have a gap (`-`):** A **Deletion** (or an **Insertion** if extra letters appear).
-
-The final output? A tiny **VCF (Variant Call Format)** file listing **only the ~4 to 5 million places** where your DNA differs from the reference human — shrinking 100 gigabytes of raw reads down to a few hundred megabytes!
-
 {% <stage title="Visual 8 — The Pileup Matrix (How Software Calls Real Variants vs. Noise)" badge="BAM → VCF" wide={true}> %}
 <div class="gd-wrap">
   <p class="gd-sub">Each row below is one aligned read stacked beneath the Reference Genome. Inspect Columns 3, 6, 8–9, and 11.</p>
@@ -1082,19 +775,6 @@ The final output? A tiny **VCF (Variant Call Format)** file listing **only the ~
   </div>
 </div>
 {% </stage> %}
-
----
-
-## Step 8: Breaking the 150-Letter Barrier (Long-Read Sequencing)
-
-Once you understand the **root cause** of the 150-letter limit — **1,000 strands in a cluster falling out of sync during stop-and-go chemical cycles** — you can immediately guess how scientists finally smashed it:
-
-> **Get rid of the 1,000-strand choir! Read ONE single DNA molecule directly, with no stop-and-go cycles!**
-
-Two revolutionary technologies pulled this off — and finally finished that missing 8% of the human genome in 2022:
-
-1. **PacBio HiFi (Single-Molecule Real-Time):** Traps **one** copying enzyme at the bottom of a microscopic metallic well narrower than a wavelength of light (so only the single letter entering the enzyme lights up!). No stopper caps, no washing cycles, no choir to dephase — reads **15,000–25,000 letters** in one gulp at >99.9% accuracy!
-2. **Oxford Nanopore:** Throws out lasers and dyes completely! It threads a single DNA strand through a microscopic protein tunnel (a **nanopore**) in a membrane and measures tiny changes in **electrical current** as each letter squeezes through. Because there is no chemical cycle ceiling at all, read length is limited mostly by how carefully you kept your DNA from snapping — routinely **10,000 to 100,000+ letters**, with world records past **4 million letters** in a single read!
 
 {% <stage title="Visual 9A — How Long-Read Machines Smash the 150-bp Ceiling (No Cluster, No Cycles!)" badge="Single-Molecule Physics" wide={true} caption="Both PacBio and Oxford Nanopore read ONE single DNA strand continuously — eliminating the 1,000-strand choir and dephasing completely."> %}
 <div class="gd-wrap">
@@ -1129,15 +809,9 @@ Two revolutionary technologies pulled this off — and finally finished that mis
 </div>
 {% </stage> %}
 
-Because Nanopore replaces lasers, cameras, and giant fluidic pumps with a tiny electronic chip full of microscopic protein pores, the entire sequencer shrinks from a **mini-fridge** (like the NovaSeq 6000 we saw earlier) down to a **USB-stick-sized gadget you can plug straight into a laptop**:
-
 {{ <frame src="oxford-nanopore-minion-usb.jpg" alt="An Oxford Nanopore MinION DNA sequencer opened to reveal its miniature flow cell chip, plugged directly into a MacBook laptop via a single USB cable on a workbench." caption="Compare this to the mini-fridge-sized NovaSeq 6000 above: an **Oxford Nanopore MinION** plugged straight into a MacBook over USB. *(Photo: Ciro Santilli, CC BY-SA 4.0, Wikimedia Commons)*" width={1200} height={1600} compact={true} tone="auto" /> }}
 
-That isn't sci-fi — an engineer actually used this exact USB-sized MinION to swab his own cheek, extract and sequence his own human genome **five times on his kitchen table** (~$1,100 per run, ~4 hours of hands-on prep + ~72 hours of USB sequencing), and then inspect his resulting VCF variants against clinical databases (`ClinVar`, `gnomAD`, `PharmGKB`):
-
 {{ <link_card url="https://bradleywoolf.com/projects/sequencing-my-own-dna-at-home" title="Sequencing My Own DNA at Home" desc="A real-world kitchen-table walkthrough of extracting cheek DNA, running an Oxford Nanopore MinION over USB, and analyzing the resulting VCF genome." source="bradleywoolf.com" /> }}
-
-So why do labs still use 150-bp Illumina machines for most human genomes? **Pure economics.** Packing billions of parallel clusters onto one cheap glass slide still produces DNA letters at rock-bottom cost per gigabase.
 
 {% <stage title="Visual 9 — Three Ways to Decode DNA (Comparing the Root Trade-offs)" badge="Technology Map" wide={true}> %}
 <div class="gd-wrap">
@@ -1172,18 +846,3 @@ So why do labs still use 150-bp Illumina machines for most human genomes? **Pure
   </div>
 </div>
 {% </stage> %}
-
----
-
-## Cheat Sheet: Every "Weird Restriction" Traced to Its Root
-
-| Seemingly Weird Rule | What It Means | The Real Root Cause |
-| :--- | :--- | :--- |
-| **Shred DNA into 300–600 bp** | Can't read an intact chromosome; can't use 50 bp or 5,000 bp fragments | Long chromosomes snap under fluid shear; `<300 bp` wastes paired-end overlap & causes adapter read-through; `>600 bp` diffuses slowly, blurs clusters & degrades Read 2 |
-| **Grow ~1,000 identical copies** | Bridge amplification before reading | Single fluorescent dye molecule is too dim for camera sensors + zero fault tolerance against dephasing; 1M copies would waste 1,000&times; glass area |
-| **Stop at 150 letters (`2×150 bp`)** | Industry-standard paired-end read length | **Dephasing:** (0.997)<sup>N</sup> choir falls out of sync + laser photodamage + dye scars + time/cost vs. uniqueness sweet spot |
-| **30× Coverage (90B letters)** | Reading the 3B-letter genome 30 times | Random raindrop gaps (*e*<sup>&minus;C</sup>), 50/50 coin flip between Mom & Dad's copies, and outvoting ~0.1% typos |
-| **Quality strings like `II?5+!`** | Cryptic symbols in FASTQ files | Packs logarithmic Phred score into 1 byte using `ASCII(Q + 33)` — starting at `!` (33) to dodge invisible ASCII control codes |
-| **BWT + Seed-and-Extend** | Why we don't `Ctrl+F` reads | Naive search takes 1.8 quintillion steps (~57 years); BWT shrinks index to ~1.5 GB RAM and finds seeds in ~20 hops |
-| **De Bruijn Graphs (*k*-mers)** | Chopping reads even smaller to assemble | Direct read-overlap is NP-hard (Hamiltonian Path); *k*-mer edges convert it to linear-time Eulerian Path |
-| **Missing 8% of genome (until 2022)** | Unmapped "dark" regions | Repeats longer than 150 bp create uncountable loops in the assembly graph — solved only by single-molecule long reads |
