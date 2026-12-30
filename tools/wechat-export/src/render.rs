@@ -2,7 +2,7 @@ use crate::config::{
     DroppedLinkRecord, LinkDecision, ReplacedLinkRecord, ThemeConfig, WechatConfig,
 };
 use crate::media::MediaManager;
-use crate::mermaid::render_mermaid_to_png;
+use crate::mermaid::{render_mermaid_to_png, render_svg_to_png};
 use anyhow::{anyhow, Result};
 use scraper::{ElementRef, Html, Node, Selector};
 use serde::Serialize;
@@ -100,6 +100,9 @@ impl<'a> RenderCtx<'a> {
         }
 
         // Custom Zola components
+        if tag == "figure" && classes.contains(&"blog-diagram") {
+            return self.render_diagram(el);
+        }
         if tag == "figure" && classes.contains(&"blog-frame") {
             return self.render_frame(el);
         }
@@ -285,6 +288,42 @@ impl<'a> RenderCtx<'a> {
             r##"<section style="margin: 16px 0; border-radius: 8px; overflow: hidden; background: {bg}; border: 1px solid #323842;"><pre style="margin: 0; padding: 12px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: {bg}; font-family: Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.65; color: {fg}; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;"><code style="display: block; background: transparent; padding: 0; border: none; border-radius: 0; font-family: Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.65; color: {fg}; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;">{formatted}</code></pre></section>"##,
             bg = t.code_bg,
             fg = t.code_fg
+        ))
+    }
+
+    fn render_diagram(&mut self, el: ElementRef) -> Result<String> {
+        let svg_sel = Selector::parse("svg").unwrap();
+        let cap_sel = Selector::parse("figcaption").unwrap();
+        let Some(svg_el) = el.select(&svg_sel).next() else {
+            return Ok(String::new());
+        };
+        self.mermaid_count += 1;
+        let idx = self.mermaid_count;
+        let (abs_path, rec) = self.media.register_generated_image(&format!("diagram-{idx}"), "png");
+        render_svg_to_png(&svg_el.html(), &abs_path, self.work_dir, idx)?;
+        let rec = self.media.finalize_generated_image(rec, &abs_path);
+
+        let caption_html = if let Some(cap) = el.select(&cap_sel).next() {
+            let cap_inner = self.render_children(cap)?;
+            let trimmed = cap_inner.trim();
+            if trimmed.is_empty() {
+                String::new()
+            } else {
+                format!(
+                    r##"<p style="margin: 8px 0 0; text-align: center; font-size: 12.5px; line-height: 1.5; color: {muted};">{trimmed}</p>"##,
+                    muted = self.t().muted
+                )
+            }
+        } else {
+            String::new()
+        };
+
+        let t = self.t().clone();
+        Ok(format!(
+            r##"<section style="margin: 18px 0; padding: 8px; background: #ffffff; border: 1px solid {border}; border-radius: 8px; text-align: center;"><img src="{src}" alt="Diagram {idx}" style="display: block; width: 100%; height: auto; margin: 0 auto; border-radius: 4px;" />{caption_html}</section>"##,
+            border = t.border,
+            src = escape_attr(&rec.html_src),
+            idx = idx
         ))
     }
 

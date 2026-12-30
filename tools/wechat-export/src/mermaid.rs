@@ -138,6 +138,88 @@ pub fn render_mermaid_to_png(
     Ok(())
 }
 
+/// Renders an inline editorial `<svg>` diagram (`{{ <diagram /> }}`) to a crisp @2x light-theme PNG.
+pub fn render_svg_to_png(
+    svg_html: &str,
+    out_png: &Path,
+    work_dir: &Path,
+    idx: usize,
+) -> Result<()> {
+    let chrome = find_chrome()
+        .ok_or_else(|| anyhow!("Google Chrome / Chromium not found for headless SVG rendering"))?;
+
+    let harness_html = format!(
+        r##"<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {{
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    overflow: visible;
+    zoom: 2;
+  }}
+  #wrap {{
+    display: inline-block;
+    padding: 16px;
+    background: #ffffff;
+  }}
+  #wrap svg {{
+    display: block;
+    max-width: none !important;
+    height: auto !important;
+  }}
+</style>
+</head>
+<body>
+<div id="wrap">{svg_html}</div>
+</body>
+</html>"##
+    );
+
+    let harness_path = work_dir.join(format!("diagram_harness_{idx}.html"));
+    let raw_shot = work_dir.join(format!("diagram_raw_{idx}.png"));
+    let chrome_profile = work_dir.join(format!("chrome_diag_profile_{idx}"));
+    fs::create_dir_all(&chrome_profile)?;
+    fs::write(&harness_path, harness_html)?;
+
+    let status = Command::new(&chrome)
+        .args([
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--disable-crash-reporter",
+            "--no-first-run",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=1",
+            "--window-size=2200,3200",
+            "--virtual-time-budget=2000",
+        ])
+        .arg(format!("--user-data-dir={}", chrome_profile.display()))
+        .arg(format!("--screenshot={}", raw_shot.display()))
+        .arg(format!("file://{}", harness_path.display()))
+        .output()
+        .with_context(|| format!("Failed to launch Chrome at {}", chrome.display()))?;
+
+    let _ = fs::remove_dir_all(&chrome_profile);
+
+    if !status.status.success() || !raw_shot.exists() {
+        let stderr = String::from_utf8_lossy(&status.stderr);
+        return Err(anyhow!(
+            "Chrome headless SVG screenshot failed (status {:?}): {}",
+            status.status.code(),
+            stderr
+        ));
+    }
+
+    auto_trim_white(&raw_shot, out_png, 20)?;
+    let _ = fs::remove_file(&raw_shot);
+    let _ = fs::remove_file(&harness_path);
+    Ok(())
+}
+
 /// Trims pure-white margins from a rendered screenshot while keeping a uniform white padding.
 fn auto_trim_white(src_path: &Path, dst_path: &Path, pad: u32) -> Result<()> {
     let img = image::open(src_path)

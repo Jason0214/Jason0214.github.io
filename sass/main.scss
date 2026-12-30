@@ -39,6 +39,32 @@
   --frame-img-border: rgba(15, 23, 42, 0.10);
   --frame-img-shadow: 0 4px 16px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
 
+  // Editorial SVG Diagram Tokens (Light)
+  --diag-bg: #faf9f6;
+  --diag-lane: #f2f1ec;
+  --diag-border: #dfdcd3;
+  --diag-card: #ffffff;
+  --diag-card-border: #d5d2c9;
+  --diag-ink: #18232f;
+  --diag-muted: #4b6075;
+  --diag-faint: #64748b;
+  --diag-accent: #1b744f;
+  --diag-io-bg: #eef7f2;
+  --diag-io-border: #2f9e6e;
+  --diag-io-pill-bg: #1b744f;
+  --diag-io-pill-ink: #ffffff;
+  --diag-io-sub: #1c5c40;
+  --diag-seq-bg: #fcf6ea;
+  --diag-seq-border: #c2872b;
+  --diag-seq-pill-bg: rgba(194, 135, 43, 0.14);
+  --diag-seq-ink: #8a560b;
+  --diag-db-bg: #f5f6f8;
+  --diag-db-border: #7c8fa6;
+  --diag-pill-bg: #ffffff;
+  --diag-pill-border: #cbd5e1;
+  --diag-arrow: #64748b;
+  --diag-icon-bg: #f2f1ec;
+
   --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Songti SC", "Source Han Serif CN", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -90,6 +116,32 @@
   --frame-mat-border: #223041;
   --frame-img-border: rgba(255, 255, 255, 0.11);
   --frame-img-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.30);
+
+  // Editorial SVG Diagram Tokens (Dark)
+  --diag-bg: #101720;
+  --diag-lane: #141e2a;
+  --diag-border: #233244;
+  --diag-card: #182330;
+  --diag-card-border: #2a3b50;
+  --diag-ink: #f1f5f9;
+  --diag-muted: #9eb0c4;
+  --diag-faint: #7c8fa6;
+  --diag-accent: #34d399;
+  --diag-io-bg: #112620;
+  --diag-io-border: #34d399;
+  --diag-io-pill-bg: #34d399;
+  --diag-io-pill-ink: #062117;
+  --diag-io-sub: #a7f3d0;
+  --diag-seq-bg: #231d13;
+  --diag-seq-border: #d99b38;
+  --diag-seq-pill-bg: rgba(217, 155, 56, 0.18);
+  --diag-seq-ink: #fbbf24;
+  --diag-db-bg: #15202e;
+  --diag-db-border: #64748b;
+  --diag-pill-bg: #182330;
+  --diag-pill-border: #334155;
+  --diag-arrow: #8296ad;
+  --diag-icon-bg: #1f2d3d;
 }
 
 // ----------------------------------------------------------------------------
@@ -1488,6 +1540,17 @@ img {
     box-shadow: 0 0 0 1px var(--frame-img-border), var(--frame-img-shadow);
     transition: filter 0.2s ease, box-shadow 0.2s ease;
   }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--frame-inner-radius);
+  }
+}
+
+.blog-diagram .blog-frame-mat {
+  width: 100%;
 }
 
 .blog-frame.is-tone-dark .blog-frame-mat {

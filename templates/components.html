@@ -52,6 +52,22 @@
 </figure>
 {%- endcomponent frame %}
 
+{% component diagram(src, page=false, caption="", id="", wide=true, compact=false, class="") -%}
+{%- set svg_path = src -%}
+{%- if page and page.colocated_path is defined and page.colocated_path -%}
+  {%- set svg_path = "content/" ~ page.colocated_path ~ src -%}
+{%- endif -%}
+{%- set clean_svg = load_data(path=svg_path, format="plain") | trim | regex_replace(pattern="\r?\n[ \t]*", rep=" ") -%}
+<figure{% if id != "" %} id="{{ id }}"{% endif %} class="blog-frame blog-diagram{% if wide and not compact %} is-wide{% endif %}{% if compact %} is-compact{% endif %}{% if class != "" %} {{ class }}{% endif %}">
+  <div class="blog-frame-mat blog-diagram-mat">
+  {{ clean_svg | safe }}
+  </div>
+{%- if caption != "" %}
+  <figcaption class="blog-frame-caption">{{ caption | markdown(inline=true) | safe }}</figcaption>
+{%- endif %}
+</figure>
+{%- endcomponent diagram %}
+
 {% component compare(before, after, alt="", caption="", before_label="Before", after_label="After", width=0, height=0, wide=false, start=50, id="", class="") -%}
 <figure{% if id != "" %} id="{{ id }}"{% endif %} class="blog-compare{% if wide %} is-wide{% endif %}{% if class != "" %} {{ class }}{% endif %}" data-compare style="--compare-pos: {{ start }}%;">
   <div class="blog-frame-mat">
