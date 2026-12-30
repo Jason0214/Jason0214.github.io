@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>标签 — Jiacheng&#39;s Mini Blog</title>
+  <meta name="description" content="少点技术，多点生活 —— 关于系统、网络、折腾与交互式可视化笔记。">
+  <link rel="canonical" href="https://jason0214.github.io/zh/tags/">
+  <meta property="og:site_name" content="Jiacheng&#39;s Mini Blog">
+  <meta property="og:title" content="Jiacheng&#39;s Mini Blog">
+  <meta property="og:description" content="少点技术，多点生活 —— 关于系统、网络、折腾与交互式可视化笔记。">
+  <meta property="og:url" content="https://jason0214.github.io/zh/tags/">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="alternate" type="application/atom+xml" title="Jiacheng&#39;s Mini Blog（中文）" href="https://jason0214.github.io/zh/atom.xml">
+  
+  <link rel="alternate" hreflang="en" href="https://jason0214.github.io/tags/">
+  <link rel="alternate" hreflang="zh" href="https://jason0214.github.io/zh/tags/">
+  <link rel="alternate" hreflang="x-default" href="https://jason0214.github.io/tags/">
+
+  <script>
+    (function () {
+      try {
+        var path = window.location.pathname;
+        if (path === "/" || path === "/index.html") {
+          var raw = localStorage.getItem("blog-lang");
+          var stored = raw === "en" || raw === "zh" ? raw : null;
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          var prefersZh = false;
+          for (var i = 0; i < langs.length; i++) {
+            var l = String(langs[i] || "").toLowerCase();
+            if (l === "zh" || l.indexOf("zh-") === 0) { prefersZh = true; break; }
+            if (l === "en" || l.indexOf("en-") === 0) { prefersZh = false; break; }
+          }
+          if (stored === "zh" || (stored === null && prefersZh)) {
+            var alt = document.querySelector('link[rel="alternate"][hreflang="zh"]');
+            if (alt && alt.href) {
+              var targetUrl = new URL(alt.href, window.location.origin);
+              window.location.replace(targetUrl.pathname + window.location.search + window.location.hash);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var rawTheme = localStorage.getItem("blog-theme");
+        var stored = rawTheme === "dark" || rawTheme === "light" ? rawTheme : null;
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = stored || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="https://jason0214.github.io/main.css">
+  
+</head>
+<body>
+  
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="https://jason0214.github.io/zh/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Jiacheng&#39;s Mini Blog</span>
+        <span class="brand-sub">— 少点技术，多点生活</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        
+        <a class="nav-link" href="https://jason0214.github.io/zh/#posts">文章</a>
+        
+        <a class="nav-link is-active" href="https://jason0214.github.io/zh/tags/">标签</a>
+        
+  
+  
+    
+    
+  
+  <a class="lang-toggle" id="lang-toggle" href="https://jason0214.github.io/tags/" data-target-lang="en" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span>EN</span>
+  </a>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换浅色 / 深色主题" aria-pressed="false" title="切换浅色 / 深色主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    
+
+<div class="taxonomy-container">
+  <header class="taxonomy-header">
+    <h1>标签</h1>
+    <p>3 个主题标签。</p>
+  </header>
+
+  <div class="tag-cloud">
+    
+    <a class="tag-cloud-item" href="https://jason0214.github.io/zh/tags/ai/">
+      <span>#ai</span>
+      <span class="tag-count">1</span>
+    </a>
+    
+    <a class="tag-cloud-item" href="https://jason0214.github.io/zh/tags/travel/">
+      <span>#travel</span>
+      <span class="tag-count">1</span>
+    </a>
+    
+    <a class="tag-cloud-item" href="https://jason0214.github.io/zh/tags/video/">
+      <span>#video</span>
+      <span class="tag-count">1</span>
+    </a>
+    
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span>Jiacheng&#39;s Mini Blog · 少点技术，多点生活</span>
+      <div class="footer-links">
+        
+        <a href="https://github.com/Jason0214" rel="noopener noreferrer">GitHub</a>
+        
+        <a href="https://jason0214.github.io/zh/tags/">标签</a>
+        <a href="https://jason0214.github.io/zh/atom.xml">Atom 订阅</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://jason0214.github.io/js/site.js" defer></script>
+  
+</body>
+</html>

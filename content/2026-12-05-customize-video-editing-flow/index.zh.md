@@ -1,6 +1,9 @@
 ---
 title: 听说AI不能剪Links的视频，那它能剪我的吗？
 date: 2026-12-27
+# Remove this alias before publishing an English `index.md` (prevents URL path collision)
+aliases:
+  - /customize-video-editing-flow/
 taxonomies:
   tags: [ ai, video, travel ]
 ---

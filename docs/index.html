@@ -1,15 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiacheng&#39;s Mini Blog</title>
   <meta name="description" content="Less tech, more life — notes on systems, networking, graphics, home lab, and interactive visual explainers.">
+  <link rel="canonical" href="https://jason0214.github.io/">
+  <meta property="og:site_name" content="Jiacheng&#39;s Mini Blog">
+  <meta property="og:title" content="Jiacheng&#39;s Mini Blog">
+  <meta property="og:description" content="Less tech, more life — notes on systems, networking, graphics, home lab, and interactive visual explainers.">
+  <meta property="og:url" content="https://jason0214.github.io/">
+  <meta property="og:locale" content="en_US">
   <link rel="alternate" type="application/atom+xml" title="Jiacheng&#39;s Mini Blog" href="https://jason0214.github.io/atom.xml">
+  
+  <link rel="alternate" hreflang="en" href="https://jason0214.github.io/">
+  <link rel="alternate" hreflang="zh" href="https://jason0214.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://jason0214.github.io/">
+
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem("blog-theme");
+        var path = window.location.pathname;
+        if (path === "/" || path === "/index.html") {
+          var raw = localStorage.getItem("blog-lang");
+          var stored = raw === "en" || raw === "zh" ? raw : null;
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          var prefersZh = false;
+          for (var i = 0; i < langs.length; i++) {
+            var l = String(langs[i] || "").toLowerCase();
+            if (l === "zh" || l.indexOf("zh-") === 0) { prefersZh = true; break; }
+            if (l === "en" || l.indexOf("en-") === 0) { prefersZh = false; break; }
+          }
+          if (stored === "zh" || (stored === null && prefersZh)) {
+            var alt = document.querySelector('link[rel="alternate"][hreflang="zh"]');
+            if (alt && alt.href) {
+              var targetUrl = new URL(alt.href, window.location.origin);
+              window.location.replace(targetUrl.pathname + window.location.search + window.location.hash);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var rawTheme = localStorage.getItem("blog-theme");
+        var stored = rawTheme === "dark" || rawTheme === "light" ? rawTheme : null;
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = stored || (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
@@ -24,20 +61,35 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="https://jason0214.github.io">
+      <a class="site-brand" href="https://jason0214.github.io/">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Jiacheng&#39;s Mini Blog</span>
-        
         <span class="brand-sub">— Less tech, more life</span>
-        
       </a>
 
       <nav class="site-nav" aria-label="Primary">
         
-        <a class="nav-link is-active" href="https://jason0214.github.io#posts">Posts</a>
-        <a class="nav-link" href="https://jason0214.github.io#readings">Readings</a>
-        <a class="nav-link" href="https://jason0214.github.io/tags">Tags</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+        <a class="nav-link is-active" href="https://jason0214.github.io/#posts">Posts</a>
+        
+        <a class="nav-link" href="https://jason0214.github.io/#readings">Readings</a>
+        
+        <a class="nav-link" href="https://jason0214.github.io/tags/">Tags</a>
+        
+  
+  
+    
+    
+  
+  <a class="lang-toggle" id="lang-toggle" href="https://jason0214.github.io/zh/" data-target-lang="zh" data-preserve-hash="true" hreflang="zh" lang="zh-Hans" aria-label="切换到中文" title="切换到中文">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span>中文</span>
+  </a>
+
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light / dark theme" aria-pressed="false" title="Toggle light / dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -59,23 +111,19 @@
 
   <main class="site-main">
     
+
+
+
 <div class="home-container">
   <header class="home-intro">
     <div>
       <h1 class="home-title">Jiacheng&#39;s Mini Blog</h1>
-      
       <p class="home-tagline">Less tech, more life — notes on systems, networks, graphics, and visual explainers.</p>
-      
     </div>
   </header>
 
   
   
-  
-    
-    
-      
-    
   
     
     
@@ -176,52 +224,10 @@
   <section id="posts" class="editorial-section">
     <div class="section-rail">
       <h2 class="section-rail-title">Posts</h2>
-      <div class="section-rail-meta">15 entries</div>
+      <div class="section-rail-meta">14 entries</div>
     </div>
 
     <div class="post-list">
-      
-        
-        
-          <article class="post-card">
-            <div class="post-card-head">
-              <h3 class="post-card-title">
-                <a href="https://jason0214.github.io/customize-video-editing-flow/">听说AI不能剪Links的视频，那它能剪我的吗？</a>
-              </h3>
-              
-            </div>
-
-            
-              <p class="post-card-excerpt">我喜欢户外旅行，但我更喜欢能睡懒觉，能洗热水澡。所以很多时候我会窝在沙发里，羡慕 Links、Yan、Magic Carpet。他们怎么能去这么有意思的地方，也能把故事讲得这么好。他们需要花多少精力？我能不能也接近他们一点呢？</p>
-            
-
-            <div class="post-card-meta">
-              
-              <span class="meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <polyline points="12 6 12 12 16 14"></polyline>
-                </svg>
-                <time datetime="2026-12-27">2026-12-27</time>
-              </span>
-              
-
-              <span class="meta-item">26 min read</span>
-
-              
-              <span class="tag-list">
-                
-                <a class="tag-chip" href="https://jason0214.github.io/tags/ai/">#ai</a>
-                
-                <a class="tag-chip" href="https://jason0214.github.io/tags/video/">#video</a>
-                
-                <a class="tag-chip" href="https://jason0214.github.io/tags/travel/">#travel</a>
-                
-              </span>
-              
-            </div>
-          </article>
-        
       
         
         
@@ -807,9 +813,6 @@ Here is a very shallow dive on microfacet.</p>
       
         
         
-      
-        
-        
           <article class="post-card">
             <div class="post-card-head">
               <h3 class="post-card-title">
@@ -1045,7 +1048,7 @@ Here is a very shallow dive on microfacet.</p>
         
         <a href="https://github.com/Jason0214" rel="noopener noreferrer">GitHub</a>
         
-        <a href="https://jason0214.github.io/tags">Tags</a>
+        <a href="https://jason0214.github.io/tags/">Tags</a>
         <a href="https://jason0214.github.io/atom.xml">Atom Feed</a>
       </div>
     </div>

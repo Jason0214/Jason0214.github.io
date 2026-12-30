@@ -1,15 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>#computer graphics — Jiacheng&#39;s Mini Blog</title>
   <meta name="description" content="Less tech, more life — notes on systems, networking, graphics, home lab, and interactive visual explainers.">
+  <link rel="canonical" href="https://jason0214.github.io/tags/computer-graphics/">
+  <meta property="og:site_name" content="Jiacheng&#39;s Mini Blog">
+  <meta property="og:title" content="Jiacheng&#39;s Mini Blog">
+  <meta property="og:description" content="Less tech, more life — notes on systems, networking, graphics, home lab, and interactive visual explainers.">
+  <meta property="og:url" content="https://jason0214.github.io/tags/computer-graphics/">
+  <meta property="og:locale" content="en_US">
   <link rel="alternate" type="application/atom+xml" title="Jiacheng&#39;s Mini Blog" href="https://jason0214.github.io/atom.xml">
+  
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem("blog-theme");
+        var path = window.location.pathname;
+        if (path === "/" || path === "/index.html") {
+          var raw = localStorage.getItem("blog-lang");
+          var stored = raw === "en" || raw === "zh" ? raw : null;
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          var prefersZh = false;
+          for (var i = 0; i < langs.length; i++) {
+            var l = String(langs[i] || "").toLowerCase();
+            if (l === "zh" || l.indexOf("zh-") === 0) { prefersZh = true; break; }
+            if (l === "en" || l.indexOf("en-") === 0) { prefersZh = false; break; }
+          }
+          if (stored === "zh" || (stored === null && prefersZh)) {
+            var alt = document.querySelector('link[rel="alternate"][hreflang="zh"]');
+            if (alt && alt.href) {
+              var targetUrl = new URL(alt.href, window.location.origin);
+              window.location.replace(targetUrl.pathname + window.location.search + window.location.hash);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var rawTheme = localStorage.getItem("blog-theme");
+        var stored = rawTheme === "dark" || rawTheme === "light" ? rawTheme : null;
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = stored || (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
@@ -24,20 +57,21 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="https://jason0214.github.io">
+      <a class="site-brand" href="https://jason0214.github.io/">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>Jiacheng&#39;s Mini Blog</span>
-        
         <span class="brand-sub">— Less tech, more life</span>
-        
       </a>
 
       <nav class="site-nav" aria-label="Primary">
         
-        <a class="nav-link" href="https://jason0214.github.io#posts">Posts</a>
-        <a class="nav-link" href="https://jason0214.github.io#readings">Readings</a>
-        <a class="nav-link is-active" href="https://jason0214.github.io/tags">Tags</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+        <a class="nav-link" href="https://jason0214.github.io/#posts">Posts</a>
+        
+        <a class="nav-link" href="https://jason0214.github.io/#readings">Readings</a>
+        
+        <a class="nav-link is-active" href="https://jason0214.github.io/tags/">Tags</a>
+        
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle light / dark theme" aria-pressed="false" title="Toggle light / dark theme">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -59,10 +93,13 @@
 
   <main class="site-main">
     
+
+
+
 <div class="taxonomy-container">
   <header class="taxonomy-header">
     <h1>#computer graphics</h1>
-    <p>1 entry · <a href="https://jason0214.github.io/tags">All tags</a></p>
+    <p>1 entry · <a href="https://jason0214.github.io/tags/">All tags</a></p>
   </header>
 
   <div class="post-list">
@@ -103,7 +140,7 @@ Here is a very shallow div…</p>
         
         <a href="https://github.com/Jason0214" rel="noopener noreferrer">GitHub</a>
         
-        <a href="https://jason0214.github.io/tags">Tags</a>
+        <a href="https://jason0214.github.io/tags/">Tags</a>
         <a href="https://jason0214.github.io/atom.xml">Atom Feed</a>
       </div>
     </div>
