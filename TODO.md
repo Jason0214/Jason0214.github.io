@@ -9,3 +9,4 @@
 - [ ] Drive a train (Hashiru train)
 - [ ] Self-build Japanese learning
 - [ ] Self-build Home alarm system
+- [ ] Lumi study
