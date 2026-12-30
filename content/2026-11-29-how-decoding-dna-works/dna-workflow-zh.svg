@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" role="img" aria-labelledby="diag-zh-title diag-zh-desc">
+  <title id="diag-zh-title">基因检测通用工作流：从细胞样本到纸质报告</title>
+  <desc id="diag-zh-desc">上下两排流程图：上排为实验室与测序仪（输入你的细胞、提取 DNA、测序仪读取），交接原始数据进入下排计算机分析（拼接与比对、你的 DNA 序列），再结合外部基因数据库交叉解读，最终输出纸质报告。</desc>
+
+  <defs>
+    <marker id="diag-zh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-arrow, #64748b)"/>
+    </marker>
+    <marker id="diag-zh-arrow-io" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-io-border, #2f9e6e)"/>
+    </marker>
+  </defs>
+
+  <style>
+    .d-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .d-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="507" rx="14" fill="var(--diag-bg, #faf9f6)" stroke="var(--diag-border, #dfdcd3)"/>
+
+  <!-- ================= PART I SWIMLANE ================= -->
+  <rect x="24" y="22" width="912" height="172" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="44" y="48" fill="var(--diag-accent, #1b744f)" font-size="11.5" font-weight="700" letter-spacing="0.06em" class="d-mono">PART I</text>
+  <text x="102" y="48" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="d-sans">实验室与测序仪</text>
+  <text x="206" y="48" fill="var(--diag-muted, #4b6075)" font-size="12.5" class="d-sans">· 医院 / 实验室完成</text>
+
+  <!-- Card 1: INPUT (Highlighted I/O) -->
+  <g transform="translate(44, 66)">
+    <rect x="0" y="0" width="240" height="108" rx="10" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8"/>
+    <rect x="16" y="15" width="88" height="20" rx="10" fill="var(--diag-io-pill-bg, #1b744f)"/>
+    <text x="60" y="29" fill="var(--diag-io-pill-ink, #ffffff)" font-size="10.5" font-weight="700" text-anchor="middle" class="d-sans">INPUT · 输入</text>
+    <!-- Cell Icon -->
+    <g transform="translate(188, 15)">
+      <rect width="36" height="36" rx="8" fill="var(--diag-bg, #faf9f6)" fill-opacity="0.65" stroke="var(--diag-io-border, #2f9e6e)" stroke-opacity="0.45"/>
+      <circle cx="18" cy="18" r="9.5" fill="none" stroke="var(--diag-accent, #1b744f)" stroke-width="1.7"/>
+      <circle cx="18" cy="18" r="3.6" fill="var(--diag-accent, #1b744f)"/>
+      <circle cx="23.5" cy="13" r="1.4" fill="var(--diag-accent, #1b744f)" fill-opacity="0.7"/>
+    </g>
+    <text x="16" y="69" fill="var(--diag-ink, #18232f)" font-size="17.5" font-weight="700" class="d-sans">你的细胞</text>
+    <text x="16" y="92" fill="var(--diag-io-sub, #1c5c40)" font-size="12.5" class="d-sans">血液 / 唾液样本</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="292" y1="120" x2="351" y2="120" stroke="var(--diag-arrow, #64748b)" stroke-width="1.75" marker-end="url(#diag-zh-arrow)"/>
+
+  <!-- Card 2: Step 01 Extract DNA -->
+  <g transform="translate(360, 66)">
+    <rect x="0" y="0" width="240" height="108" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <text x="16" y="29" fill="var(--diag-faint, #64748b)" font-size="11" font-weight="700" letter-spacing="0.06em" class="d-mono">01</text>
+    <!-- Test Tube Icon -->
+    <g transform="translate(188, 15)">
+      <rect width="36" height="36" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+      <path d="M14 9 H22 M15 9 V23 A3 3 0 0 0 21 23 V9" fill="none" stroke="var(--diag-muted, #4b6075)" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="15" y1="19" x2="21" y2="19" stroke="var(--diag-accent, #1b744f)" stroke-width="1.8"/>
+    </g>
+    <text x="16" y="69" fill="var(--diag-ink, #18232f)" font-size="17.5" font-weight="700" class="d-sans">提取 DNA</text>
+    <text x="16" y="92" fill="var(--diag-muted, #4b6075)" font-size="12.5" class="d-sans">从细胞中分离出 DNA</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="608" y1="120" x2="667" y2="120" stroke="var(--diag-arrow, #64748b)" stroke-width="1.75" marker-end="url(#diag-zh-arrow)"/>
+
+  <!-- Card 3: Step 02 Sequencer Readout -->
+  <g transform="translate(676, 66)">
+    <rect x="0" y="0" width="240" height="108" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <text x="16" y="29" fill="var(--diag-faint, #64748b)" font-size="11" font-weight="700" letter-spacing="0.06em" class="d-mono">02</text>
+    <!-- Signal Waveform Icon -->
+    <g transform="translate(188, 15)">
+      <rect width="36" height="36" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+      <path d="M7 19 H11 L14 11 L18 25 L22 14 L25 19 H29" fill="none" stroke="var(--diag-muted, #4b6075)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="16" y="69" fill="var(--diag-ink, #18232f)" font-size="17.5" font-weight="700" class="d-sans">测序仪读取</text>
+    <text x="16" y="92" fill="var(--diag-muted, #4b6075)" font-size="12.5" class="d-sans">把 DNA 读成零碎字母片段</text>
+  </g>
+
+  <!-- ================= PART II SWIMLANE ================= -->
+  <rect x="24" y="312" width="912" height="174" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="204" y="338" fill="var(--diag-accent, #1b744f)" font-size="11.5" font-weight="700" letter-spacing="0.06em" class="d-mono">PART II</text>
+  <text x="268" y="338" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="d-sans">计算机分析</text>
+  <text x="344" y="338" fill="var(--diag-muted, #4b6075)" font-size="12.5" class="d-sans">· 拿到原始数据后可在自己电脑完成</text>
+
+  <!-- ================= MIDDLE BAND: RAW DATA Z-CONNECTOR ================= -->
+  <path d="M 796 174 L 796 202 Q 796 212 786 212 L 174 212 Q 164 212 164 222 L 164 347"
+        fill="none" stroke="var(--diag-arrow, #64748b)" stroke-width="1.85" marker-end="url(#diag-zh-arrow)"/>
+  <!-- Raw Data Handoff Pill -->
+  <rect x="244" y="198" width="212" height="28" rx="14" fill="var(--diag-pill-bg, #ffffff)" stroke="var(--diag-pill-border, #cbd5e1)" stroke-width="1.2"/>
+  <circle cx="261" cy="212" r="3.5" fill="var(--diag-accent, #1b744f)"/>
+  <text x="355" y="216" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="600" text-anchor="middle" class="d-sans">原始数据（医院交出的文件）</text>
+
+  <!-- ================= MIDDLE BAND: EXTERNAL GENE DATABASE ================= -->
+  <g transform="translate(514, 238)">
+    <rect x="0" y="0" width="248" height="58" rx="10" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.35" stroke-dasharray="5 3.5"/>
+    <!-- Database Icon -->
+    <g transform="translate(14, 13)">
+      <ellipse cx="14" cy="7" rx="10" ry="4" fill="none" stroke="var(--diag-muted, #4b6075)" stroke-width="1.6"/>
+      <path d="M4 7 V23 C4 25.2 8.5 27 14 27 C19.5 27 24 25.2 24 23 V7" fill="none" stroke="var(--diag-muted, #4b6075)" stroke-width="1.6"/>
+      <path d="M4 15 C4 17.2 8.5 19 14 19 C19.5 19 24 17.2 24 15" fill="none" stroke="var(--diag-muted, #4b6075)" stroke-width="1.4"/>
+    </g>
+    <text x="50" y="25" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="d-sans">外部基因数据库</text>
+    <text x="50" y="44" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="d-sans">疾病 / 性状 / 科研对照库</text>
+  </g>
+  <!-- Dashed injection arrow from External DB straight down into Interpret -->
+  <line x1="638" y1="296" x2="638" y2="389" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#diag-zh-arrow)"/>
+
+  <!-- Card 4: Step 03 Assemble & Compare -->
+  <g transform="translate(44, 356)">
+    <rect x="0" y="0" width="240" height="108" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <text x="16" y="29" fill="var(--diag-faint, #64748b)" font-size="11" font-weight="700" letter-spacing="0.06em" class="d-mono">03</text>
+    <!-- Alignment Bars Icon -->
+    <g transform="translate(188, 15)">
+      <rect width="36" height="36" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+      <line x1="8" y1="12" x2="28" y2="12" stroke="var(--diag-muted, #4b6075)" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="11" y1="18" x2="25" y2="18" stroke="var(--diag-accent, #1b744f)" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="8" y1="24" x2="22" y2="24" stroke="var(--diag-muted, #4b6075)" stroke-width="1.9" stroke-linecap="round"/>
+    </g>
+    <text x="16" y="69" fill="var(--diag-ink, #18232f)" font-size="17.5" font-weight="700" class="d-sans">拼接与比对</text>
+    <text x="16" y="92" fill="var(--diag-muted, #4b6075)" font-size="12.5" class="d-sans">拼出完整序列，标出差异</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="292" y1="410" x2="351" y2="410" stroke="var(--diag-arrow, #64748b)" stroke-width="1.75" marker-end="url(#diag-zh-arrow)"/>
+
+  <!-- Card 5: KEY INTERMEDIATE — DNA Sequence -->
+  <g transform="translate(360, 356)">
+    <rect x="0" y="0" width="240" height="108" rx="10" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.6"/>
+    <rect x="16" y="15" width="106" height="20" rx="10" fill="var(--diag-seq-pill-bg, rgba(194, 135, 43, 0.14))"/>
+    <text x="69" y="29" fill="var(--diag-seq-ink, #8a560b)" font-size="10.5" font-weight="700" text-anchor="middle" class="d-mono">DNA SEQUENCE</text>
+    <!-- Helix Icon -->
+    <g transform="translate(188, 15)">
+      <rect width="36" height="36" rx="8" fill="var(--diag-bg, #faf9f6)" fill-opacity="0.65" stroke="var(--diag-seq-border, #c2872b)" stroke-opacity="0.4"/>
+      <path d="M12 9 C12 16, 24 20, 24 27 M24 9 C24 16, 12 20, 12 27" fill="none" stroke="var(--diag-seq-ink, #8a560b)" stroke-width="1.7" stroke-linecap="round"/>
+      <line x1="14" y1="13" x2="22" y2="13" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4"/>
+      <line x1="14" y1="23" x2="22" y2="23" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4"/>
+    </g>
+    <text x="16" y="69" fill="var(--diag-ink, #18232f)" font-size="17.5" font-weight="700" class="d-sans">你的 DNA 序列</text>
+    <text x="16" y="92" fill="var(--diag-seq-ink, #8a560b)" font-size="12.5" class="d-sans">完整基因信息与个人差异</text>
+  </g>
+
+  <!-- Arrow 5 -> Interpret Pill -> 6 -->
+  <line x1="600" y1="410" x2="616" y2="410" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.75"/>
+  <rect x="615" y="398" width="46" height="24" rx="12" fill="var(--diag-pill-bg, #ffffff)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.3"/>
+  <text x="638" y="414" fill="var(--diag-accent, #1b744f)" font-size="11.5" font-weight="700" text-anchor="middle" class="d-sans">解读</text>
+  <line x1="661" y1="410" x2="668" y2="410" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.75" marker-end="url(#diag-zh-arrow-io)"/>
+
+  <!-- Card 6: OUTPUT (Highlighted I/O) -->
+  <g transform="translate(676, 356)">
+    <rect x="0" y="0" width="240" height="108" rx="10" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8"/>
+    <rect x="16" y="15" width="98" height="20" rx="10" fill="var(--diag-io-pill-bg, #1b744f)"/>
+    <text x="65" y="29" fill="var(--diag-io-pill-ink, #ffffff)" font-size="10.5" font-weight="700" text-anchor="middle" class="d-sans">OUTPUT · 输出</text>
+    <!-- Paper Report Icon -->
+    <g transform="translate(188, 15)">
+      <rect width="36" height="36" rx="8" fill="var(--diag-bg, #faf9f6)" fill-opacity="0.65" stroke="var(--diag-io-border, #2f9e6e)" stroke-opacity="0.45"/>
+      <path d="M12 9 H21 L25 13 V27 H12 Z" fill="none" stroke="var(--diag-accent, #1b744f)" stroke-width="1.7" stroke-linejoin="round"/>
+      <line x1="15" y1="17" x2="22" y2="17" stroke="var(--diag-accent, #1b744f)" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="15" y1="21.5" x2="20" y2="21.5" stroke="var(--diag-accent, #1b744f)" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <text x="16" y="69" fill="var(--diag-ink, #18232f)" font-size="17.5" font-weight="700" class="d-sans">纸质报告</text>
+    <text x="16" y="92" fill="var(--diag-io-sub, #1c5c40)" font-size="12.5" class="d-sans">经筛选后的少量结论</text>
+  </g>
+</svg>
