@@ -10,3 +10,4 @@
 - [ ] Self-build Japanese learning
 - [ ] Self-build Home alarm system
 - [ ] Lumi study
+- [ ] Rebuild flowkey
