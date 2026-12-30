@@ -28,6 +28,25 @@ if [ -f "$VERSION_FILE" ]; then
   fi
 fi
 
+# Block pushing published (non-draft) posts that still contain unreviewed translation markers
+REVIEW_FAIL=0
+for md in "${REPO_ROOT}"/content/*/index*.md; do
+  [ -f "$md" ] || continue
+  # Extract YAML/TOML frontmatter (between first two --- or +++ lines)
+  FM="$(awk 'NR==1 && ($0=="---" || $0=="+++") {delim=$0; next} delim && $0==delim {exit} delim {print}' "$md")"
+  if echo "$FM" | grep -Eq '^[[:space:]]*draft[[:space:]]*[:=][[:space:]]*true([[:space:]]|$)'; then
+    continue
+  fi
+  if grep -Eq '<!-- *(TODO: *review-en|review-en:)' "$md" || echo "$FM" | grep -Eq '^[[:space:]]*review_en_pending[[:space:]]*:'; then
+    echo "❌ Unreviewed English translation marker found in published post: ${md#${REPO_ROOT}/}"
+    echo "   Review and remove review-en markers (or keep draft: true) before pushing."
+    REVIEW_FAIL=1
+  fi
+done
+if [ "$REVIEW_FAIL" -ne 0 ]; then
+  exit 1
+fi
+
 echo "🚀 Running Zola build before push..."
 
 # Run the Zola build command

@@ -2,6 +2,8 @@
 base_url = "https://jason0214.github.io"
 title = "Jiacheng's Mini Blog"
 description = "Less tech, more life — notes on systems, networking, graphics, home lab, and interactive visual explainers."
+author = "Jiacheng"
+default_language = "en"
 
 # Automatically compile Sass files in the sass/ directory (built-in Rust compiler, zero Node)
 compile_sass = true
@@ -20,6 +22,78 @@ minify_html = false
 taxonomies = [
     { name = "tags", feed = false },
 ]
+
+[translations]
+brand_sub = "Less tech, more life"
+feed_title = "Jiacheng's Mini Blog"
+nav_aria = "Primary"
+nav_posts = "Posts"
+nav_readings = "Readings"
+nav_tags = "Tags"
+theme_toggle_label = "Toggle light / dark theme"
+section_posts = "Posts"
+section_readings = "Readings"
+entries_unit = "entries"
+digests_unit = "digests"
+min_read = "min read"
+draft_badge = "Draft"
+toc_heading = "On this page"
+toc_aria = "Table of contents"
+post_nav_aria = "Post navigation"
+nav_older = "Older"
+nav_newer = "Newer"
+all_tags = "All tags"
+tags_title = "Tags"
+tags_summary_suffix = "topics across posts and reading digests."
+atom_feed = "Atom Feed"
+tagline = "Less tech, more life — notes on systems, networks, graphics, and visual explainers."
+lang_switch_label = "中文"
+lang_switch_title = "切换到中文"
+archive_title = "Archive"
+not_found_desc = "This page doesn't exist (or moved during the blog refresh)."
+back_home = "Back to Home"
+entry_singular = "entry"
+entry_plural = "entries"
+
+[languages.zh]
+title = "Jiacheng's Mini Blog"
+description = "少点技术，多点生活 —— 关于系统、网络、折腾与交互式可视化笔记。"
+generate_feeds = true
+taxonomies = [
+    { name = "tags", feed = false },
+]
+
+[languages.zh.translations]
+brand_sub = "少点技术，多点生活"
+feed_title = "Jiacheng's Mini Blog（中文）"
+nav_aria = "主导航"
+nav_posts = "文章"
+nav_readings = "阅读"
+nav_tags = "标签"
+theme_toggle_label = "切换浅色 / 深色主题"
+section_posts = "文章"
+section_readings = "阅读"
+entries_unit = "篇"
+digests_unit = "篇"
+min_read = "分钟阅读"
+draft_badge = "草稿"
+toc_heading = "目录"
+toc_aria = "文章目录"
+post_nav_aria = "文章导航"
+nav_older = "较早一篇"
+nav_newer = "较新一篇"
+all_tags = "全部标签"
+tags_title = "标签"
+tags_summary_suffix = "个主题标签。"
+atom_feed = "Atom 订阅"
+tagline = "少点技术，多点生活 —— 关于系统、网络、折腾与交互式可视化笔记。"
+lang_switch_label = "EN"
+lang_switch_title = "Switch to English"
+archive_title = "归档"
+not_found_desc = "页面不存在，或已迁移到其他路径。"
+back_home = "返回首页"
+entry_singular = "篇文章"
+entry_plural = "篇文章"
 
 [markdown.highlighting]
 error_on_missing_language = false

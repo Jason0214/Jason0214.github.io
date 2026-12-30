@@ -2,6 +2,27 @@
 (function () {
   "use strict";
 
+  var isZh = (document.documentElement.getAttribute("data-lang") || document.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("zh") === 0;
+  var i18n = isZh
+    ? {
+        copy: "复制",
+        copied: "已复制",
+        copyAria: "复制代码到剪贴板",
+        fit: "适应",
+        imgPreview: "图片预览",
+        toggleActualSize: "切换原始尺寸",
+        closePreview: "关闭预览",
+      }
+    : {
+        copy: "Copy",
+        copied: "Copied",
+        copyAria: "Copy code to clipboard",
+        fit: "Fit",
+        imgPreview: "Image preview",
+        toggleActualSize: "Toggle actual size",
+        closePreview: "Close image preview",
+      };
+
   // 1. Theme toggle
   var toggleBtn = document.getElementById("theme-toggle");
   if (toggleBtn) {
@@ -19,6 +40,31 @@
         localStorage.setItem("blog-theme", next);
       } catch (e) {}
       window.dispatchEvent(new CustomEvent("blog:theme-change", { detail: { theme: next } }));
+    });
+  }
+
+  // 1b. Language toggle (persist explicit user preference on primary click only)
+  var langToggle = document.getElementById("lang-toggle");
+  if (langToggle) {
+    langToggle.addEventListener("click", function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) {
+        return;
+      }
+      var targetLang = langToggle.getAttribute("data-target-lang");
+      if (targetLang === "en" || targetLang === "zh") {
+        try {
+          localStorage.setItem("blog-lang", targetLang);
+        } catch (e) {}
+      }
+      var href = langToggle.getAttribute("href");
+      if (href) {
+        try {
+          var targetUrl = new URL(href, window.location.origin);
+          var keepHash = langToggle.getAttribute("data-preserve-hash") === "true";
+          ev.preventDefault();
+          window.location.href = targetUrl.pathname + window.location.search + (keepHash ? window.location.hash : "");
+        } catch (e) {}
+      }
     });
   }
 
@@ -54,8 +100,8 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "code-copy-btn";
-    btn.textContent = "Copy";
-    btn.setAttribute("aria-label", "Copy code to clipboard");
+    btn.textContent = i18n.copy;
+    btn.setAttribute("aria-label", i18n.copyAria);
     var resetTimer = null;
     btn.addEventListener("click", function () {
       var code = pre.querySelector("code");
@@ -64,11 +110,11 @@
       navigator.clipboard
         .writeText(text)
         .then(function () {
-          btn.textContent = "Copied";
+          btn.textContent = i18n.copied;
           btn.classList.add("is-copied");
           if (resetTimer) clearTimeout(resetTimer);
           resetTimer = setTimeout(function () {
-            btn.textContent = "Copy";
+            btn.textContent = i18n.copy;
             btn.classList.remove("is-copied");
             resetTimer = null;
           }, 1600);
@@ -148,7 +194,7 @@
       if (!dialog) return;
       dialog.classList.toggle("is-zoomed", zoomed);
       if (lbZoomBtn) {
-        lbZoomBtn.textContent = zoomed ? "Fit" : "1:1";
+        lbZoomBtn.textContent = zoomed ? i18n.fit : "1:1";
         lbZoomBtn.setAttribute("aria-pressed", zoomed ? "true" : "false");
       }
       if (zoomed && lbStage) {
@@ -161,12 +207,12 @@
       if (dialog) return dialog;
       dialog = document.createElement("dialog");
       dialog.className = "img-lightbox";
-      dialog.setAttribute("aria-label", "Image preview");
+      dialog.setAttribute("aria-label", i18n.imgPreview);
       dialog.innerHTML =
         '<div class="img-lightbox-inner">' +
         '  <div class="img-lightbox-bar">' +
-        '    <button type="button" class="img-lightbox-btn" data-lb-zoom aria-pressed="false" title="Toggle actual size">1:1</button>' +
-        '    <button type="button" class="img-lightbox-btn" data-lb-close aria-label="Close image preview">&times;</button>' +
+        '    <button type="button" class="img-lightbox-btn" data-lb-zoom aria-pressed="false" title="' + i18n.toggleActualSize + '">1:1</button>' +
+        '    <button type="button" class="img-lightbox-btn" data-lb-close aria-label="' + i18n.closePreview + '">&times;</button>' +
         "  </div>" +
         '  <div class="img-lightbox-stage"><img class="img-lightbox-img" alt=""></div>' +
         '  <p class="img-lightbox-caption"></p>' +

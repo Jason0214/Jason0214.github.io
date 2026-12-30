@@ -1,15 +1,61 @@
+{% set cur_lang = lang | default(value=config.default_language) -%}
+{% set html_lang = "zh-Hans" -%}
+{% if cur_lang != "zh" %}{% set html_lang = cur_lang %}{% endif -%}
+{% set home_url = get_url(path='@/_index.md', lang=cur_lang) -%}
+{% set tags_url = get_url(path='tags/', lang=cur_lang, trailing_slash=true) -%}
+{% set feed_url = get_url(path='atom.xml', lang=cur_lang, trailing_slash=false) -%}
+{% set root_sec = get_section(path="_index.md", lang=cur_lang) -%}
+{% set_global has_readings = false -%}
+{% for p in root_sec.pages -%}
+  {% if p.extra.kind is defined and p.extra.kind == "reading" -%}
+    {% set_global has_readings = true -%}
+  {% endif -%}
+{% endfor -%}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ html_lang }}" data-lang="{{ cur_lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description | default(value=config.extra.subtitle) }}{% endblock description %}">
-  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+  {% block canonical %}{% if current_url is defined %}<link rel="canonical" href="{{ current_url | safe }}">{% endif %}{% endblock canonical %}
+  <meta property="og:site_name" content="{{ config.title }}">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description | default(value=config.extra.subtitle) }}{% endblock og_description %}">
+  {% if current_url is defined %}<meta property="og:url" content="{{ current_url | safe }}">{% endif %}
+  <meta property="og:locale" content="{% if cur_lang == 'zh' %}zh_CN{% else %}en_US{% endif %}">
+  <link rel="alternate" type="application/atom+xml" title="{{ trans(key='feed_title', lang=cur_lang) }}" href="{{ feed_url | safe }}">
+  {% block lang_alternates %}{% endblock lang_alternates %}
   <script>
     (function () {
       try {
-        var stored = localStorage.getItem("blog-theme");
+        var path = window.location.pathname;
+        if (path === "/" || path === "/index.html") {
+          var raw = localStorage.getItem("blog-lang");
+          var stored = raw === "en" || raw === "zh" ? raw : null;
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          var prefersZh = false;
+          for (var i = 0; i < langs.length; i++) {
+            var l = String(langs[i] || "").toLowerCase();
+            if (l === "zh" || l.indexOf("zh-") === 0) { prefersZh = true; break; }
+            if (l === "en" || l.indexOf("en-") === 0) { prefersZh = false; break; }
+          }
+          if (stored === "zh" || (stored === null && prefersZh)) {
+            var alt = document.querySelector('link[rel="alternate"][hreflang="zh"]');
+            if (alt && alt.href) {
+              var targetUrl = new URL(alt.href, window.location.origin);
+              window.location.replace(targetUrl.pathname + window.location.search + window.location.hash);
+            }
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var rawTheme = localStorage.getItem("blog-theme");
+        var stored = rawTheme === "dark" || rawTheme === "light" ? rawTheme : null;
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var theme = stored || (prefersDark ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", theme);
@@ -24,20 +70,21 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="{{ get_url(path='/') }}">
+      <a class="site-brand" href="{{ home_url | safe }}">
         <span class="brand-mark" aria-hidden="true"></span>
         <span>{{ config.title }}</span>
-        {% if config.extra.subtitle is defined and config.extra.subtitle %}
-        <span class="brand-sub">— {{ config.extra.subtitle }}</span>
-        {% endif %}
+        <span class="brand-sub">— {{ trans(key="brand_sub", lang=cur_lang) }}</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="{{ trans(key='nav_aria', lang=cur_lang) }}">
         {% set path = current_path | default(value="") %}
-        <a class="nav-link{% if path == '/' %} is-active{% endif %}" href="{{ get_url(path='/') }}#posts">Posts</a>
-        <a class="nav-link" href="{{ get_url(path='/') }}#readings">Readings</a>
-        <a class="nav-link{% if path is starting_with(pat='/tags') %} is-active{% endif %}" href="{{ get_url(path='tags/') }}">Tags</a>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false" title="Toggle light / dark theme">
+        <a class="nav-link{% if path == '/' or path == '/zh/' %} is-active{% endif %}" href="{{ home_url | safe }}#posts">{{ trans(key="nav_posts", lang=cur_lang) }}</a>
+        {% if has_readings %}
+        <a class="nav-link" href="{{ home_url | safe }}#readings">{{ trans(key="nav_readings", lang=cur_lang) }}</a>
+        {% endif %}
+        <a class="nav-link{% if path is starting_with(pat='/tags') or path is starting_with(pat='/zh/tags') %} is-active{% endif %}" href="{{ tags_url | safe }}">{{ trans(key="nav_tags", lang=cur_lang) }}</a>
+        {% block lang_toggle %}{% endblock lang_toggle %}
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{{ trans(key='theme_toggle_label', lang=cur_lang) }}" aria-pressed="false" title="{{ trans(key='theme_toggle_label', lang=cur_lang) }}">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
@@ -63,13 +110,13 @@
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <span>{{ config.title }} · {{ config.extra.subtitle | default(value="") }}</span>
+      <span>{{ config.title }} · {{ trans(key="brand_sub", lang=cur_lang) }}</span>
       <div class="footer-links">
         {% if config.extra.github is defined and config.extra.github %}
         <a href="{{ config.extra.github }}" rel="noopener noreferrer">GitHub</a>
         {% endif %}
-        <a href="{{ get_url(path='tags/') }}">Tags</a>
-        <a href="{{ get_url(path='atom.xml', trailing_slash=false) }}">Atom Feed</a>
+        <a href="{{ tags_url | safe }}">{{ trans(key="nav_tags", lang=cur_lang) }}</a>
+        <a href="{{ feed_url | safe }}">{{ trans(key="atom_feed", lang=cur_lang) }}</a>
       </div>
     </div>
   </footer>

@@ -3,9 +3,10 @@
 {% block title %}{{ section.title | default(value=config.title) }} — {{ config.title }}{% endblock title %}
 
 {% block content %}
+{% set cur_lang = lang | default(value=config.default_language) %}
 <div class="taxonomy-container">
   <header class="taxonomy-header">
-    <h1>{{ section.title | default(value="Archive") }}</h1>
+    <h1>{{ section.title | default(value=trans(key="archive_title", lang=cur_lang)) }}</h1>
     {% if section.description %}
     <p>{{ section.description }}</p>
     {% endif %}

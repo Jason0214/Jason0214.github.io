@@ -1,8 +1,45 @@
 {% extends "base.html" %}
 
 {% block title %}{{ page.title }} — {{ config.title }}{% endblock title %}
+{% block og_title %}{{ page.title }}{% endblock og_title %}
 
-{% block description %}{% if page.description %}{{ page.description }}{% elif page.summary %}{{ page.summary | striptags | truncate(length=160) }}{% else %}{{ config.description }}{% endif %}{% endblock description %}
+{% block description %}{% set desc_len = 160 %}{% if page.lang == "zh" %}{% set desc_len = 90 %}{% endif %}{% if page.description %}{{ page.description }}{% elif page.summary %}{{ page.summary | striptags | replace(from="\n", to=" ") | replace(from="  ", to=" ") | trim | truncate(length=desc_len) | replace(from='"', to='&quot;') | safe }}{% else %}{{ config.description }}{% endif %}{% endblock description %}
+{% block og_description %}{% set desc_len = 160 %}{% if page.lang == "zh" %}{% set desc_len = 90 %}{% endif %}{% if page.description %}{{ page.description }}{% elif page.summary %}{{ page.summary | striptags | replace(from="\n", to=" ") | replace(from="  ", to=" ") | trim | truncate(length=desc_len) | replace(from='"', to='&quot;') | safe }}{% else %}{{ config.description }}{% endif %}{% endblock og_description %}
+
+{% block lang_alternates %}
+  {% if page.translations | length > 1 %}
+    {% for t in page.translations %}
+  <link rel="alternate" hreflang="{{ t.lang }}" href="{{ t.permalink | safe }}">
+      {% if t.lang == config.default_language %}
+  <link rel="alternate" hreflang="x-default" href="{{ t.permalink | safe }}">
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endblock lang_alternates %}
+
+{% block lang_toggle %}
+  {% set cur_lang = lang | default(value=config.default_language) %}
+  {% set_global alt_url = "" %}
+  {% set_global alt_code = "" %}
+  {% for t in page.translations %}
+    {% if t.lang != cur_lang %}
+      {% set_global alt_url = t.permalink %}
+      {% set_global alt_code = t.lang %}
+    {% endif %}
+  {% endfor %}
+  {% if alt_url != "" %}
+  {% set alt_html_lang = "en" %}
+  {% if alt_code == "zh" %}{% set alt_html_lang = "zh-Hans" %}{% endif %}
+  <a class="lang-toggle" id="lang-toggle" href="{{ alt_url | safe }}" data-target-lang="{{ alt_code }}" hreflang="{{ alt_code }}" lang="{{ alt_html_lang }}" aria-label="{{ trans(key='lang_switch_title', lang=cur_lang) }}" title="{{ trans(key='lang_switch_title', lang=cur_lang) }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span>{{ trans(key="lang_switch_label", lang=cur_lang) }}</span>
+  </a>
+  {% endif %}
+{% endblock lang_toggle %}
 
 {% block head_extra %}
   {% if page.extra.styles is defined %}
@@ -17,6 +54,7 @@
 {% endblock top_bar %}
 
 {% block content %}
+{% set cur_lang = lang | default(value=config.default_language) %}
 <article class="article-shell">
   <header class="article-header">
     <div class="article-eyebrow">
@@ -24,8 +62,8 @@
       <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
       {% endif %}
       <span>·</span>
-      <span>{{ page.reading_time }} min read</span>
-      {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+      <span>{{ page.reading_time }} {{ trans(key="min_read", lang=cur_lang) }}</span>
+      {% if page.draft %}<span class="badge-draft">{{ trans(key="draft_badge", lang=cur_lang) }}</span>{% endif %}
     </div>
 
     <h1 class="article-title">{{ page.title }}</h1>
@@ -33,7 +71,7 @@
     {% if page.taxonomies is defined and page.taxonomies.tags is defined %}
     <div class="article-tags">
       {% for tag in page.taxonomies.tags %}
-      <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+      <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag, lang=cur_lang) | safe }}">#{{ tag }}</a>
       {% endfor %}
     </div>
     {% endif %}
@@ -45,8 +83,8 @@
   {% endfor %}
 
   {% if toc_total >= 3 %}
-  <aside class="article-toc" aria-label="Table of contents">
-    <div class="toc-heading">On this page</div>
+  <aside class="article-toc" aria-label="{{ trans(key='toc_aria', lang=cur_lang) }}">
+    <div class="toc-heading">{{ trans(key="toc_heading", lang=cur_lang) }}</div>
     <ul class="toc-list">
       {% for h1 in page.toc %}
       <li>
@@ -77,21 +115,21 @@
     {{ page.content | safe }}
   </div>
 
-  {% if page.lower or page.higher %}
-  <nav class="article-nav" aria-label="Post navigation">
+  {% if page.higher or page.lower %}
+  <nav class="article-nav" aria-label="{{ trans(key='post_nav_aria', lang=cur_lang) }}">
     <div>
-      {% if page.lower %}
-      <a class="article-nav-card" href="{{ page.lower.permalink | safe }}">
-        <span class="article-nav-dir">&larr; Older</span>
-        <span class="article-nav-title">{{ page.lower.title }}</span>
+      {% if page.higher %}
+      <a class="article-nav-card" href="{{ page.higher.permalink | safe }}">
+        <span class="article-nav-dir">&larr; {{ trans(key="nav_older", lang=cur_lang) }}</span>
+        <span class="article-nav-title">{{ page.higher.title }}</span>
       </a>
       {% endif %}
     </div>
     <div>
-      {% if page.higher %}
-      <a class="article-nav-card is-next" href="{{ page.higher.permalink | safe }}">
-        <span class="article-nav-dir">Newer &rarr;</span>
-        <span class="article-nav-title">{{ page.higher.title }}</span>
+      {% if page.lower %}
+      <a class="article-nav-card is-next" href="{{ page.lower.permalink | safe }}">
+        <span class="article-nav-dir">{{ trans(key="nav_newer", lang=cur_lang) }} &rarr;</span>
+        <span class="article-nav-title">{{ page.lower.title }}</span>
       </a>
       {% endif %}
     </div>

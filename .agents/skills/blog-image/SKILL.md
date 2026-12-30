@@ -26,12 +26,12 @@ Inspect all image files in the target post bundle (`ls -lh` + `sips -g pixelWidt
 
 1. **Should this even be an image?**
    - Pure-text UI captures (e.g., macOS Finder file lists, terminal logs, JSON/YAML dumps, simple tables) are sharper, lighter, searchable, and automatically theme-aware when converted into a fenced `text` / `tree` code block instead of a screenshot.
-   - If converting a screenshot to text, delete the obsolete screenshot file so no orphan asset remains.
+   - If converting a screenshot to text, delete the obsolete screenshot file so no orphan asset remains — and check **all** `index*.md` files (`index.zh.md` and `index.md`) in the bundle so no sibling language file is left with a broken image link.
 2. **Are there unreferenced or duplicate screenshots?**
    - Flag orphan files in the bundle so the author can either embed or remove them.
 
 ### Step 2: Descriptive Kebab-Case Filenames
-Rename generic captures (e.g., `Screenshot 2026-12-07 at 20.56.40.png`, `03_foo.jpg`) to concise, lowercase, descriptive `kebab-case` names with no spaces (so Markdown and HTML never need `<...>` escaping):
+Rename generic captures (e.g., `Screenshot 2026-12-07 at 20.56.40.png`, `03_foo.jpg`) to concise, lowercase, descriptive `kebab-case` names with no spaces (so Markdown and HTML never need `<...>` escaping). In bilingual bundles (`index.zh.md` + `index.md`), update references in **both** Markdown files whenever a shared asset is renamed:
 
 - Good: `wb-rescue-before-after.jpg`, `gpx-elevation-title-cards.png`, `zoompan-jitter-bug-chat.png`
 - Bad: `Screenshot 2026-12-07 at 20.56.40.png`, `image1.png`
@@ -95,5 +95,6 @@ Use the reusable Tera v2 component defined in `templates/components.html` and st
    zola check --skip-external-links --drafts
    ```
 2. **Verify every `frame` `src` exists on disk** (`zola check` validates Markdown `![](...)` links, NOT raw HTML `<img src="...">` emitted by Tera components!):
-   - Confirm each `src="..."` in `index.md` resolves to an actual file in the post bundle, and no obsolete pre-conversion PNGs remain.
+   - Confirm each `src="..."` across **all** `index*.md` files (`index.zh.md` and `index.md`) in the post bundle resolves to an actual file on disk, and no obsolete pre-conversion PNGs remain.
+   - If you embedded a new image into `index.zh.md` on a bilingual post, remind the author to sync the `{{ <frame /> }}` (with translated `alt`/`caption`) into `index.md` via `blog-translate`.
 3. Remind the author to preview both Light and Dark modes locally via `zola serve --drafts`.

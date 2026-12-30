@@ -3,10 +3,13 @@
 {% block title %}#{{ term.name }} — {{ config.title }}{% endblock title %}
 
 {% block content %}
+{% set cur_lang = lang | default(value=config.default_language) %}
+{% set excerpt_len = 200 %}
+{% if cur_lang == "zh" %}{% set excerpt_len = 115 %}{% endif %}
 <div class="taxonomy-container">
   <header class="taxonomy-header">
     <h1>#{{ term.name }}</h1>
-    <p>{{ term.pages | length }} {% if term.pages | length == 1 %}entry{% else %}entries{% endif %} · <a href="{{ get_url(path='tags/') }}">All tags</a></p>
+    <p>{{ term.pages | length }} {% if term.pages | length == 1 %}{{ trans(key="entry_singular", lang=cur_lang) }}{% else %}{{ trans(key="entry_plural", lang=cur_lang) }}{% endif %} · <a href="{{ get_url(path='tags/', lang=cur_lang, trailing_slash=true) | safe }}">{{ trans(key="all_tags", lang=cur_lang) }}</a></p>
   </header>
 
   <div class="post-list">
@@ -16,15 +19,15 @@
         <h2 class="post-card-title">
           <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
         </h2>
-        {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+        {% if page.draft %}<span class="badge-draft">{{ trans(key="draft_badge", lang=cur_lang) }}</span>{% endif %}
       </div>
 
       {% if page.description %}
         <p class="post-card-excerpt">{{ page.description }}</p>
       {% elif page.summary %}
-        <p class="post-card-excerpt">{{ page.summary | striptags | truncate(length=200) | safe }}</p>
+        <p class="post-card-excerpt">{{ page.summary | striptags | trim | truncate(length=excerpt_len) | safe }}</p>
       {% else %}
-        <p class="post-card-excerpt">{{ page.content | striptags | truncate(length=200) | safe }}</p>
+        <p class="post-card-excerpt">{{ page.content | striptags | trim | truncate(length=excerpt_len) | safe }}</p>
       {% endif %}
 
       <div class="post-card-meta">
@@ -33,7 +36,7 @@
           <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
         </span>
         {% endif %}
-        <span class="meta-item">{{ page.reading_time }} min read</span>
+        <span class="meta-item">{{ page.reading_time }} {{ trans(key="min_read", lang=cur_lang) }}</span>
       </div>
     </article>
     {% endfor %}

@@ -107,17 +107,17 @@ fn main() -> Result<()> {
         tmp_zola
     };
 
-    let html_path = built_root.join(&slug).join("index.html");
+    let html_path = built_root.join("zh").join(&slug).join("index.html");
     if !html_path.exists() {
         return Err(anyhow!(
-            "Built post HTML not found at {} (check slug '{}')",
+            "Built Chinese post HTML not found at {} (WeChat export only supports Chinese `index.zh.md` posts; check slug '{}')",
             html_path.display(),
             slug
         ));
     }
     let html_raw = fs::read_to_string(&html_path)?;
 
-    let post_permalink = format!("{}/{}/", cfg.site.base_url.trim_end_matches('/'), slug);
+    let post_permalink = format!("{}/zh/{}/", cfg.site.base_url.trim_end_matches('/'), slug);
     let mut media = MediaManager::new(
         content_dir.clone(),
         &export_root,
@@ -195,15 +195,20 @@ fn main() -> Result<()> {
     Ok(())
 }
 
+fn has_zh_markdown(dir: &Path) -> bool {
+    dir.join("index.zh.md").exists()
+}
+
 fn resolve_post_dir_and_slug(repo: &Path, input: &str) -> Result<(PathBuf, String)> {
     let trimmed = input
         .trim_end_matches('/')
+        .trim_end_matches("/index.zh.md")
         .trim_end_matches("/index.md")
         .trim_start_matches("content/");
 
     let content_root = repo.join("content");
     let direct = content_root.join(trimmed);
-    if direct.is_dir() && direct.join("index.md").exists() {
+    if direct.is_dir() && has_zh_markdown(&direct) {
         let slug = strip_date_prefix(trimmed);
         return Ok((direct, slug));
     }
@@ -215,13 +220,13 @@ fn resolve_post_dir_and_slug(repo: &Path, input: &str) -> Result<(PathBuf, Strin
             continue;
         }
         let name = entry.file_name().to_string_lossy().to_string();
-        if strip_date_prefix(&name) == trimmed && entry.path().join("index.md").exists() {
+        if strip_date_prefix(&name) == trimmed && has_zh_markdown(&entry.path()) {
             return Ok((entry.path(), trimmed.to_string()));
         }
     }
 
     Err(anyhow!(
-        "Could not locate blog post '{}' under {}",
+        "Could not locate Chinese blog post (`index.zh.md`) for '{}' under {}",
         input,
         content_root.display()
     ))

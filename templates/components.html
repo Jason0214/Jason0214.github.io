@@ -63,7 +63,7 @@
   <span class="blog-compare-badge is-before">{{ before_label }}</span>
   <span class="blog-compare-badge is-after">{{ after_label }}</span>
   <div class="blog-compare-divider" aria-hidden="true"><span class="blog-compare-handle">&#8596;</span></div>
-  <input class="blog-compare-range" type="range" min="0" max="100" step="0.5" value="{{ start }}" aria-label="拖动对比 {{ before_label }} 与 {{ after_label }}">
+  <input class="blog-compare-range" type="range" min="0" max="100" step="0.5" value="{{ start }}" aria-label="{{ before_label }} / {{ after_label }}">
   </div>
   </div>
 {%- if caption != "" %}

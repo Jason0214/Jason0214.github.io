@@ -1,12 +1,38 @@
 {% extends "base.html" %}
 
-{% block title %}Tags — {{ config.title }}{% endblock title %}
+{% block title %}{{ trans(key="tags_title", lang=lang | default(value=config.default_language)) }} — {{ config.title }}{% endblock title %}
+
+{% block lang_alternates %}
+  <link rel="alternate" hreflang="en" href="{{ get_url(path='tags/', lang='en', trailing_slash=true) | safe }}">
+  <link rel="alternate" hreflang="zh" href="{{ get_url(path='tags/', lang='zh', trailing_slash=true) | safe }}">
+  <link rel="alternate" hreflang="x-default" href="{{ get_url(path='tags/', lang='en', trailing_slash=true) | safe }}">
+{% endblock lang_alternates %}
+
+{% block lang_toggle %}
+  {% set cur_lang = lang | default(value=config.default_language) %}
+  {% if cur_lang == "zh" %}
+    {% set target_lang = "en" %}
+    {% set target_html_lang = "en" %}
+  {% else %}
+    {% set target_lang = "zh" %}
+    {% set target_html_lang = "zh-Hans" %}
+  {% endif %}
+  <a class="lang-toggle" id="lang-toggle" href="{{ get_url(path='tags/', lang=target_lang, trailing_slash=true) | safe }}" data-target-lang="{{ target_lang }}" hreflang="{{ target_lang }}" lang="{{ target_html_lang }}" aria-label="{{ trans(key='lang_switch_title', lang=cur_lang) }}" title="{{ trans(key='lang_switch_title', lang=cur_lang) }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span>{{ trans(key="lang_switch_label", lang=cur_lang) }}</span>
+  </a>
+{% endblock lang_toggle %}
 
 {% block content %}
+{% set cur_lang = lang | default(value=config.default_language) %}
 <div class="taxonomy-container">
   <header class="taxonomy-header">
-    <h1>Tags</h1>
-    <p>{{ terms | length }} topics across posts and reading digests.</p>
+    <h1>{{ trans(key="tags_title", lang=cur_lang) }}</h1>
+    <p>{{ terms | length }} {{ trans(key="tags_summary_suffix", lang=cur_lang) }}</p>
   </header>
 
   <div class="tag-cloud">

@@ -11,11 +11,11 @@ description: >-
 
 # Blog to WeChat Official Account (`tools/wechat-export`)
 
-Convert any post under `content/YYYY-MM-DD-slug/index.md` into a WeChat Official Account ready HTML + asset bundle under `.wechat-export/<slug>/` by consuming Zola's compiled HTML output directly.
+Convert any **Chinese** post under `content/YYYY-MM-DD-slug/index.zh.md` into a WeChat Official Account ready HTML + asset bundle under `.wechat-export/<slug>/` by consuming Zola's compiled `/zh/<slug>/index.html` output directly (WeChat export is Chinese-only; it builds with `zola build --drafts` so Chinese drafts can also be previewed).
 
 ## Core Principles
 
-1. **Never mutate the source blog post** (`content/*/index.md`) just to satisfy WeChat limits (e.g. do not delete YouTube links or audio buttons from the blog itself). Keep all WeChat adaptations in `wechat.toml`, a per-post `--links-map`, or the exported bundle.
+1. **Never mutate the source blog post** (`content/*/index.zh.md`) just to satisfy WeChat limits (e.g. do not delete YouTube links or audio buttons from the blog itself). Keep all WeChat adaptations in `wechat.toml`, a per-post `--links-map`, or the exported bundle.
 2. **Never leave YouTube links in WeChat output**:
    - Domestic WeChat readers cannot open `youtube.com` / `youtu.be`.
    - `tools/wechat-export` strips blocked domains by default and lists every dropped URL in `.wechat-export/<slug>/report.json` (`dropped_links`).

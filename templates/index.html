@@ -1,13 +1,39 @@
 {% extends "base.html" %}
 
+{% block lang_alternates %}
+  <link rel="alternate" hreflang="en" href="{{ get_url(path='@/_index.md', lang='en') | safe }}">
+  <link rel="alternate" hreflang="zh" href="{{ get_url(path='@/_index.md', lang='zh') | safe }}">
+  <link rel="alternate" hreflang="x-default" href="{{ get_url(path='@/_index.md', lang='en') | safe }}">
+{% endblock lang_alternates %}
+
+{% block lang_toggle %}
+  {% set cur_lang = lang | default(value=config.default_language) %}
+  {% if cur_lang == "zh" %}
+    {% set target_lang = "en" %}
+    {% set target_html_lang = "en" %}
+  {% else %}
+    {% set target_lang = "zh" %}
+    {% set target_html_lang = "zh-Hans" %}
+  {% endif %}
+  <a class="lang-toggle" id="lang-toggle" href="{{ get_url(path='@/_index.md', lang=target_lang) | safe }}" data-target-lang="{{ target_lang }}" data-preserve-hash="true" hreflang="{{ target_lang }}" lang="{{ target_html_lang }}" aria-label="{{ trans(key='lang_switch_title', lang=cur_lang) }}" title="{{ trans(key='lang_switch_title', lang=cur_lang) }}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+    </svg>
+    <span>{{ trans(key="lang_switch_label", lang=cur_lang) }}</span>
+  </a>
+{% endblock lang_toggle %}
+
 {% block content %}
+{% set cur_lang = lang | default(value=config.default_language) %}
+{% set excerpt_len = 220 %}
+{% if cur_lang == "zh" %}{% set excerpt_len = 115 %}{% endif %}
 <div class="home-container">
   <header class="home-intro">
     <div>
       <h1 class="home-title">{{ config.title }}</h1>
-      {% if config.extra.subtitle is defined and config.extra.subtitle %}
-      <p class="home-tagline">{{ config.extra.subtitle }} — notes on systems, networks, graphics, and visual explainers.</p>
-      {% endif %}
+      <p class="home-tagline">{{ trans(key="tagline", lang=cur_lang) }}</p>
     </div>
   </header>
 
@@ -24,8 +50,8 @@
 
   <section id="posts" class="editorial-section">
     <div class="section-rail">
-      <h2 class="section-rail-title">Posts</h2>
-      <div class="section-rail-meta">{{ post_count }} entries</div>
+      <h2 class="section-rail-title">{{ trans(key="section_posts", lang=cur_lang) }}</h2>
+      <div class="section-rail-meta">{{ post_count }} {{ trans(key="entries_unit", lang=cur_lang) }}</div>
     </div>
 
     <div class="post-list">
@@ -37,15 +63,15 @@
               <h3 class="post-card-title">
                 <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
               </h3>
-              {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+              {% if page.draft %}<span class="badge-draft">{{ trans(key="draft_badge", lang=cur_lang) }}</span>{% endif %}
             </div>
 
             {% if page.description %}
               <p class="post-card-excerpt">{{ page.description }}</p>
             {% elif page.summary %}
-              <p class="post-card-excerpt">{{ page.summary | striptags | truncate(length=220) | safe }}</p>
+              <p class="post-card-excerpt">{{ page.summary | striptags | trim | truncate(length=excerpt_len) | safe }}</p>
             {% else %}
-              <p class="post-card-excerpt">{{ page.content | striptags | truncate(length=220) | safe }}</p>
+              <p class="post-card-excerpt">{{ page.content | striptags | trim | truncate(length=excerpt_len) | safe }}</p>
             {% endif %}
 
             <div class="post-card-meta">
@@ -59,12 +85,12 @@
               </span>
               {% endif %}
 
-              <span class="meta-item">{{ page.reading_time }} min read</span>
+              <span class="meta-item">{{ page.reading_time }} {{ trans(key="min_read", lang=cur_lang) }}</span>
 
               {% if page.taxonomies is defined and page.taxonomies.tags is defined %}
               <span class="tag-list">
                 {% for tag in page.taxonomies.tags %}
-                <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+                <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag, lang=cur_lang) | safe }}">#{{ tag }}</a>
                 {% endfor %}
               </span>
               {% endif %}
@@ -78,8 +104,8 @@
   {% if reading_count > 0 %}
   <section id="readings" class="editorial-section">
     <div class="section-rail">
-      <h2 class="section-rail-title">Readings</h2>
-      <div class="section-rail-meta">{{ reading_count }} digests</div>
+      <h2 class="section-rail-title">{{ trans(key="section_readings", lang=cur_lang) }}</h2>
+      <div class="section-rail-meta">{{ reading_count }} {{ trans(key="digests_unit", lang=cur_lang) }}</div>
     </div>
 
     <div class="post-list">
@@ -91,13 +117,13 @@
               <h3 class="post-card-title">
                 <a href="{{ page.permalink | safe }}">{{ page.title }}</a>
               </h3>
-              {% if page.draft %}<span class="badge-draft">Draft</span>{% endif %}
+              {% if page.draft %}<span class="badge-draft">{{ trans(key="draft_badge", lang=cur_lang) }}</span>{% endif %}
             </div>
 
             {% if page.description %}
               <p class="post-card-excerpt">{{ page.description }}</p>
             {% elif page.summary %}
-              <p class="post-card-excerpt">{{ page.summary | striptags | truncate(length=200) | safe }}</p>
+              <p class="post-card-excerpt">{{ page.summary | striptags | trim | truncate(length=excerpt_len) | safe }}</p>
             {% endif %}
 
             <div class="post-card-meta">
@@ -114,7 +140,7 @@
               {% if page.taxonomies is defined and page.taxonomies.tags is defined %}
               <span class="tag-list">
                 {% for tag in page.taxonomies.tags %}
-                <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+                <a class="tag-chip" href="{{ get_taxonomy_url(kind='tags', name=tag, lang=cur_lang) | safe }}">#{{ tag }}</a>
                 {% endfor %}
               </span>
               {% endif %}

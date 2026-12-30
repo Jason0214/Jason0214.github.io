@@ -9,7 +9,9 @@ description: >-
 
 # Blog Write (Voice-Dictation Friendly)
 
-Help the author write and iterate on blog posts in `content/YYYY-MM-DD-slug/index.md` primarily from raw **voice dictation (语音输入)** or rough notes.
+Help the author write and iterate on blog posts in `content/YYYY-MM-DD-slug/index.zh.md` (Chinese primary draft) — or `index.md` **only** for English-only posts that have no `index.zh.md` — primarily from raw **voice dictation (语音输入)** or rough notes.
+
+> **Bilingual Boundary**: If a post bundle has both `index.zh.md` and `index.md`, `blog-write` edits **`index.zh.md` only**. Never edit `index.md` here — all English translation, syncing, and review edits belong to the `blog-translate` skill.
 
 ## Core Principle: Honor the Author's Voice
 
@@ -32,13 +34,13 @@ Check the dictated text both internally and against the rest of the post:
 ## Workflow
 
 ### Step 1: Locate the Target Post
-1. If the user specifies a post or file, read it in full (`content/<slug>/index.md`).
+1. If the user specifies a post or file, read it in full (`content/<slug>/index.zh.md` or `content/<slug>/index.md`).
 2. Otherwise, identify the active draft:
-   - Check `git status` for recently modified `content/*/index.md` files.
+   - Check `git status` for recently modified `content/*/index*.md` files.
    - Check for `draft: true` posts under `content/`.
    - If multiple active drafts exist and the target is ambiguous, ask the user which post to update.
 3. If the user is starting a **new post** from dictation:
-   - Create `content/YYYY-MM-DD-<slug>/index.md` using YAML frontmatter per `AGENT.md` (`title`, `date`, `draft: true`, `taxonomies.tags`).
+   - Create `content/YYYY-MM-DD-<slug>/index.zh.md` (for Chinese posts; or `index.md` for English-only) using YAML frontmatter per `AGENT.md` (`title`, `date`, `draft: true`, `taxonomies.tags`).
    - Place `<!-- more -->` after the intro summary once an intro exists (never place `<style>`, `<script>`, or large HTML blocks above it).
 
 ### Step 2: Map Structure & Choose the Right Position
@@ -61,7 +63,7 @@ Place the cleaned text where it logically belongs rather than blindly appending 
 ### Step 4: Validate When Needed
 - If you created a new post or edited frontmatter, internal links, images, or Zola shortcodes/components, run:
   ```sh
-  zola check --skip-external-links
+  zola check --skip-external-links --drafts
   ```
 
 ### Step 5: Reply with a Concise Edit Receipt
@@ -69,3 +71,4 @@ After editing, always give the user a short, scannable report so they can verify
 1. **Placement**: Which section(s) each chunk was inserted into (and whether any `[TODO]` or AI skeleton was replaced/merged).
 2. **Fixes made**: Brief `before → after` bullet list of dictation typos, grammar untanglings, and minor logic fixes.
 3. **Logic / Content flags** *(only if any)*: Ambiguities, contradictions, or missing details (`[TODO]`) that need the author's decision.
+4. **English sync note** *(if `index.md` exists in the same bundle)*: Add a 1-line note that `index.md` now needs sync via `blog-translate` (or chain into `blog-translate` if the author asked to sync English in the same turn).
