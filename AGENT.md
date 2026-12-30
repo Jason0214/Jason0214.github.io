@@ -42,6 +42,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - **Isolated iframe animation:** `{{ <anim src="sim.html" title="..." height={430} wide={true} /> }}` (colocated HTML file; posts `{ type: "blog:anim-resize", height }` to `window.parent` and listens for `blog:visibility` / `blog:theme`).
 - **Equation block:** `{% <equation> %}...{% </equation> %}`
 - **Mat Frame image:** `{{ <frame src="photo.jpg" alt="..." caption="..." width={1600} height={900} wide={true} compact={false} tone="auto" /> }}` (colocated image inside a light/dark-adaptive gallery mat frame; `tone`: `"auto"` | `"dark"` | `"light"`; defaults to `loading="lazy"`; place on its own unindented line below `<!-- more -->`).
+- **Editorial SVG diagram:** `{{ <diagram src="content/YYYY-MM-DD-slug/diagram.svg" caption="..." wide={true} /> }}` (inlines a colocated SVG at build time using `--diag-*` Light/Dark CSS tokens from `sass/main.scss`; automatically rasterized to `@2x` Light-mode PNG by `tools/wechat-export`; guided by `.agents/skills/blog-diagram/SKILL.md`).
 - **Before / After compare slider:** `{{ <compare before="a.jpg" after="b.jpg" alt="..." caption="..." before_label="原片" after_label="调色后" width={852} height={477} /> }}` (interactive range-based image comparison slider inside a Mat Frame; supports mouse, touch, and keyboard).
 - **Static video card:** `{{ <video_card url="https://..." title="..." thumb="cover.jpg" desc="..." duration="12:34" platform="Bilibili" /> }}` (zero-JS local-thumbnail video preview card; place on its own unindented line below `<!-- more -->`).
 - **Static link card:** `{{ <link_card url="https://..." title="..." desc="..." source="微信公众号 · mp.weixin.qq.com" /> }}` (zero-JS external article bookmark card; optional local `thumb="..."`; place on its own unindented line below `<!-- more -->`).
@@ -51,6 +52,7 @@ Guidance for AI agents working in this Zola (pinned in `.zola-version`) personal
 - `.agents/skills/blog-write/SKILL.md` — Authoring/revising `index.zh.md` (or `index.md` for English-only posts) from voice dictation or notes.
 - `.agents/skills/blog-translate/SKILL.md` — Translating `index.zh.md` → `index.md`, incremental sync, and stacked numbered author review workflow.
 - `.agents/skills/blog-image/SKILL.md` — Image optimization, kebab-case naming, and `{{ <frame /> }}` embedding (updates all `index*.md` in bilingual bundles).
+- `.agents/skills/blog-diagram/SKILL.md` — Editorial Light/Dark SVG diagrams (`--diag-*` tokens, review-copy-first, `{{ <diagram /> }}`).
 - `.agents/skills/blog-to-wechat/SKILL.md` — Chinese-only (`index.zh.md`) WeChat Official Account export via `tools/wechat-export`.
 
 ## Build & Verify

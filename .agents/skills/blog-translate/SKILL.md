@@ -66,6 +66,7 @@ Translate blog posts in `content/YYYY-MM-DD-slug/` from the Chinese source of tr
 - **Zola components**: Translate human-facing attributes:
   - `stage` / `anim`: `title`, `badge`, `caption`
   - `frame`: `alt`, `caption`
+  - `diagram`: `caption` + localized `<name>-en.svg` counterpart (following `blog-diagram`)
   - `compare`: `alt`, `caption`, `before_label`, `after_label`
   - `video_card`: `title`, `desc`, `cta`, `platform`
   - `link_card`: `title`, `desc`, `source`
