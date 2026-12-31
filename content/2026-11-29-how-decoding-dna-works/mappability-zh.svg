@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" width="960" height="346" role="img" aria-labelledby="diag-map-zh-title diag-map-zh-desc">
+  <title id="diag-map-zh-title">人类参考基因组 hg19 唯一匹配率三组论文实测柱状图</title>
+  <desc id="diag-map-zh-desc">三块独立坐标轴展示两篇论文在人类参考基因组 hg19 上的实测表格数据：图 A 为 Derrien et al. (2012, PLOS ONE, Table 2) 允许 2 错配严格唯一 k-mer 比例：36 bp 70.0%、50 bp 76.6%、75 bp 83.1%；图 B 为 Lee &amp; Schatz (2012, Bioinformatics, Table 2) 高可定位 GMS 比例：75 bp 88.9%、100 bp 89.5%、200 bp 90.7%、800 bp 91.1%、2000 bp 91.4%；图 C 为 Lee &amp; Schatz (2012, Table 1) 100 bp 双端对比：全基因组 89.02% 与外显子/转录区 97.40%。</desc>
+
+  <style>
+    .mp-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .mp-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="345" rx="14" fill="var(--diag-bg, #faf9f6)" stroke="var(--diag-border, #dfdcd3)"/>
+
+  <!-- Header -->
+  <text x="28" y="32" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="mp-mono">EMPIRICAL MAPPABILITY</text>
+  <text x="206" y="32" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="mp-sans">人类参考基因组（hg19）唯一匹配率论文实测（三组独立口径）</text>
+
+  <!-- ================= PANEL A: DERRIEN 2012 TABLE 2 (36 / 50 / 75 bp) ================= -->
+  <rect x="24" y="50" width="256" height="274" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="40" y="73" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" class="mp-sans">A. 唯一匹配率（允许 2 个误差）</text>
+  <text x="40" y="90" fill="var(--diag-faint, #64748b)" font-size="10" class="mp-sans">Derrien 2012 Table 2 · 单端短读长</text>
+
+  <!-- Gridlines (60%..100%, y=290..110, 4.5px per 1%) -->
+  <g stroke="var(--diag-border, #dfdcd3)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="74" y1="110" x2="262" y2="110"/>
+    <line x1="74" y1="155" x2="262" y2="155"/>
+    <line x1="74" y1="200" x2="262" y2="200"/>
+    <line x1="74" y1="245" x2="262" y2="245"/>
+  </g>
+  <line x1="74" y1="290" x2="262" y2="290" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.4"/>
+  <g fill="var(--diag-faint, #64748b)" font-size="10" text-anchor="end" class="mp-mono">
+    <text x="67" y="114">100%</text>
+    <text x="67" y="159">90%</text>
+    <text x="67" y="204">80%</text>
+    <text x="67" y="249">70%</text>
+    <text x="67" y="294">60%</text>
+  </g>
+
+  <!-- Panel A Bars -->
+  <rect x="91" y="245.0" width="38" height="45.0" rx="4" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5"/>
+  <text x="110" y="237" fill="var(--diag-seq-ink, #8a560b)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">70.0%</text>
+  <text x="110" y="309" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">36 bp</text>
+
+  <rect x="149" y="215.3" width="38" height="74.7" rx="4" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5"/>
+  <text x="168" y="207" fill="var(--diag-seq-ink, #8a560b)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">76.6%</text>
+  <text x="168" y="309" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">50 bp</text>
+
+  <rect x="207" y="186.1" width="38" height="103.9" rx="4" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5"/>
+  <text x="226" y="178" fill="var(--diag-seq-ink, #8a560b)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">83.1%</text>
+  <text x="226" y="309" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">75 bp</text>
+
+  <!-- ================= PANEL B: LEE & SCHATZ 2012 TABLE 2 (75 -> 2,000 bp) ================= -->
+  <rect x="294" y="50" width="374" height="274" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="310" y="73" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" class="mp-sans">B. 可靠匹配率 vs 读长</text>
+  <text x="310" y="90" fill="var(--diag-faint, #64748b)" font-size="10" class="mp-sans">Lee &amp; Schatz 2012 Table 2 · 全基因组 hg19</text>
+
+  <!-- Gridlines (identical 60%..100%) -->
+  <g stroke="var(--diag-border, #dfdcd3)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="344" y1="110" x2="650" y2="110"/>
+    <line x1="344" y1="155" x2="650" y2="155"/>
+    <line x1="344" y1="200" x2="650" y2="200"/>
+    <line x1="344" y1="245" x2="650" y2="245"/>
+  </g>
+  <line x1="344" y1="290" x2="650" y2="290" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.4"/>
+  <g fill="var(--diag-faint, #64748b)" font-size="10" text-anchor="end" class="mp-mono">
+    <text x="337" y="114">100%</text>
+    <text x="337" y="159">90%</text>
+    <text x="337" y="204">80%</text>
+    <text x="337" y="249">70%</text>
+    <text x="337" y="294">60%</text>
+  </g>
+
+  <!-- Panel B Bars (75, 100, 200, 800, 2k bp) -->
+  <rect x="361" y="160.1" width="38" height="129.9" rx="4" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.5"/>
+  <text x="380" y="152" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">88.9%</text>
+  <text x="380" y="309" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">75 bp</text>
+
+  <rect x="419" y="157.3" width="38" height="132.7" rx="4" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.5"/>
+  <text x="438" y="149" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">89.5%</text>
+  <text x="438" y="309" fill="var(--diag-ink, #18232f)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">100 bp</text>
+
+  <rect x="477" y="152.1" width="38" height="137.9" rx="4" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.5"/>
+  <text x="496" y="144" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">90.7%</text>
+  <text x="496" y="309" fill="var(--diag-ink, #18232f)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">200 bp</text>
+
+  <rect x="535" y="150.1" width="38" height="139.9" rx="4" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.4"/>
+  <text x="554" y="142" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">91.1%</text>
+  <text x="554" y="309" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">800 bp</text>
+
+  <rect x="593" y="148.7" width="38" height="141.3" rx="4" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.4"/>
+  <text x="612" y="141" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="700" text-anchor="middle" class="mp-mono">91.4%</text>
+  <text x="612" y="309" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="mp-mono">2k bp</text>
+
+  <!-- ================= PANEL C: LEE & SCHATZ 2012 TABLE 1 (WGS vs EXONS) ================= -->
+  <rect x="682" y="50" width="254" height="274" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="698" y="73" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" class="mp-sans">C. 全基因组 vs 外显子/转录区</text>
+  <text x="698" y="90" fill="var(--diag-faint, #64748b)" font-size="10" class="mp-sans">Lee &amp; Schatz 2012 Table 1 · 100 bp 双端</text>
+
+  <!-- Gridlines (identical 60%..100%) -->
+  <g stroke="var(--diag-border, #dfdcd3)" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="732" y1="110" x2="918" y2="110"/>
+    <line x1="732" y1="155" x2="918" y2="155"/>
+    <line x1="732" y1="200" x2="918" y2="200"/>
+    <line x1="732" y1="245" x2="918" y2="245"/>
+  </g>
+  <line x1="732" y1="290" x2="918" y2="290" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.4"/>
+  <g fill="var(--diag-faint, #64748b)" font-size="10" text-anchor="end" class="mp-mono">
+    <text x="725" y="114">100%</text>
+    <text x="725" y="159">90%</text>
+    <text x="725" y="204">80%</text>
+    <text x="725" y="249">70%</text>
+    <text x="725" y="294">60%</text>
+  </g>
+
+  <!-- Panel C Bars -->
+  <rect x="760" y="159.4" width="48" height="130.6" rx="5" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.6"/>
+  <text x="784" y="151" fill="var(--diag-seq-ink, #8a560b)" font-size="11" font-weight="700" text-anchor="middle" class="mp-mono">89.0%</text>
+  <text x="784" y="309" fill="var(--diag-ink, #18232f)" font-size="11" font-weight="700" text-anchor="middle" class="mp-sans">全基因组</text>
+
+  <rect x="846" y="121.7" width="48" height="168.3" rx="5" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8"/>
+  <text x="870" y="113" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" text-anchor="middle" class="mp-mono">97.4%</text>
+  <text x="870" y="309" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" text-anchor="middle" class="mp-sans">外显子区</text>
+
+  <!-- Delta Pill (+8.4%) -->
+  <rect x="787" y="122" width="52" height="19" rx="9.5" fill="var(--diag-card, #ffffff)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.2"/>
+  <text x="813" y="135" fill="var(--diag-accent, #1b744f)" font-size="10" font-weight="700" text-anchor="middle" class="mp-mono">+8.4%</text>
+</svg>

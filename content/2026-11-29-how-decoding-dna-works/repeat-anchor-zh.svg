@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-labelledby="diag-rep-zh-title diag-rep-zh-desc">
+  <title id="diag-rep-zh-title">短碎片在重复区迷路 vs 150 bp 跨出边界与 R1/R2 双端抓钩锚定</title>
+  <desc id="diag-rep-zh-desc">中间是一条包含三份相同斜纹重复区拷贝与独特序列的人类参考基因组色带。上方展示 100 bp 短碎片完全落入重复区内部，同时匹配拷贝 #1、#2、#3 无法唯一定位；下方左侧展示 150 bp 读段跨出重复区边缘咬住独特序列完成定位，右侧展示 R1 与 R2 双端配对抓钩：R1 钉死在独特序列锚点上，凭借已知碎片间距将落入重复区的 R2 精准拽回拷贝 #2。</desc>
+
+  <defs>
+    <pattern id="diag-rep-zh-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--diag-seq-border, #c2872b)" stroke-width="2" stroke-opacity="0.22"/>
+    </pattern>
+    <marker id="diag-rep-zh-arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-db-border, #7c8fa6)"/>
+    </marker>
+    <marker id="diag-rep-zh-arr-io" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-io-border, #2f9e6e)"/>
+    </marker>
+    <marker id="diag-rep-zh-arr-seq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-seq-border, #c2872b)"/>
+    </marker>
+  </defs>
+
+  <style>
+    .rp-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .rp-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Editorial Canvas (Open Layout, No Nested Swimlane Cards) -->
+  <rect x="0.5" y="0.5" width="959" height="325" rx="14" fill="var(--diag-bg, #faf9f6)" stroke="var(--diag-border, #dfdcd3)"/>
+
+  <!-- Top Minimal Header -->
+  <text x="28" y="32" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" letter-spacing="0.06em" class="rp-mono">REPEAT TRAP &amp; ANCHOR</text>
+  <text x="192" y="32" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="rp-sans">为什么碎片太短会迷路，而 150 bp 与 R1/R2 双端能精准定位？</text>
+
+  <!-- ================= UPPER ZONE: SHORT 100 bp FRAGMENT LOST IN REPEATS ================= -->
+  <text x="28" y="71" fill="var(--diag-muted, #4b6075)" font-size="11.5" font-weight="700" class="rp-sans">短碎片（如 100 bp）</text>
+  <text x="28" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" class="rp-sans">完全陷进重复区内部</text>
+
+  <!-- Short Read Bar -->
+  <rect x="394" y="56" width="118" height="28" rx="6" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="453" y="74" fill="var(--diag-ink, #18232f)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-mono">100 bp 碎片</text>
+
+  <!-- Problem Callout Right of Short Read -->
+  <text x="530" y="74" fill="var(--diag-muted, #4b6075)" font-size="11.5" font-weight="600" class="rp-sans">✕ 同时撞脸几十处相同拷贝，不知该贴回哪一页</text>
+
+  <!-- Ambiguous Dashed Fan Arrows to All 3 Repeat Copies -->
+  <path d="M 412 84 C 350 108, 260 112, 218 143" fill="none" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#diag-rep-zh-arr-muted)"/>
+  <path d="M 453 84 C 464 108, 482 116, 492 143" fill="none" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#diag-rep-zh-arr-muted)"/>
+  <path d="M 494 84 C 580 106, 710 110, 770 143" fill="none" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#diag-rep-zh-arr-muted)"/>
+
+  <!-- Question-Mark Pills on Ambiguous Paths -->
+  <g>
+    <circle cx="308" cy="112" r="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.2"/>
+    <text x="308" y="116" fill="var(--diag-muted, #4b6075)" font-size="11" font-weight="700" text-anchor="middle" class="rp-mono">?</text>
+    <circle cx="474" cy="112" r="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.2"/>
+    <text x="474" y="116" fill="var(--diag-muted, #4b6075)" font-size="11" font-weight="700" text-anchor="middle" class="rp-mono">?</text>
+    <circle cx="642" cy="112" r="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.2"/>
+    <text x="642" y="116" fill="var(--diag-muted, #4b6075)" font-size="11" font-weight="700" text-anchor="middle" class="rp-mono">?</text>
+  </g>
+
+  <!-- ================= CENTER HERO: CONTINUOUS GENOME RIBBON ================= -->
+  <text x="28" y="138" fill="var(--diag-faint, #64748b)" font-size="10.5" font-weight="700" class="rp-sans">参考基因组</text>
+
+  <!-- Ribbon Base Shadow / Outline -->
+  <rect x="28" y="148" width="904" height="40" rx="8" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.3"/>
+
+  <!-- Unique A (28..148) -->
+  <text x="88" y="172" fill="var(--diag-muted, #4b6075)" font-size="11.5" font-weight="600" text-anchor="middle" class="rp-sans">独特序列 A</text>
+
+  <!-- Repeat Copy #1 (148..284) -->
+  <rect x="148" y="148" width="136" height="40" fill="var(--diag-seq-bg, #fcf6ea)"/>
+  <rect x="148" y="148" width="136" height="40" fill="url(#diag-rep-zh-hatch)"/>
+  <rect x="148" y="148" width="136" height="40" fill="none" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.3"/>
+  <text x="216" y="172" fill="var(--diag-seq-ink, #8a560b)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-sans">重复区 · 拷贝 #1</text>
+
+  <!-- Unique B Anchor (284..426) -->
+  <rect x="284" y="149" width="142" height="38" fill="var(--diag-io-bg, #eef7f2)" fill-opacity="0.55"/>
+  <text x="355" y="172" fill="var(--diag-io-sub, #1c5c40)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-sans">独特序列 B（锚点）</text>
+
+  <!-- Repeat Copy #2 (426..562) -->
+  <rect x="426" y="148" width="136" height="40" fill="var(--diag-seq-bg, #fcf6ea)"/>
+  <rect x="426" y="148" width="136" height="40" fill="url(#diag-rep-zh-hatch)"/>
+  <rect x="426" y="148" width="136" height="40" fill="none" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.3"/>
+  <text x="494" y="172" fill="var(--diag-seq-ink, #8a560b)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-sans">重复区 · 拷贝 #2</text>
+
+  <!-- Unique C (562..706) -->
+  <text x="634" y="172" fill="var(--diag-muted, #4b6075)" font-size="11.5" font-weight="600" text-anchor="middle" class="rp-sans">独特序列 C</text>
+
+  <!-- Repeat Copy #3 (706..842) -->
+  <rect x="706" y="148" width="136" height="40" fill="var(--diag-seq-bg, #fcf6ea)"/>
+  <rect x="706" y="148" width="136" height="40" fill="url(#diag-rep-zh-hatch)"/>
+  <rect x="706" y="148" width="136" height="40" fill="none" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.3"/>
+  <text x="774" y="172" fill="var(--diag-seq-ink, #8a560b)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-sans">重复区 · 拷贝 #3</text>
+
+  <!-- Trailing Unique D (842..932) -->
+  <text x="887" y="172" fill="var(--diag-faint, #64748b)" font-size="11" text-anchor="middle" class="rp-sans">… 几十份</text>
+
+  <!-- ================= LOWER ZONE: TWO SOLUTIONS ================= -->
+
+  <!-- SOLUTION 1 (Left): 150 bp read bridging repeat boundary -->
+  <line x1="118" y1="218" x2="118" y2="192" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.6" marker-end="url(#diag-rep-zh-arr-io)"/>
+  <line x1="184" y1="218" x2="184" y2="192" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+  <!-- Boundary tick highlight -->
+  <line x1="148" y1="188" x2="148" y2="218" stroke="var(--diag-accent, #1b744f)" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+  <rect x="74" y="218" width="150" height="28" rx="6" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.7"/>
+  <text x="149" y="236" fill="var(--diag-io-sub, #1c5c40)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-sans">150 bp 跨出重复边界</text>
+
+  <text x="149" y="272" fill="var(--diag-accent, #1b744f)" font-size="11.5" font-weight="700" text-anchor="middle" class="rp-sans">① 读长够长：咬住独特边缘</text>
+  <text x="149" y="290" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="rp-sans">跨出重复区就能唯一锁定拷贝 #1</text>
+
+  <!-- Subtle vertical divider between Solution 1 and Solution 2 -->
+  <line x1="264" y1="214" x2="264" y2="296" stroke="var(--diag-border, #dfdcd3)" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- SOLUTION 2 (Right): Paired-End R1 + R2 Grappling Hook (from Visual 4) -->
+  <!-- R1 Pin Arrow into Unique B -->
+  <line x1="355" y1="218" x2="355" y2="192" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8" marker-end="url(#diag-rep-zh-arr-io)"/>
+  <circle cx="355" cy="188" r="3.5" fill="var(--diag-io-pill-bg, #1b744f)"/>
+
+  <!-- R2 Pin Arrow into Repeat #2 -->
+  <line x1="510" y1="218" x2="510" y2="192" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.8" marker-end="url(#diag-rep-zh-arr-seq)"/>
+  <circle cx="510" cy="188" r="3.5" fill="var(--diag-seq-border, #c2872b)"/>
+
+  <!-- R1 Anchor Box -->
+  <rect x="296" y="218" width="118" height="28" rx="6" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.7"/>
+  <text x="355" y="236" fill="var(--diag-io-sub, #1c5c40)" font-size="11.2" font-weight="700" text-anchor="middle" class="rp-sans">R1 · 钉死独特区</text>
+
+  <!-- Tether Line between R1 and R2 -->
+  <line x1="414" y1="232" x2="454" y2="232" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <!-- R2 Rescued Box -->
+  <rect x="454" y="218" width="112" height="28" rx="6" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.7"/>
+  <text x="510" y="236" fill="var(--diag-seq-ink, #8a560b)" font-size="11.2" font-weight="700" text-anchor="middle" class="rp-sans">R2 · 落进重复区</text>
+
+  <!-- Lower Tether Arc with Known Span Pill -->
+  <path d="M 355 246 Q 432.5 274 510 246" fill="none" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.5"/>
+  <rect x="378" y="256" width="110" height="22" rx="11" fill="var(--diag-card, #ffffff)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.2"/>
+  <text x="433" y="271" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" text-anchor="middle" class="rp-sans">同根碎片 · 已知间距</text>
+
+  <!-- Solution 2 Explanatory Callout on Right -->
+  <text x="594" y="234" fill="var(--diag-accent, #1b744f)" font-size="12" font-weight="700" class="rp-sans">② R1 + R2 双端“抓钩”救场</text>
+  <text x="594" y="255" fill="var(--diag-muted, #4b6075)" font-size="11.2" class="rp-sans">哪怕 R2 整个掉进重复区、撞脸几十处，</text>
+  <text x="594" y="274" fill="var(--diag-ink, #18232f)" font-size="11.2" font-weight="600" class="rp-sans">只要 R1 钉在独特区，顺着绳子就能精准拽回拷贝 #2</text>
+</svg>

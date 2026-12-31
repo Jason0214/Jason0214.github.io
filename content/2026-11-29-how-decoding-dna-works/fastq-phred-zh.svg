@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" role="img" aria-labelledby="diag-phred-zh-title diag-phred-zh-desc">
+  <title id="diag-phred-zh-title">FASTQ Phred 对数质量分与单字符 ASCII+33 编码刻度</title>
+  <desc id="diag-phred-zh-desc">上层展示第 2 行碱基序列与第 4 行单字符质量分在等宽字体下逐列垂直对齐，低质量字符 # 可一眼定位正上方不可信的碱基；下层展示 Phred 对数质量分公式 Q = -10 log10(出错率) 与 ASCII = Q + 33 映射，从 # (Q=2, 错率63%) 到 F (Q=37, 准99.98%) 和 I (Q=40, 准99.99%)。</desc>
+
+  <style>
+    .ph-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .ph-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="443" rx="14" fill="var(--diag-bg, #faf9f6)" stroke="var(--diag-border, #dfdcd3)"/>
+
+  <!-- ================= TOP PANEL: 1-TO-1 COLUMN ALIGNMENT ================= -->
+  <rect x="24" y="22" width="912" height="154" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="44" y="47" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" letter-spacing="0.06em" class="ph-mono">1-TO-1 ALIGNMENT</text>
+  <text x="172" y="47" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="ph-sans">为什么要压成单字符 ASCII？—— 终端里逐列对齐</text>
+
+  <!-- Row Labels -->
+  <text x="44" y="86" fill="var(--diag-muted, #4b6075)" font-size="12" font-weight="700" class="ph-sans">L2 碱基</text>
+  <text x="44" y="124" fill="var(--diag-muted, #4b6075)" font-size="12" font-weight="700" class="ph-sans">L4 质量</text>
+
+  <!-- Highlight Column Frames (Col 5 = ':', Col 8 = '#') -->
+  <rect x="454" y="61" width="56" height="78" rx="8" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4"/>
+  <rect x="640" y="61" width="56" height="78" rx="8" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.5" stroke-dasharray="4 2.5"/>
+
+  <!-- 12 Base & Quality Cells (pitch = 62, centers 172..854) -->
+  <!-- Normal Columns -->
+  <g fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1">
+    <rect x="148" y="66" width="48" height="30" rx="6"/><rect x="148" y="104" width="48" height="30" rx="6"/>
+    <rect x="210" y="66" width="48" height="30" rx="6"/><rect x="210" y="104" width="48" height="30" rx="6"/>
+    <rect x="272" y="66" width="48" height="30" rx="6"/><rect x="272" y="104" width="48" height="30" rx="6"/>
+    <rect x="334" y="66" width="48" height="30" rx="6"/><rect x="334" y="104" width="48" height="30" rx="6"/>
+    <rect x="396" y="66" width="48" height="30" rx="6"/><rect x="396" y="104" width="48" height="30" rx="6"/>
+    <rect x="520" y="66" width="48" height="30" rx="6"/><rect x="520" y="104" width="48" height="30" rx="6"/>
+    <rect x="582" y="66" width="48" height="30" rx="6"/><rect x="582" y="104" width="48" height="30" rx="6"/>
+    <rect x="706" y="66" width="48" height="30" rx="6"/><rect x="706" y="104" width="48" height="30" rx="6"/>
+    <rect x="768" y="66" width="48" height="30" rx="6"/><rect x="768" y="104" width="48" height="30" rx="6"/>
+    <rect x="830" y="66" width="48" height="30" rx="6"/><rect x="830" y="104" width="48" height="30" rx="6"/>
+  </g>
+  <!-- Highlighted Col 5 & Col 8 Inner Cells -->
+  <rect x="458" y="66" width="48" height="30" rx="6" fill="var(--diag-card, #ffffff)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1"/>
+  <rect x="458" y="104" width="48" height="30" rx="6" fill="var(--diag-seq-pill-bg, rgba(194, 135, 43, 0.14))" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1"/>
+  <rect x="644" y="66" width="48" height="30" rx="6" fill="var(--diag-card, #ffffff)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1"/>
+  <rect x="644" y="104" width="48" height="30" rx="6" fill="var(--diag-icon-bg, #f2f1ec)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1"/>
+
+  <!-- Base Letters -->
+  <g font-size="14" font-weight="700" text-anchor="middle" fill="var(--diag-ink, #18232f)" class="ph-mono">
+    <text x="172" y="86">G</text><text x="234" y="86">C</text><text x="296" y="86">T</text>
+    <text x="358" y="86">A</text><text x="420" y="86">G</text><text x="482" y="86">C</text>
+    <text x="544" y="86">A</text><text x="606" y="86">T</text><text x="668" y="86">G</text>
+    <text x="730" y="86">C</text><text x="792" y="86">T</text><text x="854" y="86">T</text>
+  </g>
+  <!-- Quality Letters -->
+  <g font-size="14" font-weight="700" text-anchor="middle" fill="var(--diag-accent, #1b744f)" class="ph-mono">
+    <text x="172" y="124">F</text><text x="234" y="124">F</text><text x="296" y="124">F</text>
+    <text x="358" y="124">F</text><text x="420" y="124">F</text>
+    <text x="482" y="124" fill="var(--diag-seq-ink, #8a560b)">:</text>
+    <text x="544" y="124">F</text><text x="606" y="124">F</text>
+    <text x="668" y="124" fill="var(--diag-ink, #18232f)">#</text>
+    <text x="730" y="124">F</text><text x="792" y="124">F</text><text x="854" y="124">F</text>
+  </g>
+
+  <!-- Callout Captions under Highlighted Columns -->
+  <text x="482" y="159" fill="var(--diag-seq-ink, #8a560b)" font-size="11.5" font-weight="600" text-anchor="middle" class="ph-sans">Q=25（99.7% 准）</text>
+  <text x="668" y="159" fill="var(--diag-ink, #18232f)" font-size="11.5" font-weight="700" text-anchor="middle" class="ph-sans">Q=2（一眼定位正上方 G 不可信）</text>
+
+  <!-- ================= BOTTOM PANEL: LOGARITHMIC SCALE ================= -->
+  <rect x="24" y="196" width="912" height="226" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="44" y="224" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" letter-spacing="0.06em" class="ph-mono">PHRED + 33</text>
+  <text x="134" y="224" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="ph-sans">对数压缩刻度（类似声学分贝，每 +10 分出错率降 10 倍）</text>
+  <!-- Formula Pill -->
+  <rect x="572" y="207" width="344" height="26" rx="13" fill="var(--diag-card, #ffffff)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="744" y="224" fill="var(--diag-ink, #18232f)" font-size="11.5" font-weight="600" text-anchor="middle" class="ph-mono">Q = -10·log₁₀(P_err)  ·  ASCII = Q + 33</text>
+
+  <!-- Connecting Axis Line behind Cards -->
+  <line x1="100" y1="286" x2="862" y2="286" stroke="var(--diag-arrow, #64748b)" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+  <!-- Card 1: # (Q=2) -->
+  <g transform="translate(46, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.35" stroke-dasharray="4 2.5"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-icon-bg, #f2f1ec)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1"/>
+    <text x="54" y="38" fill="var(--diag-ink, #18232f)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">#</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 2</text>
+    <text x="54" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 35</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="54" y="119" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">错率 63%</text>
+    <text x="54" y="136" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="ph-sans">基本不可信</text>
+  </g>
+
+  <!-- Card 2: + (Q=10) -->
+  <g transform="translate(173, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+    <text x="54" y="38" fill="var(--diag-ink, #18232f)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">+</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 10</text>
+    <text x="54" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 43</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="54" y="119" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">准 90%</text>
+    <text x="54" y="136" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="ph-sans">10 个错 1 个</text>
+  </g>
+
+  <!-- Card 3: 5 (Q=20) -->
+  <g transform="translate(300, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+    <text x="54" y="38" fill="var(--diag-ink, #18232f)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">5</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 20</text>
+    <text x="54" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 53</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="54" y="119" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">准 99%</text>
+    <text x="54" y="136" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="ph-sans">100 个错 1 个</text>
+  </g>
+
+  <!-- Card 4: : (Q=25) -->
+  <g transform="translate(427, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-seq-pill-bg, rgba(194, 135, 43, 0.14))"/>
+    <text x="54" y="37" fill="var(--diag-seq-ink, #8a560b)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">:</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 25</text>
+    <text x="54" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 58</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-seq-border, #c2872b)" stroke-opacity="0.35"/>
+    <text x="54" y="119" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">准 99.7%</text>
+    <text x="54" y="136" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="ph-sans">~300 错 1 个</text>
+  </g>
+
+  <!-- Card 5: ? (Q=30) -->
+  <g transform="translate(554, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+    <text x="54" y="38" fill="var(--diag-ink, #18232f)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">?</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 30</text>
+    <text x="54" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 63</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="54" y="119" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">准 99.9%</text>
+    <text x="54" y="136" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="ph-sans">1 千错 1 个</text>
+  </g>
+
+  <!-- Card 6: F (Q=37 — Highlighted) -->
+  <g transform="translate(681, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-io-pill-bg, #1b744f)"/>
+    <text x="54" y="38" fill="var(--diag-io-pill-ink, #ffffff)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">F</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 37</text>
+    <text x="54" y="88" fill="var(--diag-io-sub, #1c5c40)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 70</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-io-border, #2f9e6e)" stroke-opacity="0.35"/>
+    <text x="54" y="119" fill="var(--diag-accent, #1b744f)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">准 99.98%</text>
+    <text x="54" y="136" fill="var(--diag-io-sub, #1c5c40)" font-size="11" font-weight="600" text-anchor="middle" class="ph-sans">常见高置信</text>
+  </g>
+
+  <!-- Card 7: I (Q=40) -->
+  <g transform="translate(808, 252)">
+    <rect x="0" y="0" width="108" height="148" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <rect x="34" y="14" width="40" height="34" rx="8" fill="var(--diag-icon-bg, #f2f1ec)"/>
+    <text x="54" y="38" fill="var(--diag-ink, #18232f)" font-size="19" font-weight="700" text-anchor="middle" class="ph-mono">I</text>
+    <text x="54" y="70" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" text-anchor="middle" class="ph-mono">Q = 40</text>
+    <text x="54" y="88" fill="var(--diag-faint, #64748b)" font-size="10.5" text-anchor="middle" class="ph-mono">ASCII 73</text>
+    <line x1="14" y1="100" x2="94" y2="100" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="54" y="119" fill="var(--diag-ink, #18232f)" font-size="12" font-weight="700" text-anchor="middle" class="ph-sans">准 99.99%</text>
+    <text x="54" y="136" fill="var(--diag-muted, #4b6075)" font-size="11" text-anchor="middle" class="ph-sans">1 万错 1 个</text>
+  </g>
+</svg>

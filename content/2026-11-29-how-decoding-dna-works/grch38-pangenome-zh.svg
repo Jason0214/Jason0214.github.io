@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" role="img" aria-labelledby="diag-ref-zh-title diag-ref-zh-desc">
+  <title id="diag-ref-zh-title">GRCh38 人类参考基因组的拼接构成、坐标系 diff 原理，以及向 T2T-CHM13 与泛基因组 Pangenome 的演进</title>
+  <desc id="diag-ref-zh-desc">上层展示 GRCh38 并非完美人类模板，而是由单一位纽约男性捐献者 RP11（约 66%–70%）、其他数十位匿名志愿者以及约 8% 高度重复区缺口拼合而成的坐标底图；你的 150 bp 片段与之约 99.9% 一致，差异仅用于定位坐标而非直接判定生病。下层对比从现行主力单线 GRCh38，到长读长补齐缺口的 T2T-CHM13，再到融合全球多族群分支图结构的泛基因组 Pangenome 的演进。</desc>
+
+  <defs>
+    <marker id="diag-ref-zh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-arrow, #64748b)"/>
+    </marker>
+    <marker id="diag-ref-zh-arrow-io" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-io-border, #2f9e6e)"/>
+    </marker>
+    <marker id="diag-ref-zh-arrow-seq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--diag-seq-border, #c2872b)"/>
+    </marker>
+  </defs>
+
+  <style>
+    .rg-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .rg-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="487" rx="14" fill="var(--diag-bg, #faf9f6)" stroke="var(--diag-border, #dfdcd3)"/>
+
+  <!-- ================= TOP PANEL: GRCh38 AS A COORDINATE SYSTEM ================= -->
+  <rect x="24" y="22" width="912" height="208" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="44" y="48" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" letter-spacing="0.06em" class="rg-mono">GRCh38</text>
+  <text x="108" y="48" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="rg-sans">人类参考基因组：不是「完美答案」，而是全球共用的坐标底图</text>
+
+  <!-- Right Analogy Pill -->
+  <rect x="716" y="31" width="196" height="24" rx="12" fill="var(--diag-card, #ffffff)" stroke="var(--diag-border, #dfdcd3)"/>
+  <text x="814" y="47" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" text-anchor="middle" class="rg-mono">git diff base · ~3 GB</text>
+
+  <!-- Row 1: Mosaic Composition -->
+  <text x="44" y="90" fill="var(--diag-ink, #18232f)" font-size="12.5" font-weight="700" class="rg-sans">GRCh38 底图</text>
+  <text x="44" y="106" fill="var(--diag-faint, #64748b)" font-size="10.5" class="rg-sans">几十位匿名志愿者拼接</text>
+
+  <!-- RP11 Block (~66-70%) -->
+  <rect x="184" y="74" width="480" height="32" rx="6" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.4"/>
+  <text x="424" y="94" fill="var(--diag-io-sub, #1c5c40)" font-size="11.5" font-weight="700" text-anchor="middle" class="rg-sans">RP11（单一位纽约男性捐献者，约 66%–70%）</text>
+
+  <!-- Other Volunteers Block (~24%) -->
+  <rect x="668" y="74" width="164" height="32" rx="6" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+  <text x="750" y="94" fill="var(--diag-muted, #4b6075)" font-size="11" font-weight="600" text-anchor="middle" class="rg-sans">其他数十位志愿者</text>
+
+  <!-- ~8% Unresolved Gaps -->
+  <rect x="836" y="74" width="76" height="32" rx="6" fill="var(--diag-db-bg, #f5f6f8)" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="874" y="94" fill="var(--diag-muted, #4b6075)" font-size="10.5" font-weight="600" text-anchor="middle" class="rg-sans">~8% 缺口</text>
+
+  <!-- Row 2: Coordinate Diff Strip -->
+  <text x="44" y="154" fill="var(--diag-ink, #18232f)" font-size="12.5" font-weight="700" class="rg-sans">你的 150 bp 碎片</text>
+  <text x="44" y="170" fill="var(--diag-faint, #64748b)" font-size="10.5" class="rg-sans">与底图约 99.9% 一致</text>
+
+  <rect x="184" y="130" width="728" height="58" rx="8" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+
+  <!-- Sequence Alignment Labels -->
+  <text x="198" y="152" fill="var(--diag-faint, #64748b)" font-size="10.5" font-weight="700" class="rg-mono">GRCh38</text>
+  <text x="198" y="175" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" class="rg-sans">你的 Read</text>
+
+  <!-- Highlighted Single-Base Diff Column -->
+  <rect x="422" y="137" width="20" height="44" rx="4" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.3"/>
+
+  <!-- Left Matching Sequence -->
+  <text x="416" y="152" fill="var(--diag-muted, #4b6075)" font-size="12" text-anchor="end" class="rg-mono">... A T G C C T A G C</text>
+  <text x="416" y="175" fill="var(--diag-ink, #18232f)" font-size="12" text-anchor="end" class="rg-mono">... A T G C C T A G C</text>
+
+  <!-- Diff Base Column -->
+  <text x="432" y="152" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="700" text-anchor="middle" class="rg-mono">G</text>
+  <text x="432" y="175" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="700" text-anchor="middle" class="rg-mono">A</text>
+
+  <!-- Right Matching Sequence -->
+  <text x="448" y="152" fill="var(--diag-muted, #4b6075)" font-size="12" text-anchor="start" class="rg-mono">T A C G ...</text>
+  <text x="448" y="175" fill="var(--diag-ink, #18232f)" font-size="12" text-anchor="start" class="rg-mono">T A C G ...</text>
+
+  <!-- Connector Arrow to Coordinate Callout -->
+  <line x1="534" y1="159" x2="554" y2="159" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5" marker-end="url(#diag-ref-zh-arrow-seq)"/>
+
+  <!-- Coordinate Diff Callout Box -->
+  <rect x="562" y="138" width="338" height="42" rx="6" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.2"/>
+  <text x="576" y="155" fill="var(--diag-seq-ink, #8a560b)" font-size="11" font-weight="700" class="rg-mono">chr17:43094464  G → A</text>
+  <text x="576" y="172" fill="var(--diag-muted, #4b6075)" font-size="11" class="rg-sans">只是坐标差异 ≠ 生病 · 再查 gnomAD / ClinVar</text>
+
+  <!-- Bottom Footnote in Top Panel -->
+  <text x="184" y="213" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="rg-sans">▲ 就像把经度 0° 定在格林尼治：大家先用同一把尺子报出坐标，再去查全球人群频率和临床证据</text>
+
+  <!-- ================= BOTTOM PANEL: EVOLUTION TO T2T & PANGENOME ================= -->
+  <rect x="24" y="248" width="912" height="216" rx="12" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)" stroke-width="1"/>
+  <text x="44" y="274" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" letter-spacing="0.06em" class="rg-mono">EVOLUTION</text>
+  <text x="128" y="274" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="rg-sans">参考底图的演进：从一条拼接单线，到无缺口完整版，再到多族群图结构</text>
+
+  <!-- Card 01: GRCh38 (Current Clinical Anchor) -->
+  <g transform="translate(44, 290)">
+    <rect x="0" y="0" width="272" height="156" rx="10" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5"/>
+    <text x="14" y="24" fill="var(--diag-seq-ink, #8a560b)" font-size="10.5" font-weight="700" class="rg-mono">01</text>
+    <text x="36" y="24" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" class="rg-mono">GRCh38</text>
+    <rect x="194" y="10" width="64" height="20" rx="10" fill="var(--diag-seq-pill-bg, rgba(194, 135, 43, 0.14))"/>
+    <text x="226" y="23.5" fill="var(--diag-seq-ink, #8a560b)" font-size="10" font-weight="700" text-anchor="middle" class="rg-sans">现行主力</text>
+
+    <!-- Mini Diagram: Single Line with ~8% Gap -->
+    <rect x="14" y="38" width="244" height="64" rx="8" fill="var(--diag-card, #ffffff)" fill-opacity="0.82" stroke="var(--diag-seq-border, #c2872b)" stroke-opacity="0.32"/>
+    <line x1="28" y1="70" x2="176" y2="70" stroke="var(--diag-seq-border, #c2872b)" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="184" y1="70" x2="216" y2="70" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="2.4" stroke-dasharray="4 3.5"/>
+    <line x1="224" y1="70" x2="244" y2="70" stroke="var(--diag-seq-border, #c2872b)" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="28" cy="70" r="3" fill="var(--diag-seq-border, #c2872b)"/>
+    <circle cx="244" cy="70" r="3" fill="var(--diag-seq-border, #c2872b)"/>
+    <text x="200" y="57" fill="var(--diag-faint, #64748b)" font-size="10" text-anchor="middle" class="rg-sans">~8% 缺口</text>
+    <text x="136" y="92" fill="var(--diag-muted, #4b6075)" font-size="10" text-anchor="middle" class="rg-sans">单一线性路径 · 易产生参考偏倚</text>
+
+    <text x="14" y="124" fill="var(--diag-muted, #4b6075)" font-size="11.2" class="rg-sans">2013 发布（补丁至 p14），多捐献者拼接</text>
+    <text x="14" y="142" fill="var(--diag-seq-ink, #8a560b)" font-size="11.2" font-weight="600" class="rg-sans">绝大多数临床库与工具链的坐标锚点</text>
+  </g>
+
+  <!-- Arrow 01 -> 02 -->
+  <line x1="320" y1="368" x2="338" y2="368" stroke="var(--diag-arrow, #64748b)" stroke-width="1.6" marker-end="url(#diag-ref-zh-arrow)"/>
+
+  <!-- Card 02: T2T-CHM13 -->
+  <g transform="translate(344, 290)">
+    <rect x="0" y="0" width="272" height="156" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <text x="14" y="24" fill="var(--diag-faint, #64748b)" font-size="10.5" font-weight="700" class="rg-mono">02</text>
+    <text x="36" y="24" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" class="rg-mono">T2T-CHM13</text>
+    <rect x="184" y="10" width="74" height="20" rx="10" fill="var(--diag-lane, #f2f1ec)" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="221" y="23.5" fill="var(--diag-muted, #4b6075)" font-size="10" font-weight="600" text-anchor="middle" class="rg-mono">2022–2023</text>
+
+    <!-- Mini Diagram: Complete Unbroken Telomere-to-Telomere Line -->
+    <rect x="14" y="38" width="244" height="64" rx="8" fill="var(--diag-lane, #f2f1ec)"/>
+    <line x1="28" y1="70" x2="244" y2="70" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="180" y1="70" x2="220" y2="70" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="4.2" stroke-linecap="round"/>
+    <circle cx="28" cy="70" r="3.5" fill="var(--diag-ink, #18232f)"/>
+    <circle cx="244" cy="70" r="3.5" fill="var(--diag-ink, #18232f)"/>
+    <text x="200" y="57" fill="var(--diag-io-sub, #1c5c40)" font-size="10" font-weight="600" text-anchor="middle" class="rg-sans">补齐重复区</text>
+    <text x="136" y="92" fill="var(--diag-muted, #4b6075)" font-size="10" text-anchor="middle" class="rg-sans">端粒到端粒（0 缺口）· 仍为单线</text>
+
+    <text x="14" y="124" fill="var(--diag-muted, #4b6075)" font-size="11.2" class="rg-sans">靠长读长测序首次打通全长无缺口</text>
+    <text x="14" y="142" fill="var(--diag-muted, #4b6075)" font-size="11.2" class="rg-sans">修补了着丝粒等高度重复盲区</text>
+  </g>
+
+  <!-- Arrow 02 -> 03 -->
+  <line x1="620" y1="368" x2="638" y2="368" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.6" marker-end="url(#diag-ref-zh-arrow-io)"/>
+
+  <!-- Card 03: Pangenome (Variation Graph) -->
+  <g transform="translate(644, 290)">
+    <rect x="0" y="0" width="272" height="156" rx="10" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.6"/>
+    <text x="14" y="24" fill="var(--diag-accent, #1b744f)" font-size="10.5" font-weight="700" class="rg-mono">03</text>
+    <text x="36" y="24" fill="var(--diag-ink, #18232f)" font-size="13" font-weight="700" class="rg-sans">泛基因组 Pangenome</text>
+    <rect x="194" y="10" width="64" height="20" rx="10" fill="var(--diag-io-pill-bg, #1b744f)"/>
+    <text x="226" y="23.5" fill="var(--diag-io-pill-ink, #ffffff)" font-size="10" font-weight="700" text-anchor="middle" class="rg-sans">前沿演进</text>
+
+    <!-- Mini Diagram: Multi-Population Variation Graph -->
+    <rect x="14" y="38" width="244" height="64" rx="8" fill="var(--diag-card, #ffffff)" fill-opacity="0.78" stroke="var(--diag-io-border, #2f9e6e)" stroke-opacity="0.35"/>
+    <!-- Shared Trunk Segments -->
+    <g stroke="var(--diag-io-border, #2f9e6e)" stroke-width="2.6" stroke-linecap="round" fill="none">
+      <line x1="26" y1="68" x2="58" y2="68"/>
+      <line x1="126" y1="68" x2="156" y2="68"/>
+      <line x1="214" y1="68" x2="244" y2="68"/>
+      <!-- Bubble 1 center path -->
+      <line x1="58" y1="68" x2="126" y2="68"/>
+    </g>
+    <!-- Bubble 1 alternate population branches -->
+    <path d="M 58 68 C 72 48, 112 48, 126 68" fill="none" stroke="var(--diag-seq-border, #c2872b)" stroke-width="2.2"/>
+    <path d="M 58 68 C 72 86, 112 86, 126 68" fill="none" stroke="var(--diag-db-border, #7c8fa6)" stroke-width="2.2"/>
+    <!-- Bubble 2 branches -->
+    <path d="M 156 68 C 168 50, 202 50, 214 68" fill="none" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="2.2"/>
+    <path d="M 156 68 C 168 84, 202 84, 214 68" fill="none" stroke="var(--diag-seq-border, #c2872b)" stroke-width="2.2"/>
+    <!-- Fork/Merge Nodes -->
+    <g fill="var(--diag-io-pill-bg, #1b744f)">
+      <circle cx="58" cy="68" r="3.2"/><circle cx="126" cy="68" r="3.2"/>
+      <circle cx="156" cy="68" r="3.2"/><circle cx="214" cy="68" r="3.2"/>
+    </g>
+    <text x="136" y="95" fill="var(--diag-io-sub, #1c5c40)" font-size="10" font-weight="600" text-anchor="middle" class="rg-sans">多族群分支图（Variation Graph）</text>
+
+    <text x="14" y="124" fill="var(--diag-io-sub, #1c5c40)" font-size="11.2" font-weight="600" class="rg-sans">把“单线”升级成多族群分支图结构</text>
+    <text x="14" y="142" fill="var(--diag-io-sub, #1c5c40)" font-size="11.2" class="rg-sans">大幅降低参考偏倚，前沿社区正推进</text>
+  </g>
+</svg>

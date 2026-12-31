@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-labelledby="diag-tl-zh-title diag-tl-zh-desc">
+  <title id="diag-tl-zh-title">DNA 测序数据格式演化时间线（1988—2011+）</title>
+  <desc id="diag-tl-zh-desc">横向时间线展示五个核心测序数据格式节点：1988 年 FASTA 纯文本序列、1998 年分离质量分 .qual、2000/2010 年合并为单文件纯文本 FASTQ（当前医院交付的原始格式）、2009 年二进制带索引的 SAM/BAM、以及 2011+ 年列式参考压缩格式 CRAM。</desc>
+
+  <style>
+    .tl-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    .tl-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="0.5" y="0.5" width="959" height="325" rx="14" fill="var(--diag-bg, #faf9f6)" stroke="var(--diag-border, #dfdcd3)"/>
+
+  <!-- Header -->
+  <text x="28" y="36" fill="var(--diag-accent, #1b744f)" font-size="11" font-weight="700" letter-spacing="0.06em" class="tl-mono">FORMAT EVOLUTION</text>
+  <text x="160" y="36" fill="var(--diag-ink, #18232f)" font-size="13.5" font-weight="700" class="tl-sans">DNA 测序数据格式演化（1988 — 2011+）</text>
+  <text x="424" y="36" fill="var(--diag-muted, #4b6075)" font-size="12" class="tl-sans">· 从纯文本到二进制列式压缩</text>
+
+  <!-- ================= TIMELINE AXIS ================= -->
+  <line x1="110" y1="84" x2="850" y2="84" stroke="var(--diag-border, #dfdcd3)" stroke-width="2.5"/>
+  <line x1="480" y1="84" x2="850" y2="84" stroke="var(--diag-seq-border, #c2872b)" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="5 3.5"/>
+
+  <!-- Vertical Stems -->
+  <line x1="110" y1="90" x2="110" y2="108" stroke="var(--diag-arrow, #64748b)" stroke-width="1.5"/>
+  <line x1="295" y1="90" x2="295" y2="108" stroke="var(--diag-arrow, #64748b)" stroke-width="1.5"/>
+  <line x1="480" y1="92" x2="480" y2="108" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8"/>
+  <line x1="665" y1="90" x2="665" y2="108" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5"/>
+  <line x1="850" y1="90" x2="850" y2="108" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.5"/>
+
+  <!-- Year Labels -->
+  <text x="110" y="68" fill="var(--diag-muted, #4b6075)" font-size="12" font-weight="700" text-anchor="middle" class="tl-mono">1988</text>
+  <text x="295" y="68" fill="var(--diag-muted, #4b6075)" font-size="12" font-weight="700" text-anchor="middle" class="tl-mono">1998</text>
+  <text x="480" y="68" fill="var(--diag-accent, #1b744f)" font-size="12" font-weight="700" text-anchor="middle" class="tl-mono">2000 / 2010</text>
+  <text x="665" y="68" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="700" text-anchor="middle" class="tl-mono">2009</text>
+  <text x="850" y="68" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="700" text-anchor="middle" class="tl-mono">2011+</text>
+
+  <!-- Timeline Dots -->
+  <circle cx="110" cy="84" r="5.5" fill="var(--diag-card, #ffffff)" stroke="var(--diag-arrow, #64748b)" stroke-width="2.2"/>
+  <circle cx="295" cy="84" r="5.5" fill="var(--diag-card, #ffffff)" stroke="var(--diag-arrow, #64748b)" stroke-width="2.2"/>
+  <circle cx="480" cy="84" r="7" fill="var(--diag-io-pill-bg, #1b744f)" stroke="var(--diag-io-bg, #eef7f2)" stroke-width="3"/>
+  <circle cx="665" cy="84" r="5.5" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="2.2"/>
+  <circle cx="850" cy="84" r="5.5" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="2.2"/>
+
+  <!-- ================= 5 MILESTONE CARDS ================= -->
+  <!-- Card 1: 1988 FASTA -->
+  <g transform="translate(27, 108)">
+    <rect x="0" y="0" width="166" height="158" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <text x="14" y="25" fill="var(--diag-faint, #64748b)" font-size="9.5" font-weight="700" letter-spacing="0.06em" class="tl-mono">PLAIN TEXT</text>
+    <text x="14" y="54" fill="var(--diag-ink, #18232f)" font-size="16" font-weight="700" class="tl-mono">FASTA</text>
+    <text x="14" y="75" fill="var(--diag-muted, #4b6075)" font-size="12" font-weight="600" class="tl-sans">纯文本碱基序列</text>
+    <line x1="14" y1="89" x2="152" y2="89" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="14" y="113" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="tl-sans">· 只存 A/C/T/G 字母</text>
+    <text x="14" y="136" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="tl-sans">· 不带质量分信息</text>
+  </g>
+
+  <!-- Card 2: 1998 + .qual -->
+  <g transform="translate(212, 108)">
+    <rect x="0" y="0" width="166" height="158" rx="10" fill="var(--diag-card, #ffffff)" stroke="var(--diag-card-border, #d5d2c9)" stroke-width="1.2"/>
+    <text x="14" y="25" fill="var(--diag-faint, #64748b)" font-size="9.5" font-weight="700" letter-spacing="0.06em" class="tl-mono">SPLIT FILES</text>
+    <text x="14" y="54" fill="var(--diag-ink, #18232f)" font-size="16" font-weight="700" class="tl-mono">+ .qual</text>
+    <text x="14" y="75" fill="var(--diag-muted, #4b6075)" font-size="12" font-weight="600" class="tl-sans">分离十进制质量分</text>
+    <line x1="14" y1="89" x2="152" y2="89" stroke="var(--diag-border, #dfdcd3)"/>
+    <text x="14" y="113" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="tl-sans">· 拆成两份文件管理</text>
+    <text x="14" y="136" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="tl-sans">· 易错位且占 3 字节</text>
+  </g>
+
+  <!-- Card 3: 2000/2010 FASTQ (Highlighted Current) -->
+  <g transform="translate(397, 108)">
+    <rect x="0" y="0" width="166" height="158" rx="10" fill="var(--diag-io-bg, #eef7f2)" stroke="var(--diag-io-border, #2f9e6e)" stroke-width="1.8"/>
+    <rect x="14" y="12" width="84" height="19" rx="9.5" fill="var(--diag-io-pill-bg, #1b744f)"/>
+    <text x="56" y="25" fill="var(--diag-io-pill-ink, #ffffff)" font-size="10" font-weight="700" text-anchor="middle" class="tl-sans">当前 · 原始交付</text>
+    <text x="14" y="54" fill="var(--diag-ink, #18232f)" font-size="16" font-weight="700" class="tl-mono">FASTQ</text>
+    <text x="14" y="75" fill="var(--diag-io-sub, #1c5c40)" font-size="12" font-weight="600" class="tl-sans">合并单文件纯文本</text>
+    <line x1="14" y1="89" x2="152" y2="89" stroke="var(--diag-io-border, #2f9e6e)" stroke-opacity="0.35"/>
+    <text x="14" y="113" fill="var(--diag-ink, #18232f)" font-size="11.5" class="tl-sans">· ASCII 逐列对齐</text>
+    <text x="14" y="136" fill="var(--diag-io-sub, #1c5c40)" font-size="11.5" class="tl-sans">· 管道友好 / 压率低</text>
+  </g>
+
+  <!-- Card 4: 2009 SAM / BAM -->
+  <g transform="translate(582, 108)">
+    <rect x="0" y="0" width="166" height="158" rx="10" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4"/>
+    <rect x="14" y="12" width="82" height="19" rx="9.5" fill="var(--diag-seq-pill-bg, rgba(194, 135, 43, 0.14))"/>
+    <text x="55" y="25" fill="var(--diag-seq-ink, #8a560b)" font-size="10" font-weight="700" text-anchor="middle" class="tl-sans">下一步 · 分析</text>
+    <text x="14" y="54" fill="var(--diag-ink, #18232f)" font-size="16" font-weight="700" class="tl-mono">SAM / BAM</text>
+    <text x="14" y="75" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="600" class="tl-sans">二进制 + 随机索引</text>
+    <line x1="14" y1="89" x2="152" y2="89" stroke="var(--diag-seq-border, #c2872b)" stroke-opacity="0.35"/>
+    <text x="14" y="113" fill="var(--diag-ink, #18232f)" font-size="11.5" class="tl-sans">· 存储比对后结果</text>
+    <text x="14" y="136" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="tl-sans">· 支持染色体定位</text>
+  </g>
+
+  <!-- Card 5: 2011+ CRAM -->
+  <g transform="translate(767, 108)">
+    <rect x="0" y="0" width="166" height="158" rx="10" fill="var(--diag-seq-bg, #fcf6ea)" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4"/>
+    <rect x="14" y="12" width="64" height="19" rx="9.5" fill="var(--diag-seq-pill-bg, rgba(194, 135, 43, 0.14))"/>
+    <text x="46" y="25" fill="var(--diag-seq-ink, #8a560b)" font-size="10" font-weight="700" text-anchor="middle" class="tl-sans">归档压缩</text>
+    <text x="14" y="54" fill="var(--diag-ink, #18232f)" font-size="16" font-weight="700" class="tl-mono">CRAM</text>
+    <text x="14" y="75" fill="var(--diag-seq-ink, #8a560b)" font-size="12" font-weight="600" class="tl-sans">列式参考压缩</text>
+    <line x1="14" y1="89" x2="152" y2="89" stroke="var(--diag-seq-border, #c2872b)" stroke-opacity="0.35"/>
+    <text x="14" y="113" fill="var(--diag-ink, #18232f)" font-size="11.5" class="tl-sans">· 只存与参考的差异</text>
+    <text x="14" y="136" fill="var(--diag-muted, #4b6075)" font-size="11.5" class="tl-sans">· 体积再省 3–5 倍</text>
+  </g>
+
+  <!-- ================= BOTTOM PHASE BRACKETS ================= -->
+  <text x="480" y="297" fill="var(--diag-accent, #1b744f)" font-size="11.5" font-weight="700" text-anchor="middle" class="tl-sans">▲ 医院交付的原始文件</text>
+
+  <path d="M 582 275 V 283 H 933 V 275" fill="none" stroke="var(--diag-seq-border, #c2872b)" stroke-width="1.4" stroke-opacity="0.7"/>
+  <text x="757.5" y="303" fill="var(--diag-seq-ink, #8a560b)" font-size="11.5" font-weight="700" text-anchor="middle" class="tl-sans">下一步：计算机比对、分析与归档</text>
+</svg>
