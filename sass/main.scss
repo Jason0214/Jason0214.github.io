@@ -1500,6 +1500,13 @@ img {
   text-align: center;
   letter-spacing: 0.02em;
   overflow-x: auto;
+
+  math {
+    font-family: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
 }
 
 // ----------------------------------------------------------------------------

@@ -38,7 +38,7 @@
 {%- endcomponent anim %}
 
 {% component equation() -%}
-<div class="blog-equation">{{ body | trim | safe }}</div>
+<div class="blog-equation">{{ body | trim | regex_replace(pattern="\r?\n[ \t]*", rep=" ") | safe }}</div>
 {%- endcomponent equation %}
 
 {% component frame(src, alt="", caption="", id="", width=0, height=0, wide=false, compact=false, tone="auto", loading="lazy", class="") -%}
